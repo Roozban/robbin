@@ -465,8 +465,11 @@ export function AnnotationCanvas({
               height={imageHeight}
               perfectDrawEnabled={false}
             />
-            {/* A hairline edge, so a pale image still reads as a sheet. */}
+            {/* A hairline edge, so a pale image still reads as a sheet.
+                It is editing chrome, not annotation, so the flattened PNG
+                export hides everything named export-exclude. */}
             <Rect
+              name="export-exclude"
               width={imageWidth}
               height={imageHeight}
               stroke="rgba(15, 23, 42, 0.18)"

@@ -5,6 +5,7 @@ import { Plus, Search, Upload, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { BackupMenu } from "@/components/library/backup-menu";
 import { DocumentCard } from "@/components/library/document-card";
 import {
   DeleteDocumentDialog,
@@ -125,6 +126,8 @@ export function LibraryView() {
             className="w-56 pl-8"
           />
         </div>
+
+        <BackupMenu />
 
         <Button onClick={() => fileInputRef.current?.click()} disabled={busy}>
           <Plus className="size-4" />

@@ -47,8 +47,10 @@ export function SelectionHandles({
   // exactly on top of the shape's own stroke.
   const inset = 6 / viewScale;
 
+  // Named so the flattened PNG export can hide it: a selection box is
+  // editing chrome, not something the user drew.
   return (
-    <Group listening>
+    <Group name="export-exclude" listening>
       {/* Dashed outline: what is selected, without restyling the shape. */}
       <Rect
         x={box.x - inset}

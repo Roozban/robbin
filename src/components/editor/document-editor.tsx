@@ -3,11 +3,12 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
 import { Check, Film, Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type Konva from "konva";
 
 import { BackLink } from "@/components/editor/back-link";
 import { EditorWorkspace } from "@/components/editor/editor-workspace";
+import { ExportMenu } from "@/components/editor/export-menu";
 import { VideoWorkspace } from "@/components/editor/video-workspace";
 import { useAnnotationAutosave } from "@/hooks/use-annotation-autosave";
 import { db } from "@/lib/db";
@@ -29,7 +30,14 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
     documentId: string;
     element: HTMLImageElement;
   } | null>(null);
-  const [, setStage] = useState<Konva.Stage | null>(null);
+  // The stage is a mutable Konva object, so it lives in a ref; the flag
+  // beside it is only there to re-render once it exists.
+  const stageRef = useRef<Konva.Stage | null>(null);
+  const [, setStageReady] = useState(false);
+  const handleStageReady = useCallback((stage: Konva.Stage | null) => {
+    stageRef.current = stage;
+    setStageReady(stage !== null);
+  }, []);
 
   const loadDocument = useEditorStore((s) => s.loadDocument);
   const setActiveStrokeWidth = useEditorStore((s) => s.setActiveStrokeWidth);
@@ -90,7 +98,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
       image={loaded.element}
       imageWidth={doc.width}
       imageHeight={doc.height}
-      onStageReady={setStage}
+      onStageReady={handleStageReady}
       header={
         <>
           <BackLink />
@@ -110,6 +118,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           <SaveIndicator isSaving={isSaving} />
         </>
       }
+      headerActions={<ExportMenu doc={doc} stageRef={stageRef} />}
     />
   );
 }
