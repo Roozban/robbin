@@ -5,6 +5,7 @@ import { Plus, Search, Upload, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { StorageNotice } from "@/components/app-shell";
 import { BackupMenu } from "@/components/library/backup-menu";
 import { DocumentCard } from "@/components/library/document-card";
 import {
@@ -200,6 +201,10 @@ export function LibraryView() {
             </ul>
           </>
         )}
+
+        {/* The notice lives in the left rail, which is hidden on a narrow
+            window. It must never be the thing that scrolls away. */}
+        <StorageNotice className="mt-6 md:hidden" />
       </div>
 
       {isDraggingOver && (
