@@ -1,32 +1,19 @@
 "use client";
 
 /**
- * PHASE A HARNESS.
+ * PHASE B HARNESS.
  *
- * This page exists to prove the risky part works before anything is built on
- * top of it: Konva renders a big image, fit-to-view, wheel zoom, pan, draw a
- * circle, undo, redo. Nothing is saved anywhere yet.
- *
- * Phase C replaces this page with the real file library.
+ * Opens an image straight from disk and hands it to the real editor. Nothing
+ * is saved yet - Phase C puts the file library and the database in front of
+ * this, and this page becomes the library.
  */
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { EditorWorkspace } from "@/components/editor/editor-workspace";
 import { annotationUnit } from "@/lib/geometry";
 import { strings } from "@/lib/strings";
-import { useEditorStore, type Tool } from "@/store/editor-store";
-
-// Konva touches the DOM as soon as it loads, so the canvas must never be
-// rendered on the server.
-const AnnotationCanvas = dynamic(
-  () =>
-    import("@/components/editor/annotation-canvas").then(
-      (m) => m.AnnotationCanvas,
-    ),
-  { ssr: false },
-);
+import { useEditorStore } from "@/store/editor-store";
 
 interface LoadedImage {
   element: HTMLImageElement;
@@ -35,19 +22,12 @@ interface LoadedImage {
   name: string;
 }
 
-export default function PhaseAHarnessPage() {
+export default function PhaseBHarnessPage() {
   const [loaded, setLoaded] = useState<LoadedImage | null>(null);
   const objectUrlRef = useRef<string | null>(null);
 
-  const tool = useEditorStore((s) => s.tool);
-  const setTool = useEditorStore((s) => s.setTool);
   const loadDocument = useEditorStore((s) => s.loadDocument);
   const setActiveStrokeWidth = useEditorStore((s) => s.setActiveStrokeWidth);
-  const undo = useEditorStore((s) => s.undo);
-  const redo = useEditorStore((s) => s.redo);
-  const past = useEditorStore((s) => s.past);
-  const future = useEditorStore((s) => s.future);
-  const annotations = useEditorStore((s) => s.present);
 
   const openFile = useCallback(
     (file: File) => {
@@ -57,17 +37,13 @@ export default function PhaseAHarnessPage() {
 
       const element = new window.Image();
       element.onload = () => {
-        setLoaded({
-          element,
-          width: element.naturalWidth,
-          height: element.naturalHeight,
-          name: file.name,
-        });
-        // Phase A has no database, so the document id is just a placeholder.
-        loadDocument("phase-a", []);
-        setActiveStrokeWidth(
-          Math.round(3 * annotationUnit(element.naturalWidth, element.naturalHeight)),
-        );
+        const width = element.naturalWidth;
+        const height = element.naturalHeight;
+        setLoaded({ element, width, height, name: file.name });
+        loadDocument("phase-b", []);
+        // Stroke widths are in image pixels, so the default has to scale with
+        // the image: 3px is bold on a thumbnail and invisible on a 4000px scan.
+        setActiveStrokeWidth(Math.round(3 * annotationUnit(width, height)));
       };
       element.src = url;
     },
@@ -80,106 +56,43 @@ export default function PhaseAHarnessPage() {
     };
   }, []);
 
-  // Keyboard: undo / redo.
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      const meta = event.ctrlKey || event.metaKey;
-      if (!meta || event.key.toLowerCase() !== "z") return;
-      event.preventDefault();
-      if (event.shiftKey) redo();
-      else undo();
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [undo, redo]);
-
-  const tools: { id: Tool; label: string }[] = [
-    { id: "select", label: strings.tools.select },
-    { id: "pan", label: strings.tools.pan },
-    { id: "circle", label: strings.tools.circle },
-  ];
+  if (!loaded) {
+    return (
+      <main className="canvas-field flex h-dvh items-center justify-center">
+        <label className="bg-card hover:border-primary/60 flex cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed border-border px-12 py-10 text-center transition">
+          <span className="text-sm font-medium">{strings.library.addFiles}</span>
+          <span className="text-muted-foreground text-xs">
+            {strings.library.addFilesHint}
+          </span>
+          <input
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) openFile(file);
+            }}
+          />
+        </label>
+      </main>
+    );
+  }
 
   return (
     <main className="flex h-dvh flex-col">
-      <header className="flex items-center gap-4 border-b border-border bg-card px-5 py-3">
-        <span className="text-base font-semibold">{strings.app.name}</span>
-        <span className="text-muted-foreground text-xs">Phase A harness</span>
-
-        <div className="ml-auto flex items-center gap-2">
-          {tools.map((entry) => (
-            <Button
-              key={entry.id}
-              size="sm"
-              variant={tool === entry.id ? "default" : "outline"}
-              onClick={() => setTool(entry.id)}
-              disabled={!loaded}
-            >
-              {entry.label}
-            </Button>
-          ))}
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={undo}
-            disabled={past.length === 0}
-          >
-            {strings.tools.undo}
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={redo}
-            disabled={future.length === 0}
-          >
-            {strings.tools.redo}
-          </Button>
-        </div>
-      </header>
-
-      <div className="canvas-field relative flex-1">
-        {loaded ? (
-          <AnnotationCanvas
-            image={loaded.element}
-            imageWidth={loaded.width}
-            imageHeight={loaded.height}
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center">
-            <label className="bg-card hover:border-primary/60 flex cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed border-border px-12 py-10 text-center transition">
-              <span className="text-sm font-medium">
-                {strings.library.addFiles}
-              </span>
-              <span className="text-muted-foreground text-xs">
-                {strings.library.addFilesHint}
-              </span>
-              <input
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  if (file) openFile(file);
-                }}
-              />
-            </label>
-          </div>
-        )}
-      </div>
-
-      <footer className="text-muted-foreground flex items-center gap-4 border-t border-border bg-card px-5 py-2 text-xs">
-        {loaded && (
+      <EditorWorkspace
+        image={loaded.element}
+        imageWidth={loaded.width}
+        imageHeight={loaded.height}
+        header={
           <>
-            <span>{loaded.name}</span>
-            <span>
+            <span className="text-sm font-semibold">{loaded.name}</span>
+            <span className="text-muted-foreground text-xs tabular-nums">
               {loaded.width} &times; {loaded.height}
             </span>
           </>
-        )}
-        <span className="ml-auto">
-          {strings.library.annotationCount(annotations.length)}
-        </span>
-      </footer>
+        }
+      />
     </main>
   );
 }
-

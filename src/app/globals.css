@@ -177,12 +177,8 @@
 /* The canvas area sits on a slightly darker field so the white image card
    reads as a sheet of paper, the way it does in the mockup. */
 .canvas-field {
-  background-color: oklch(0.955 0.006 268);
-  background-image:
-    linear-gradient(45deg, oklch(0.93 0.008 268) 25%, transparent 25%),
-    linear-gradient(-45deg, oklch(0.93 0.008 268) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, oklch(0.93 0.008 268) 75%),
-    linear-gradient(-45deg, transparent 75%, oklch(0.93 0.008 268) 75%);
-  background-size: 18px 18px;
-  background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  background-color: oklch(0.945 0.006 268);
+  /* A faint dot grid, so panning is visible even on a pale image. */
+  background-image: radial-gradient(oklch(0.9 0.01 268) 1px, transparent 1px);
+  background-size: 22px 22px;
 }

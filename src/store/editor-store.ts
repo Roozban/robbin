@@ -1,9 +1,11 @@
 "use client";
 
+import { useRef } from "react";
 import { create } from "zustand";
 
 import { colorForNewAnnotation, DEFAULT_ANNOTATION_COLOR } from "@/lib/colors";
-import type { Annotation, Geometry, ShapeKind } from "@/lib/types";
+import type { Tool } from "@/lib/tools";
+import type { Annotation } from "@/lib/types";
 
 /**
  * THE one place editor state lives.
@@ -28,8 +30,6 @@ import type { Annotation, Geometry, ShapeKind } from "@/lib/types";
 /** Hard cap on history depth, so a long session cannot grow without bound. */
 const HISTORY_LIMIT = 50;
 
-export type Tool = "select" | "pan" | ShapeKind;
-
 interface EditorState {
   /** Which document the present annotations belong to. */
   documentId: string | null;
@@ -47,6 +47,11 @@ interface EditorState {
 
   tool: Tool;
   activeColor: string;
+  /**
+   * True once the user has chosen a colour by hand. Until then new shapes
+   * walk the palette, so consecutive annotations are easy to tell apart.
+   */
+  colorPinned: boolean;
   activeStrokeWidth: number;
   selectedId: string | null;
 
@@ -60,6 +65,8 @@ interface EditorState {
   markClean: () => void;
 
   // --- tools -----------------------------------------------------------
+  /** The colour the next annotation will get, pinned or walked. */
+  nextColor: () => string;
   setTool: (tool: Tool) => void;
   setActiveColor: (color: string) => void;
   setActiveStrokeWidth: (width: number) => void;
@@ -74,11 +81,13 @@ interface EditorState {
   deleteAnnotation: (id: string) => void;
 
   /**
-   * For live dragging: change the present WITHOUT touching history. Call
-   * beginHistoryStep() once when the drag starts, then this on every move.
+   * For continuous edits (dragging a shape, sliding a stroke width, typing
+   * a note): take ONE snapshot with beginHistoryStep() when the interaction
+   * starts, then call patchAnnotationLive() on every change. Without this,
+   * one drag would leave sixty entries on the undo stack.
    */
   beginHistoryStep: () => void;
-  updateGeometryLive: (id: string, geometry: Geometry) => void;
+  patchAnnotationLive: (id: string, patch: Partial<Annotation>) => void;
 
   // --- history ---------------------------------------------------------
   undo: () => void;
@@ -105,6 +114,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
 
   tool: "select",
   activeColor: DEFAULT_ANNOTATION_COLOR,
+  colorPinned: false,
   activeStrokeWidth: 3,
   selectedId: null,
   dirty: false,
@@ -120,6 +130,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
         annotations.reduce((max, a) => Math.max(max, a.number), 0) + 1,
       selectedId: null,
       dirty: false,
+      colorPinned: false,
     }),
 
   reset: () =>
@@ -136,6 +147,15 @@ export const useEditorStore = create<EditorState>((set, get) => ({
 
   markClean: () => set({ dirty: false }),
 
+  nextColor: () => {
+    const state = get();
+    // Walk the palette by display number, not by how many shapes exist:
+    // deleting one should not make the next shape reuse its colour.
+    return state.colorPinned
+      ? state.activeColor
+      : colorForNewAnnotation(state.nextNumber - 1);
+  },
+
   setTool: (tool) =>
     set((state) => ({
       tool,
@@ -143,7 +163,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       // do not linger while you draw.
       selectedId: tool === "select" ? state.selectedId : null,
     })),
-  setActiveColor: (activeColor) => set({ activeColor }),
+  setActiveColor: (activeColor) => set({ activeColor, colorPinned: true }),
   setActiveStrokeWidth: (activeStrokeWidth) => set({ activeStrokeWidth }),
   select: (selectedId) => set({ selectedId }),
 
@@ -157,7 +177,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       number: state.nextNumber,
       shape: input.shape,
       geometry: input.geometry,
-      color: input.color ?? state.activeColor,
+      color: input.color ?? get().nextColor(),
       strokeWidth: input.strokeWidth ?? state.activeStrokeWidth,
       text: input.text,
       note: input.note,
@@ -200,9 +220,9 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       future: [],
     })),
 
-  updateGeometryLive: (id, geometry) =>
+  patchAnnotationLive: (id, patch) =>
     set((state) => ({
-      present: state.present.map((a) => (a.id === id ? { ...a, geometry } : a)),
+      present: state.present.map((a) => (a.id === id ? { ...a, ...patch } : a)),
       dirty: true,
     })),
 
@@ -250,7 +270,25 @@ function pushHistory(
   return next.length > HISTORY_LIMIT ? next.slice(next.length - HISTORY_LIMIT) : next;
 }
 
-/** Colour to offer for the next annotation drawn in this document. */
-export function suggestedColor(count: number): string {
-  return colorForNewAnnotation(count);
+
+/**
+ * Groups a continuous interaction into a single undo step.
+ *
+ * Call touch() on every change - the first one takes a snapshot, the rest do
+ * not - and end() when the interaction finishes (mouse up, blur).
+ */
+export function useHistoryGroup() {
+  const beginHistoryStep = useEditorStore((s) => s.beginHistoryStep);
+  const started = useRef(false);
+
+  return {
+    touch() {
+      if (started.current) return;
+      started.current = true;
+      beginHistoryStep();
+    },
+    end() {
+      started.current = false;
+    },
+  };
 }

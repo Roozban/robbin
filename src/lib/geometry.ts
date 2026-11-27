@@ -73,11 +73,18 @@ export function pointerInImageSpace(stage: Konva.Stage): Point | null {
 }
 
 /**
- * The reverse direction. Only needed for UI chrome drawn in screen space (an
- * HTML overlay, a tooltip) - never for storing anything.
+ * The reverse direction: image pixels -> screen pixels.
+ *
+ * Only for UI chrome that has to be positioned in screen space (an HTML
+ * input floating over the canvas) - never for storing anything. It takes the
+ * ViewTransform rather than the stage, because it is called while rendering,
+ * and it applies exactly the same scale and offset the stage does.
  */
-export function toScreenSpace(stage: Konva.Stage, imagePoint: Point): Point {
-  return stage.getAbsoluteTransform().copy().point(imagePoint);
+export function imageToScreen(view: ViewTransform, imagePoint: Point): Point {
+  return {
+    x: view.x + imagePoint.x * view.scale,
+    y: view.y + imagePoint.y * view.scale,
+  };
 }
 
 /* ------------------------------------------------------------------ */

@@ -92,7 +92,7 @@ export function AnnotationShape({
       onTap={() => interactive && onSelect(annotation.id)}
       listening={interactive}
     >
-      {renderBody(annotation, common, isSelected)}
+      {renderBody(annotation, common)}
       <NumberBadge annotation={annotation} viewScale={viewScale} />
     </Group>
   );
@@ -106,20 +106,13 @@ type CommonShapeProps = {
   shadowForStrokeEnabled: boolean;
 };
 
-function renderBody(
-  annotation: Annotation,
-  common: CommonShapeProps,
-  isSelected: boolean,
-) {
-  const selectionDash = isSelected
-    ? { dash: [common.strokeWidth * 3, common.strokeWidth * 2] }
-    : {};
+function renderBody(annotation: Annotation, common: CommonShapeProps) {
 
   switch (annotation.shape) {
     case "circle": {
       const g = annotation.geometry as CircleGeometry;
       return (
-        <Circle x={g.cx} y={g.cy} radius={g.r} {...common} {...selectionDash} />
+        <Circle x={g.cx} y={g.cy} radius={g.r} {...common} />
       );
     }
     case "rect": {
@@ -131,7 +124,7 @@ function renderBody(
           width={g.width}
           height={g.height}
           {...common}
-          {...selectionDash}
+         
         />
       );
     }
@@ -144,7 +137,7 @@ function renderBody(
           pointerWidth={common.strokeWidth * 3.5}
           fill={common.stroke}
           {...common}
-          {...selectionDash}
+         
         />
       );
     }
@@ -156,7 +149,7 @@ function renderBody(
           lineCap="round"
           lineJoin="round"
           {...common}
-          {...selectionDash}
+         
         />
       );
     }
