@@ -47,9 +47,12 @@ export const strings = {
     annotationCount: (n: number) =>
       n === 1 ? "1 annotation" : `${n} annotations`,
     extractedFrom: "Frame from a video",
+    video: "Video",
     sortNewest: "Newest first",
     sortName: "Name",
     fileCount: (n: number) => (n === 1 ? "1 file" : `${n} files`),
+    added: (n: number) =>
+      n === 1 ? "1 file added." : `${n} files added.`,
   },
 
   editor: {
