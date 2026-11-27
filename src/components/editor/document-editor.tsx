@@ -2,11 +2,13 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import Link from "next/link";
-import { ArrowLeft, Check, Loader2 } from "lucide-react";
+import { Check, Film, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import type Konva from "konva";
 
+import { BackLink } from "@/components/editor/back-link";
 import { EditorWorkspace } from "@/components/editor/editor-workspace";
+import { VideoWorkspace } from "@/components/editor/video-workspace";
 import { useAnnotationAutosave } from "@/hooks/use-annotation-autosave";
 import { db } from "@/lib/db";
 import { loadAnnotations, loadImageElement } from "@/lib/documents";
@@ -76,8 +78,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
   }
 
   if (doc.type === "video") {
-    // Phase D puts the frame picker here.
-    return <CenteredMessage title={strings.video.cannotAnnotateVideo} showBack />;
+    return <VideoWorkspace doc={doc} />;
   }
 
   if (loaded?.documentId !== doc.id) {
@@ -97,22 +98,19 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           <span className="text-muted-foreground shrink-0 text-xs tabular-nums">
             {doc.width} &times; {doc.height}
           </span>
+          {doc.sourceVideoId && (
+            <Link
+              href={`/editor/${doc.sourceVideoId}`}
+              className="text-muted-foreground hover:text-foreground flex shrink-0 items-center gap-1 text-xs"
+            >
+              <Film className="size-3.5" />
+              {strings.video.goToSourceVideo}
+            </Link>
+          )}
           <SaveIndicator isSaving={isSaving} />
         </>
       }
     />
-  );
-}
-
-function BackLink() {
-  return (
-    <Link
-      href="/"
-      className="text-muted-foreground hover:text-foreground flex shrink-0 items-center gap-1.5 text-sm"
-    >
-      <ArrowLeft className="size-4" />
-      {strings.editor.back}
-    </Link>
   );
 }
 

@@ -113,6 +113,7 @@ export const strings = {
     frameHint:
       "Frame stepping is approximate - the browser gives no exact frame index, so steps use the measured frame rate.",
     estimatedFps: (fps: number) => `~${fps.toFixed(2)} fps`,
+    assumedFps: " (assumed until you press play)",
     time: "Time",
     cannotAnnotateVideo:
       "Videos are not annotated directly. Extract a frame, then annotate that image.",
