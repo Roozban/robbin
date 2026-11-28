@@ -16,6 +16,7 @@ import { datasets, ecosystemStats, featuredDatasets } from "@/data/datasets";
 import { recentActivity, smearVariant } from "@/lib/dataset-text";
 import { formatCompact, relativeTime } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n";
+import { yakhteHref } from "@/lib/site-paths";
 
 /**
  * The home page is built around the dataset catalog: a flagship collection,
@@ -248,7 +249,7 @@ export function HomePage() {
             )}
           </ul>
           <Button asChild variant="outline" className="mt-5">
-            <Link href="/annotate">{t.home.yakhteCta}</Link>
+            <a href={yakhteHref()}>{t.home.yakhteCta}</a>
           </Button>
         </section>
       </Container>

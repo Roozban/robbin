@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
+/**
+ * Set `NEXT_PUBLIC_BASE_PATH=/robbin` for the GitHub Pages build.
+ * Leave it unset for `next dev`, which stays at `/`.
+ */
+function pagesPath(): { basePath: string; assetPrefix: string } | Record<string, never> {
+  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").trim().replace(/\/$/, "");
+  if (!basePath) return {};
+  return { basePath, assetPrefix: basePath };
+}
+
 const nextConfig: NextConfig = {
+  ...pagesPath(),
+
   /**
    * The site is hosted on GitHub Pages, so there is no Node server at
    * runtime: `next build` has to emit a folder of plain HTML/CSS/JS.
@@ -17,13 +29,6 @@ const nextConfig: NextConfig = {
    * it Next writes `out/datasets.html`, which Pages will not serve.
    */
   trailingSlash: true,
-
-  /**
-   * When this is deployed as a project page (`user.github.io/raabin`) rather
-   * than at the root of a domain, uncomment both lines and set the repo name.
-   *   basePath: "/raabin",
-   *   assetPrefix: "/raabin/",
-   */
 
   // The optimiser is a server feature; `output: "export"` has no server.
   images: { unoptimized: true },

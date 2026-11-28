@@ -39,6 +39,7 @@ import {
   relativeTime,
 } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n";
+import { yakhteHref } from "@/lib/site-paths";
 import { cn } from "@/lib/utils";
 
 /**
@@ -100,10 +101,10 @@ export function DatasetPage({ id }: { id: string }) {
 
         <div className="flex flex-wrap gap-2">
           <Button asChild>
-            <Link href={`/annotate?dataset=${dataset.id}`}>
+            <a href={yakhteHref(`dataset=${dataset.id}`)}>
               <YakhteMark className="size-4" />
               {t.dataset.openInYakhte}
-            </Link>
+            </a>
           </Button>
           <Button
             type="button"

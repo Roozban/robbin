@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { editorPath } from "@/lib/routes";
 import { strings } from "@/lib/strings";
 import type { Doc } from "@/lib/types";
 
@@ -29,7 +30,7 @@ export function DocumentCard({
 }) {
   return (
     <li className="group border-border bg-card hover:border-primary/50 relative overflow-hidden rounded-xl border transition hover:shadow-sm">
-      <Link href={`/editor/${doc.id}`} className="block">
+      <Link href={editorPath(doc.id)} className="block">
         <div className="bg-muted relative aspect-4/3 overflow-hidden">
           {doc.thumbnail ? (
             // A stored data URL, not a remote image: next/image would only

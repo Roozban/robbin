@@ -20,9 +20,10 @@ npm run dev     # http://localhost:3000
 ```
 
 ```bash
-npm run build   # production build
-npm start       # serve the production build
+npm run build   # static export in out/ (next start is not used)
 ```
+
+The published copy lives at https://roozban.github.io/robbin/yakhte/. See the repository README for the GitHub Pages setup. Local `npm run dev` stays at `/`. The Pages build sets `NEXT_PUBLIC_BASE_PATH=/robbin/yakhte`.
 
 Target browser: desktop Chrome with a mouse.
 
@@ -45,7 +46,7 @@ Then drag it onto the library page.
 src/
   app/
     page.tsx                 the library
-    editor/[id]/page.tsx     the editor
+    editor/page.tsx          the editor (`?id=`, so a static host can refresh it)
   components/
     app-shell.tsx            left rail + the storage notice
     editor/                  canvas, tools, panels, video
