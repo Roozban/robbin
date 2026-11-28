@@ -395,6 +395,18 @@ export const en = {
     previewNote:
       "Visual preview only. This form authenticates nobody and sends nothing.",
     terms: "By continuing you accept the terms of use.",
+    username: "Username",
+    usernamePlaceholder: "daneshvar",
+    demoTitle: "Demo accounts",
+    demoNote:
+      "Demo only, not real security. These passwords are sample text for the preview. Nothing is checked on a server.",
+    roleResearcher: "Researcher",
+    roleReviewer: "Reviewer",
+    invalid: "That username and password do not match a demo account.",
+    signOut: "Sign out",
+    accountMenu: "Account",
+    useDemo: "Sign in with this account",
+    returnAfter: "After signing in you will return to the page you asked for.",
   },
 
   about: {

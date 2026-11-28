@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import { toast } from "sonner";
 
+import { RequireSession } from "@/components/auth/require-session";
 import { DatasetCard } from "@/components/datasets/dataset-card";
 import { SupportButton } from "@/components/funding/pledge-dialog";
 import { Avatar, SmearThumb } from "@/components/site/brand";
@@ -44,6 +45,7 @@ export function ResearcherProfilePage({ id }: { id: string }) {
   );
 
   return (
+    <RequireSession>
     <Container className="py-6 sm:py-8">
       <Breadcrumbs
         items={[
@@ -389,5 +391,6 @@ export function ResearcherProfilePage({ id }: { id: string }) {
         </aside>
       </div>
     </Container>
+    </RequireSession>
   );
 }

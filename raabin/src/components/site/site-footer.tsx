@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { YakhteLink } from "@/components/auth/yakhte-link";
 import { RaabinMark } from "@/components/site/brand";
 import { useLanguage } from "@/lib/i18n";
 import { formatPlain } from "@/lib/format";
@@ -64,12 +65,9 @@ export function SiteFooter() {
               {column.links.map((link, index) => (
                 <li key={`${link.href}-${index}`}>
                   {"external" in link && link.external ? (
-                    <a
-                      href={link.href}
-                      className="text-muted-foreground hover:text-foreground text-sm transition"
-                    >
+                    <YakhteLink className="text-muted-foreground hover:text-foreground text-sm transition">
                       {link.label}
-                    </a>
+                    </YakhteLink>
                   ) : (
                     <Link
                       href={link.href}
