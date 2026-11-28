@@ -5,6 +5,7 @@ import Link from "next/link";
 import { RaabinMark } from "@/components/site/brand";
 import { useLanguage } from "@/lib/i18n";
 import { formatPlain } from "@/lib/format";
+import { yakhteHref } from "@/lib/site-paths";
 
 export function SiteFooter() {
   const { t, lang } = useLanguage();
@@ -14,8 +15,9 @@ export function SiteFooter() {
       heading: t.footer.product,
       links: [
         { href: "/datasets", label: t.nav.datasets },
+        { href: "/researchers", label: t.nav.researchers },
         { href: "/publish", label: t.nav.publish },
-        { href: "/annotate", label: t.nav.annotate },
+        { href: yakhteHref(), label: t.nav.annotate, external: true },
         { href: "/funding", label: t.nav.funding },
       ],
     },
@@ -61,12 +63,21 @@ export function SiteFooter() {
             <ul className="mt-3 space-y-2">
               {column.links.map((link, index) => (
                 <li key={`${link.href}-${index}`}>
-                  <Link
-                    href={link.href}
-                    className="text-muted-foreground hover:text-foreground text-sm transition"
-                  >
-                    {link.label}
-                  </Link>
+                  {"external" in link && link.external ? (
+                    <a
+                      href={link.href}
+                      className="text-muted-foreground hover:text-foreground text-sm transition"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-muted-foreground hover:text-foreground text-sm transition"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

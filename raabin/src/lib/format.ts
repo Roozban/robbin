@@ -84,7 +84,10 @@ export function relativeTime(
     Math.round((FIXTURE_TODAY.getTime() - then) / 86_400_000),
   );
 
-  if (days < 45) return t.time.daysAgo(Number(formatNumber(days, lang)) || days);
+  // `daysAgo` interpolates a Latin numeral. Persian digits are applied
+  // afterwards, the same way months and years are. Parsing the already
+  // formatted Persian string back through `Number` yields NaN.
+  if (days < 45) return withNumber(t.time.daysAgo, days, lang);
 
   const months = Math.round(days / 30);
   if (months < 18) return withNumber(t.time.monthsAgo, months, lang);
@@ -130,6 +133,20 @@ export function formatMoney(amount: number, lang: Lang): string {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+/**
+ * Sample pledge amounts in the Persian form. One toman is ten rial.
+ * These are not a conversion of the US-dollar fixture totals.
+ */
+export function formatToman(toman: number, lang: Lang): string {
+  const digits = formatNumber(toman, lang);
+  return `${digits} ${lang === "fa" ? "تومان" : "toman"}`;
+}
+
+export function formatRial(rial: number, lang: Lang): string {
+  const digits = formatNumber(rial, lang);
+  return `${digits} ${lang === "fa" ? "ریال" : "rial"}`;
 }
 
 export function formatPercent(fraction: number, lang: Lang): string {

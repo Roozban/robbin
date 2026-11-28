@@ -25,6 +25,7 @@ export const en = {
   nav: {
     home: "Home",
     datasets: "Datasets",
+    researchers: "Researchers",
     annotate: "Yaakhté",
     funding: "Funding",
     about: "About",
@@ -85,6 +86,13 @@ export const en = {
     yakhtePoint1: "Circle, box, arrow and freehand annotation",
     yakhtePoint2: "Shared projects with per-collaborator access",
     yakhtePoint3: "Export as JSON, or as flattened images",
+    activityTitle: "Recent activity",
+    activityBody:
+      "A sample feed of publishes and updates, drawn from the preview collections. It is not a live record.",
+    activityUpdated: "updated a dataset",
+    activityPublished: "published a dataset",
+    rankingTitle: "Most downloaded",
+    rankingBody: "Ranked from the sample collections.",
   },
 
   datasets: {
@@ -168,6 +176,18 @@ export const en = {
     metaImages: "Images",
     authorsTitle: "Authors",
     relatedTitle: "Related datasets",
+    downloadPreview:
+      "Downloads are switched off in this preview. Nothing is transferred.",
+    citationsSample:
+      "The papers listed here are sample records for this preview. They are not a verified list of the literature.",
+    citationsVerifiedCount:
+      "The citation count above is the published figure for this collection. The rows below stand in for that literature; they are not an extract of it.",
+    samplePlates: "Sample plates",
+    samplePlatesBody:
+      "Stand-in images. Real microscope plates replace these when they are supplied.",
+    plate: (n: number) => `Plate ${n}`,
+    referenceSample:
+      "Sample citation written for this preview, not a published paper.",
   },
 
   researcher: {
@@ -189,6 +209,34 @@ export const en = {
     annotatedImages: (n: number) =>
       n === 1 ? "1 annotated image" : `${n} annotated images`,
     labels: (n: number) => (n === 1 ? "1 label" : `${n} labels`),
+    directoryTitle: "Researchers",
+    directorySubtitle:
+      "Sample profiles for this preview. Every person here is fictional.",
+    search: "Search researchers, affiliations, areas",
+    searchLabel: "Search",
+    filterArea: "Research area",
+    filterAffiliation: "Affiliation",
+    clearFilters: "Clear all",
+    resultCount: (n: number) => (n === 1 ? "1 researcher" : `${n} researchers`),
+    emptyTitle: "No researchers match.",
+    emptyBody: "Try a broader search, or clear a filter.",
+    emptyAction: "Clear filters",
+    statCitations: "Citations",
+    statFollowers: "Followers",
+    citationsOfDatasets:
+      "The citation figure is the sum of the citation counts on the datasets listed on this profile.",
+    about: "About",
+    tabActivity: "Activity",
+    tabPublications: "Publications",
+    collaborators: "Collaborators",
+    collaboratorsEmpty: "No co-authors on the collections listed here.",
+    publicationsNote:
+      "These rows are the sample citation records of the datasets on this profile. They are not a verified bibliography, and the person is a sample profile. Where a dataset is a published collection, its own citation count is the published figure.",
+    activityAnnotated: "updated an annotation project",
+    youEndorsed: (area: string) =>
+      `You endorsed ${area}. This preview does not keep it.`,
+    linkPreview: "This link is visual only in the preview.",
+    projectsTitle: "Projects",
   },
 
   publish: {
@@ -261,6 +309,39 @@ export const en = {
     supportDisabled: "Pledging is disabled in this preview.",
     aboutProject: "About the project",
     status: "Status",
+    whyTitle: "Why this work needs backing",
+    whyBody:
+      "Labelled medical images are slow to make. Support here is for reader time, shared equipment, and keeping the collections open. The figures on these pages are sample amounts for the preview.",
+    sampleMoney:
+      "Project totals are illustrative sample figures in US dollars. They are not an open appeal, and they are not a toman price.",
+    waysTitle: "Three ways to support",
+    wayPlatformTitle: "Support Raabin",
+    wayPlatformBody:
+      "Back the platform itself: curation, hosting, and keeping published collections available.",
+    wayProjectTitle: "Support a project",
+    wayProjectBody:
+      "Back one collection in progress: labelling time, a scanner, or a field study.",
+    wayResearcherTitle: "Support a researcher",
+    wayResearcherBody:
+      "Back a person whose profile is on Raabin. The people shown are fictional sample profiles.",
+    supportersTitle: "Recent supporters",
+    supportersNote:
+      "Names and amounts here are sample entries for the preview. They are not donations, and they do not add up to the totals above.",
+    supportedPlatform: "supported Raabin",
+    supportedProject: "supported a project",
+    supportedResearcher: "supported a researcher",
+    tiersTitle: "Sample pledge amounts",
+    tiersNote:
+      "Choose an amount to see the confirmation. In Persian the choices are sample toman figures, with the rial equivalent. Nothing is charged.",
+    linkedDatasets: "Related datasets",
+    updates: "Updates",
+    supportPlatform: "Support Raabin",
+    supportResearcher: "Support this researcher",
+    supportDataset: "Support this dataset",
+    noPaymentTitle: "Preview only. No payment was made.",
+    noPaymentBody:
+      "This form stores nothing and takes nothing. A live appeal would confirm the amount before any transfer.",
+    pledged: (amount: string) => `Amount shown: ${amount}.`,
   },
 
   annotate: {
@@ -350,6 +431,30 @@ export const en = {
     address: "Tehran, Iran",
   },
 
+  social: {
+    follow: "Follow",
+    following: "Following",
+    save: "Save",
+    saved: "Saved",
+    endorse: "Endorse",
+    endorsed: "Endorsed",
+    preview:
+      "Follow, save, endorse and message are visual only. This preview stores nothing.",
+    message: "Message",
+    messagePerson: (name: string) => `Message ${name}`,
+    messagePreview: "Messaging is visual only. Nothing is sent.",
+    endorseArea: (area: string) => `Endorse ${area}`,
+    endorsedArea: (area: string) => `Endorsed ${area}`,
+    comments: (n: number) => (n === 1 ? "1 comment" : `${n} comments`),
+    followPerson: (name: string) => `Follow ${name}`,
+    followingPerson: (name: string) => `Following ${name}`,
+    saveDataset: (title: string) => `Save ${title}`,
+    savedDataset: (title: string) => `Saved ${title}`,
+    endorsePerson: (name: string) => `Endorse ${name}`,
+    endorsedPerson: (name: string) => `Endorsed ${name}`,
+    rank: (n: number) => `Rank ${n}`,
+  },
+
   common: {
     close: "Close",
     cancel: "Cancel",
@@ -368,5 +473,19 @@ export const en = {
   },
 } as const;
 
+/**
+ * Widen literal strings to `string`, but keep every key and every function's
+ * arguments. `as const` makes the English copy the source of truth for the
+ * shape; without this widening the Persian dictionary would have to repeat
+ * the English text character for character.
+ */
+type Stringify<T> = {
+  [K in keyof T]: T[K] extends string
+    ? string
+    : T[K] extends (...args: infer P) => unknown
+      ? (...args: P) => string
+      : Stringify<T[K]>;
+};
+
 /** The shape every dictionary has to satisfy. */
-export type Dictionary = typeof en;
+export type Dictionary = Stringify<typeof en>;

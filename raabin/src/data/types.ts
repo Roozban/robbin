@@ -82,14 +82,26 @@ export interface Dataset {
   structureNote: Localized;
 }
 
+/** A research area on a profile, with a sample endorsement count. */
+export interface Expertise {
+  area: Localized;
+  /**
+   * Sample endorsements. Only ever attached to the fictional profiles in
+   * `researchers.ts`.
+   */
+  endorsements: number;
+}
+
 export interface Researcher {
   id: string;
   name: Localized;
   /** Academic title, e.g. Associate Professor. */
   title: Localized;
   affiliation: Localized;
+  /** Sample place. These profiles are fictional and based in the preview's city. */
+  location: Localized;
   bio: Localized;
-  expertise: Localized[];
+  expertise: Expertise[];
   joinedAt: string;
   initials: string;
   tint: string;
@@ -100,6 +112,8 @@ export interface Researcher {
     views: number;
     contributions: number;
     annotations: number;
+    /** Sample follower count. Fictional profiles only. */
+    followers: number;
   };
   links: { label: string; href: string }[];
   annotationProjects: {
@@ -132,7 +146,9 @@ export interface FundingProject {
   description: Localized[];
   leadId: string;
   collaboratorIds: string[];
-  /** US dollars. */
+  /** Fixture datasets this appeal is tied to. */
+  datasetIds: string[];
+  /** US dollars. Illustrative sample figures, not an open appeal. */
   targetAmount: number;
   raisedAmount: number;
   backers: number;

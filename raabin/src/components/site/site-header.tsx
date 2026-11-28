@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { RaabinMark } from "@/components/site/brand";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
+import { yakhteHref } from "@/lib/site-paths";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,20 +24,27 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const { t } = useLanguage();
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  // A link tapped in the mobile sheet should close it.
-  useEffect(() => setOpen(false), [pathname]);
+  // The sheet stays open only for the path it was opened on, so a navigation
+  // closes it without an effect.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
 
   const links = [
-    { href: "/datasets", label: t.nav.datasets },
-    { href: "/annotate", label: t.nav.annotate },
-    { href: "/funding", label: t.nav.funding },
-    { href: "/about", label: t.nav.about },
+    { href: "/datasets", label: t.nav.datasets, external: false },
+    { href: "/researchers", label: t.nav.researchers, external: false },
+    { href: yakhteHref(), label: t.nav.annotate, external: true },
+    { href: "/funding", label: t.nav.funding, external: false },
+    { href: "/about", label: t.nav.about, external: false },
   ];
 
   return (
     <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
+      <a
+        href="#content"
+        className="bg-primary text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-lg focus:px-3 focus:py-2"
+      >
+        {t.common.skipToContent}
+      </a>
       <PreviewBanner />
 
       <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 sm:px-6">
@@ -56,7 +64,8 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               label={link.label}
-              active={pathname.startsWith(link.href)}
+              external={link.external}
+              active={!link.external && pathname.startsWith(link.href)}
             />
           ))}
         </nav>
@@ -87,7 +96,7 @@ export function SiteHeader() {
             className="md:hidden"
             aria-label={t.nav.menu}
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpenPath(open ? null : pathname)}
           >
             {open ? <X /> : <Menu />}
           </Button>
@@ -98,21 +107,27 @@ export function SiteHeader() {
         <nav className="bg-background border-t px-4 pt-2 pb-4 md:hidden">
           <ul className="flex flex-col">
             {[
-              { href: "/datasets", label: t.nav.datasets },
-              { href: "/annotate", label: t.nav.annotate },
-              { href: "/funding", label: t.nav.funding },
-              { href: "/about", label: t.nav.about },
-              { href: "/publish", label: t.nav.publish },
-              { href: "/login", label: t.nav.login },
-              { href: "/register", label: t.nav.register },
+              ...links,
+              { href: "/publish", label: t.nav.publish, external: false },
+              { href: "/login", label: t.nav.login, external: false },
+              { href: "/register", label: t.nav.register, external: false },
             ].map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="hover:bg-muted block rounded-lg px-2.5 py-2.5 text-sm font-medium"
-                >
-                  {link.label}
-                </Link>
+                {link.external ? (
+                  <a
+                    href={link.href}
+                    className="hover:bg-muted block rounded-lg px-2.5 py-2.5 text-sm font-medium"
+                  >
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={link.href}
+                    className="hover:bg-muted block rounded-lg px-2.5 py-2.5 text-sm font-medium"
+                  >
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -126,21 +141,28 @@ function NavLink({
   href,
   label,
   active,
+  external = false,
 }: {
   href: string;
   label: string;
   active: boolean;
+  external?: boolean;
 }) {
+  const className = cn(
+    "rounded-lg px-2.5 py-1.5 text-sm font-medium transition",
+    active
+      ? "bg-accent text-accent-foreground"
+      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+  );
+  if (external) {
+    return (
+      <a href={href} className={className}>
+        {label}
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className={cn(
-        "rounded-lg px-2.5 py-1.5 text-sm font-medium transition",
-        active
-          ? "bg-accent text-accent-foreground"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground",
-      )}
-    >
+    <Link href={href} aria-current={active ? "page" : undefined} className={className}>
       {label}
     </Link>
   );

@@ -24,6 +24,7 @@ export const fa: Dictionary = {
   nav: {
     home: "خانه",
     datasets: "مجموعه‌داده‌ها",
+    researchers: "پژوهشگران",
     annotate: "یاخته",
     funding: "تأمین مالی",
     about: "درباره",
@@ -84,6 +85,13 @@ export const fa: Dictionary = {
     yakhtePoint1: "حاشیه‌نگاری دایره، کادر، پیکان و آزاد",
     yakhtePoint2: "پروژه‌های مشترک با سطح دسترسی برای هر همکار",
     yakhtePoint3: "خروجی JSON یا تصویر یکپارچه",
+    activityTitle: "فعالیت اخیر",
+    activityBody:
+      "خوراکی نمونه از انتشارها و به‌روزرسانی‌ها، برگرفته از مجموعه‌های پیش‌نمایش. سابقه‌ی زنده نیست.",
+    activityUpdated: "یک مجموعه‌داده را به‌روزرسانی کرد",
+    activityPublished: "یک مجموعه‌داده منتشر کرد",
+    rankingTitle: "پردریافت‌ترین‌ها",
+    rankingBody: "رتبه‌بندی‌شده از مجموعه‌های نمونه.",
   },
 
   datasets: {
@@ -168,6 +176,18 @@ export const fa: Dictionary = {
     metaImages: "تصویر",
     authorsTitle: "پدیدآورندگان",
     relatedTitle: "مجموعه‌داده‌های مرتبط",
+    downloadPreview:
+      "دریافت در این پیش‌نمایش خاموش است. چیزی منتقل نمی‌شود.",
+    citationsSample:
+      "مقاله‌های این فهرست رکوردهای نمونه برای پیش‌نمایش‌اند، نه فهرست تأییدشده‌ی ادبیات.",
+    citationsVerifiedCount:
+      "عدد استناد بالا رقم منتشرشده‌ی این مجموعه است. ردیف‌های زیر جای آن ادبیات نشسته‌اند و چکیده‌ای از آن نیستند.",
+    samplePlates: "لام‌های نمونه",
+    samplePlatesBody:
+      "تصویرهای جایگزین. لام‌های واقعی میکروسکوپ وقتی فراهم شوند جای این‌ها را می‌گیرند.",
+    plate: (n: number) => `لام ${n}`,
+    referenceSample:
+      "استناد نمونه برای این پیش‌نمایش، نه یک مقاله‌ی منتشرشده.",
   },
 
   researcher: {
@@ -189,6 +209,34 @@ export const fa: Dictionary = {
     joined: (date: string) => `پیوسته از ${date}`,
     annotatedImages: (n: number) => `${n} تصویر حاشیه‌نگاری‌شده`,
     labels: (n: number) => `${n} برچسب`,
+    directoryTitle: "پژوهشگران",
+    directorySubtitle:
+      "پروفایل‌های نمونه برای این پیش‌نمایش. همه‌ی این افراد خیالی‌اند.",
+    search: "جست‌وجوی پژوهشگر، وابستگی، حوزه",
+    searchLabel: "جست‌وجو",
+    filterArea: "حوزه‌ی پژوهش",
+    filterAffiliation: "وابستگی",
+    clearFilters: "پاک کردن همه",
+    resultCount: (n: number) => `${n} پژوهشگر`,
+    emptyTitle: "پژوهشگری با این پالایه نمی‌خواند.",
+    emptyBody: "عبارت کلی‌تری جست‌وجو کنید، یا یک پالایه را بردارید.",
+    emptyAction: "پاک کردن پالایه‌ها",
+    statCitations: "استناد",
+    statFollowers: "دنبال‌کننده",
+    citationsOfDatasets:
+      "عدد استناد، جمع رقم استناد مجموعه‌داده‌هایی است که در این پروفایل آمده‌اند.",
+    about: "درباره",
+    tabActivity: "فعالیت",
+    tabPublications: "انتشارها",
+    collaborators: "همکاران",
+    collaboratorsEmpty: "روی مجموعه‌های این پروفایل، همکار دیگری نیست.",
+    publicationsNote:
+      "این ردیف‌ها رکوردهای نمونه‌ی استناد مجموعه‌داده‌های همین پروفایل‌اند. کتاب‌شناسی تأییدشده نیستند و خود شخص هم نمونه‌ی پیش‌نمایش است. جایی که مجموعه‌داده منتشرشده است، عدد استناد خودش رقم منتشرشده است.",
+    activityAnnotated: "یک پروژه‌ی حاشیه‌نگاری را به‌روزرسانی کرد",
+    youEndorsed: (area: string) =>
+      `${area} را تأیید کردید. این پیش‌نمایش آن را نگه نمی‌دارد.`,
+    linkPreview: "این پیوند در پیش‌نمایش فقط ظاهری است.",
+    projectsTitle: "پروژه‌ها",
   },
 
   publish: {
@@ -262,6 +310,39 @@ export const fa: Dictionary = {
     supportDisabled: "ثبت تعهد در این پیش‌نمایش غیرفعال است.",
     aboutProject: "درباره‌ی پروژه",
     status: "وضعیت",
+    whyTitle: "چرا این کار به پشتیبانی نیاز دارد",
+    whyBody:
+      "ساختن تصویر پزشکی برچسب‌خورده کند است. پشتیبانی اینجا برای زمان خواننده، تجهیزات مشترک، و باز ماندن مجموعه‌هاست. رقم‌های این صفحه‌ها برای پیش‌نمایش نمونه‌اند.",
+    sampleMoney:
+      "جمع پروژه‌ها رقم نمونه‌ی دلار آمریکا است. فراخوان باز نیست و قیمت تومانی هم نیست.",
+    waysTitle: "سه راه پشتیبانی",
+    wayPlatformTitle: "پشتیبانی از رابین",
+    wayPlatformBody:
+      "پشتیبانی از خود سکو: گزینش، میزبانی، و در دسترس ماندن مجموعه‌های منتشرشده.",
+    wayProjectTitle: "پشتیبانی از یک پروژه",
+    wayProjectBody:
+      "پشتیبانی از یک مجموعه در جریان: زمان برچسب‌گذاری، یک پویشگر، یا یک مطالعه‌ی میدانی.",
+    wayResearcherTitle: "پشتیبانی از یک پژوهشگر",
+    wayResearcherBody:
+      "پشتیبانی از کسی که پروفایلش روی رابین است. افراد نمایش‌داده‌شده پروفایل‌های نمونه‌ی خیالی‌اند.",
+    supportersTitle: "پشتیبانان اخیر",
+    supportersNote:
+      "نام‌ها و مبلغ‌های اینجا برای پیش‌نمایش نمونه‌اند. کمک مالی نیستند و با جمع‌های بالا جمع نمی‌شوند.",
+    supportedPlatform: "از رابین پشتیبانی کرد",
+    supportedProject: "از یک پروژه پشتیبانی کرد",
+    supportedResearcher: "از یک پژوهشگر پشتیبانی کرد",
+    tiersTitle: "مبلغ‌های نمونه‌ی تعهد",
+    tiersNote:
+      "مبلغی را انتخاب کنید تا تأیید را ببینید. در فارسی انتخاب‌ها رقم نمونه‌ی تومان‌اند، با معادل ریالی. چیزی دریافت نمی‌شود.",
+    linkedDatasets: "مجموعه‌داده‌های مرتبط",
+    updates: "به‌روزرسانی‌ها",
+    supportPlatform: "پشتیبانی از رابین",
+    supportResearcher: "پشتیبانی از این پژوهشگر",
+    supportDataset: "پشتیبانی از این مجموعه‌داده",
+    noPaymentTitle: "فقط پیش‌نمایش. پرداختی انجام نشد.",
+    noPaymentBody:
+      "این فرم چیزی نگه نمی‌دارد و چیزی نمی‌گیرد. در یک فراخوان واقعی، مبلغ پیش از هر انتقال تأیید می‌شد.",
+    pledged: (amount: string) => `مبلغ نمایش‌داده‌شده: ${amount}.`,
   },
 
   annotate: {
@@ -350,6 +431,30 @@ export const fa: Dictionary = {
     contactSent: "در سایت واقعی، پیام شما اکنون در راه بود.",
     addressTitle: "کجاییم",
     address: "تهران، ایران",
+  },
+
+  social: {
+    follow: "دنبال کردن",
+    following: "دنبال می‌کنید",
+    save: "ذخیره",
+    saved: "ذخیره شد",
+    endorse: "تأیید",
+    endorsed: "تأیید شد",
+    preview:
+      "دنبال‌کردن، ذخیره، تأیید و پیام فقط ظاهری است. این پیش‌نمایش چیزی نگه نمی‌دارد.",
+    message: "پیام",
+    messagePerson: (name: string) => `پیام به ${name}`,
+    messagePreview: "پیام‌رسانی فقط ظاهری است. چیزی فرستاده نمی‌شود.",
+    endorseArea: (area: string) => `تأیید ${area}`,
+    endorsedArea: (area: string) => `${area} تأیید شد`,
+    comments: (n: number) => `${n} دیدگاه`,
+    followPerson: (name: string) => `دنبال کردن ${name}`,
+    followingPerson: (name: string) => `در حال دنبال کردن ${name}`,
+    saveDataset: (title: string) => `ذخیره‌ی ${title}`,
+    savedDataset: (title: string) => `${title} ذخیره شد`,
+    endorsePerson: (name: string) => `تأیید ${name}`,
+    endorsedPerson: (name: string) => `${name} تأیید شد`,
+    rank: (n: number) => `رتبه‌ی ${n}`,
   },
 
   common: {

@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useEstimatedFrameRate } from "@/hooks/use-estimated-frame-rate";
 import { db } from "@/lib/db";
+import { editorPath } from "@/lib/routes";
 import { addExtractedFrame, formatClock, makeThumbnail } from "@/lib/documents";
 import { strings } from "@/lib/strings";
 import type { Doc } from "@/lib/types";
@@ -152,7 +153,7 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
       toast.success(strings.video.extracted, {
         action: {
           label: strings.video.openExtracted,
-          onClick: () => router.push(`/editor/${created.id}`),
+          onClick: () => router.push(editorPath(created.id)),
         },
       });
     } catch (error) {
@@ -267,7 +268,7 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
               .map((frame) => (
                 <Link
                   key={frame.id}
-                  href={`/editor/${frame.id}`}
+                  href={editorPath(frame.id)}
                   className="border-border hover:border-primary shrink-0 overflow-hidden rounded-md border"
                   title={frame.name}
                 >

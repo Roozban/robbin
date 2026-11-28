@@ -14,6 +14,7 @@ import { useAnnotationAutosave } from "@/hooks/use-annotation-autosave";
 import { db } from "@/lib/db";
 import { loadAnnotations, loadImageElement } from "@/lib/documents";
 import { annotationUnit } from "@/lib/geometry";
+import { editorPath } from "@/lib/routes";
 import { strings } from "@/lib/strings";
 import { useEditorStore } from "@/store/editor-store";
 
@@ -108,7 +109,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           </span>
           {doc.sourceVideoId && (
             <Link
-              href={`/editor/${doc.sourceVideoId}`}
+              href={editorPath(doc.sourceVideoId)}
               className="text-muted-foreground hover:text-foreground flex shrink-0 items-center gap-1 text-xs"
             >
               <Film className="size-3.5" />
