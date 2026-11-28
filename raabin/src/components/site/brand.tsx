@@ -76,16 +76,51 @@ const SMEAR_SHIFTS = [
   "40% 78%",
 ];
 
+const PLATES = [
+  "raabin-wbc",
+  "raabin-wbc-segmentation",
+  "raabin-leukemia",
+  "bone-marrow-aspirate",
+  "paediatric-peripheral-smear",
+  "lymph-node-tissue-sections",
+  "platelet-morphology",
+  "field-smartphone-wbc",
+];
+
+export function plateSrc(id: string): string {
+  const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+  const name = PLATES.includes(id) ? id : PLATES[Math.abs(hash(id)) % PLATES.length];
+  return `${base}/plates/${name}.webp`;
+}
+
+function hash(value: string): number {
+  return [...value].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+}
+
 export function SmearThumb({
   tint,
   className,
   variant = 0,
+  plateId,
 }: {
   tint: string;
   className?: string;
   /** Shifts the stand-in plate so neighbouring thumbs are not identical. */
   variant?: number;
+  /** Dataset id. When set, a sample micrograph is shown instead of the gradient. */
+  plateId?: string;
 }) {
+  if (plateId) {
+    return (
+      // Sample plates are local files. next/image cannot optimise a static export.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={plateSrc(plateId)}
+        alt=""
+        className={cn("object-cover", className)}
+      />
+    );
+  }
   return (
     <div
       className={cn("smear relative overflow-hidden", className)}
@@ -123,7 +158,7 @@ export function Avatar({
         "inline-flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white",
         className,
       )}
-      style={{ backgroundColor: tint }}
+      style={{ backgroundColor: `color-mix(in oklch, ${tint} 62%, black)` }}
       aria-hidden="true"
     >
       {initials}

@@ -138,17 +138,20 @@ export function NumberStat({
 export function ProgressBar({
   fraction,
   className,
+  label,
 }: {
   fraction: number;
   className?: string;
+  label?: string;
 }) {
-  const { lang } = useLanguage();
+  const { t, lang } = useLanguage();
   const clamped = Math.min(1, Math.max(0, fraction));
 
   return (
     <div
       className={cn("bg-muted h-2 w-full overflow-hidden rounded-full", className)}
       role="progressbar"
+      aria-label={label ?? t.funding.progress}
       aria-valuenow={Math.round(clamped * 100)}
       aria-valuemin={0}
       aria-valuemax={100}

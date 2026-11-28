@@ -48,6 +48,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" dir="ltr" className={`${inter.variable} ${vazir.variable} h-full antialiased`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('raabin.demo.session'))document.documentElement.dataset.session='1'}catch(e){}",
+          }}
+        />
+      </head>
       <body className="bg-background text-foreground flex h-dvh flex-col">
         <LanguageProvider>
           <TooltipProvider delayDuration={300}>

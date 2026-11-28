@@ -49,14 +49,14 @@ export function EditorWorkspace({
   useEditorShortcuts();
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <header className="border-border bg-card flex items-center gap-3 border-b px-5 py-2.5">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden">
+      <header className="border-border bg-card flex min-w-0 flex-wrap items-center gap-2 border-b px-3 py-2.5 sm:px-5">
         {header}
-        <div className="ml-auto flex items-center gap-2">{headerActions}</div>
+        <div className="ms-auto flex min-w-0 items-center gap-2">{headerActions}</div>
       </header>
 
-      <div className="flex min-h-0 flex-1">
-        <div className="canvas-field relative min-w-0 flex-1">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col md:flex-row">
+        <div className="canvas-field relative min-h-48 min-w-0 flex-1 overflow-hidden">
           <ToolRail />
           <AnnotationCanvas
             image={image}

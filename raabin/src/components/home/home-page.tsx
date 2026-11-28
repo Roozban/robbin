@@ -128,6 +128,7 @@ export function HomePage() {
                       className="hover:border-primary/50 mt-3 flex min-w-0 items-center gap-3 rounded-lg border p-2 transition"
                     >
                       <SmearThumb
+                        plateId={item.dataset.id}
                         tint={item.dataset.tint}
                         variant={smearVariant(item.dataset.id)}
                         className="size-14 shrink-0 rounded-md"
@@ -166,6 +167,7 @@ export function HomePage() {
                       {formatCompact(index + 1, lang)}
                     </span>
                     <SmearThumb
+                      plateId={dataset.id}
                       tint={dataset.tint}
                       variant={smearVariant(dataset.id)}
                       className="size-10 shrink-0 rounded-md"

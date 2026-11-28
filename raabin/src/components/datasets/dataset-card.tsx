@@ -41,7 +41,8 @@ export function DatasetCard({ dataset }: { dataset: Dataset }) {
         <SmearThumb
           tint={dataset.tint}
           variant={smearVariant(dataset.id)}
-          className="aspect-4/3 w-full"
+          plateId={dataset.id}
+          className="aspect-video w-full"
         />
         <div className="px-3 pt-2.5 pb-2">
           <Badge variant="secondary">{licence}</Badge>

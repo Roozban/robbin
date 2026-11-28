@@ -243,9 +243,10 @@ export function DatasetPage({ id }: { id: string }) {
                     <li key={index}>
                       <figure className="border-border overflow-hidden rounded-lg border">
                         <SmearThumb
+                          plateId={dataset.id}
                           tint={dataset.tint}
                           variant={smearVariant(dataset.id) + index}
-                          className="aspect-4/3 w-full"
+                          className="aspect-video w-full"
                         />
                         <figcaption className="text-muted-foreground px-2 py-1.5 text-[11px]">
                           {localiseDigits(t.dataset.plate(index + 1), lang)}
@@ -254,6 +255,7 @@ export function DatasetPage({ id }: { id: string }) {
                     </li>
                   ))}
                 </ul>
+                <p className="text-muted-foreground mt-2 text-[11px]">{t.datasets.plateCredit}</p>
               </section>
 
               <section>
@@ -430,6 +432,7 @@ export function DatasetPage({ id }: { id: string }) {
                       className="hover:border-primary/50 flex items-center gap-2 rounded-lg border p-1.5 transition"
                     >
                       <SmearThumb
+                        plateId={item.id}
                         tint={item.tint}
                         variant={smearVariant(item.id)}
                         className="size-12 shrink-0 rounded-md"

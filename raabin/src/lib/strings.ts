@@ -97,6 +97,8 @@ export const en = {
 
   datasets: {
     title: "Datasets",
+    plateCredit:
+      "Sample plates shipped with this repository. The paediatric crop is the included neonate smear; the others are crops of the supplied field images.",
     subtitle: "Labelled medical image collections, free to download and cite.",
     search: "Search datasets, authors, sample types",
     searchLabel: "Search",
@@ -359,6 +361,7 @@ export const en = {
 
   funding: {
     title: "Funding projects",
+    progress: "Funding progress",
     subtitle:
       "Research that needs backing: equipment, access to samples, annotation time, or money.",
     notActive: "Funding is not open yet.",

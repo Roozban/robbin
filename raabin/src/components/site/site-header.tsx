@@ -81,7 +81,7 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             size="icon-sm"
-            className="md:hidden"
+            className="min-h-11 min-w-11 md:hidden"
             aria-label={t.nav.menu}
             aria-expanded={open}
             onClick={() => setOpenPath(open ? null : pathname)}
@@ -160,10 +160,10 @@ function LanguageToggle() {
     <Button
       variant="ghost"
       size="sm"
+      className="min-h-11 min-w-11 gap-1.5 sm:min-h-0 sm:min-w-0"
       onClick={toggle}
       aria-label={t.nav.language}
       title={t.nav.language}
-      className="gap-1.5"
     >
       <Globe className="size-4" />
       <span className={cn("hidden sm:inline", lang === "en" ? "font-[var(--font-persian)]" : undefined)}>
