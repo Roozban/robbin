@@ -84,6 +84,13 @@ export const fa: Dictionary = {
     yakhtePoint1: "حاشیه‌نگاری دایره، کادر، پیکان و آزاد",
     yakhtePoint2: "پروژه‌های مشترک با سطح دسترسی برای هر همکار",
     yakhtePoint3: "خروجی JSON یا تصویر یکپارچه",
+    activityTitle: "فعالیت اخیر",
+    activityBody:
+      "خوراکی نمونه از انتشارها و به‌روزرسانی‌ها، برگرفته از مجموعه‌های پیش‌نمایش. سابقه‌ی زنده نیست.",
+    activityUpdated: "یک مجموعه‌داده را به‌روزرسانی کرد",
+    activityPublished: "یک مجموعه‌داده منتشر کرد",
+    rankingTitle: "پردریافت‌ترین‌ها",
+    rankingBody: "رتبه‌بندی‌شده از مجموعه‌های نمونه.",
   },
 
   datasets: {
@@ -168,6 +175,18 @@ export const fa: Dictionary = {
     metaImages: "تصویر",
     authorsTitle: "پدیدآورندگان",
     relatedTitle: "مجموعه‌داده‌های مرتبط",
+    downloadPreview:
+      "دریافت در این پیش‌نمایش خاموش است. چیزی منتقل نمی‌شود.",
+    citationsSample:
+      "مقاله‌های این فهرست رکوردهای نمونه برای پیش‌نمایش‌اند، نه فهرست تأییدشده‌ی ادبیات.",
+    citationsVerifiedCount:
+      "عدد استناد بالا رقم منتشرشده‌ی این مجموعه است. ردیف‌های زیر جای آن ادبیات نشسته‌اند و چکیده‌ای از آن نیستند.",
+    samplePlates: "لام‌های نمونه",
+    samplePlatesBody:
+      "تصویرهای جایگزین. لام‌های واقعی میکروسکوپ وقتی فراهم شوند جای این‌ها را می‌گیرند.",
+    plate: (n: number) => `لام ${n}`,
+    referenceSample:
+      "استناد نمونه برای این پیش‌نمایش، نه یک مقاله‌ی منتشرشده.",
   },
 
   researcher: {
@@ -350,6 +369,25 @@ export const fa: Dictionary = {
     contactSent: "در سایت واقعی، پیام شما اکنون در راه بود.",
     addressTitle: "کجاییم",
     address: "تهران، ایران",
+  },
+
+  social: {
+    follow: "دنبال کردن",
+    following: "دنبال می‌کنید",
+    save: "ذخیره",
+    saved: "ذخیره شد",
+    endorse: "تأیید",
+    endorsed: "تأیید شد",
+    preview:
+      "دنبال‌کردن، ذخیره و تأیید فقط ظاهری است. این پیش‌نمایش چیزی نگه نمی‌دارد.",
+    comments: (n: number) => `${n} دیدگاه`,
+    followPerson: (name: string) => `دنبال کردن ${name}`,
+    followingPerson: (name: string) => `در حال دنبال کردن ${name}`,
+    saveDataset: (title: string) => `ذخیره‌ی ${title}`,
+    savedDataset: (title: string) => `${title} ذخیره شد`,
+    endorsePerson: (name: string) => `تأیید ${name}`,
+    endorsedPerson: (name: string) => `${name} تأیید شد`,
+    rank: (n: number) => `رتبه‌ی ${n}`,
   },
 
   common: {

@@ -6,7 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useState,
+  useSyncExternalStore,
 } from "react";
 
 import { en, type Dictionary } from "./strings";
@@ -16,6 +16,44 @@ export type Lang = "en" | "fa";
 
 const DICTIONARIES: Record<Lang, Dictionary> = { en, fa };
 const STORAGE_KEY = "raabin.lang";
+const LANG_EVENT = "raabin-lang";
+
+/**
+ * In-memory choice used when storage is blocked, and as the value React
+ * reads synchronously. `null` means "fall through to localStorage".
+ */
+let memoryLang: Lang | null = null;
+
+function readStored(): Lang | null {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "fa" || stored === "en") return stored;
+  } catch {
+    // Private browsing, or storage blocked.
+  }
+  return null;
+}
+
+function getSnapshot(): Lang {
+  return memoryLang ?? readStored() ?? "en";
+}
+
+function getServerSnapshot(): Lang {
+  return "en";
+}
+
+function subscribe(onStoreChange: () => void) {
+  const onStorage = () => {
+    memoryLang = null;
+    onStoreChange();
+  };
+  window.addEventListener(LANG_EVENT, onStoreChange);
+  window.addEventListener("storage", onStorage);
+  return () => {
+    window.removeEventListener(LANG_EVENT, onStoreChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
 
 interface LanguageValue {
   lang: Lang;
@@ -35,21 +73,14 @@ const LanguageContext = createContext<LanguageValue | null>(null);
  * every route under /fa would double the exported pages and every link in
  * the app. One document, one dictionary swap, `dir` flipped on <html>.
  *
- * The first render is always English, on the server and on the client, so
- * hydration matches. The stored choice is applied in an effect straight
- * after mount.
+ * The first render is always English, on the server and during hydration,
+ * so the static HTML matches. The stored choice is read once the client
+ * store subscribes.
  */
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
-
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "fa" || stored === "en") setLangState(stored);
-    } catch {
-      // Private browsing, or storage blocked. English it is.
-    }
-  }, []);
+  // Server and the hydration render are English. The stored choice is read
+  // on the client afterwards, which is what a static export can do.
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   // `dir` and `lang` belong on <html>, which React does not own here, so
   // they are set imperatively. Everything downstream reads the context.
@@ -60,12 +91,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
+    memoryLang = next;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Not fatal: the choice just will not survive a reload.
     }
+    window.dispatchEvent(new Event(LANG_EVENT));
   }, []);
 
   const value = useMemo<LanguageValue>(

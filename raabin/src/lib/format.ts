@@ -84,7 +84,10 @@ export function relativeTime(
     Math.round((FIXTURE_TODAY.getTime() - then) / 86_400_000),
   );
 
-  if (days < 45) return t.time.daysAgo(Number(formatNumber(days, lang)) || days);
+  // `daysAgo` interpolates a Latin numeral. Persian digits are applied
+  // afterwards, the same way months and years are. Parsing the already
+  // formatted Persian string back through `Number` yields NaN.
+  if (days < 45) return withNumber(t.time.daysAgo, days, lang);
 
   const months = Math.round(days / 30);
   if (months < 18) return withNumber(t.time.monthsAgo, months, lang);

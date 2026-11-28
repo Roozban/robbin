@@ -67,16 +67,32 @@ export function YakhteMark({ className }: { className?: string }) {
  * heavy and not ours to redistribute. Real plates replace `.smear` when the
  * client provides them.
  */
+const SMEAR_SHIFTS = [
+  "0% 0%",
+  "28% 18%",
+  "62% 8%",
+  "12% 64%",
+  "74% 48%",
+  "40% 78%",
+];
+
 export function SmearThumb({
   tint,
   className,
+  variant = 0,
 }: {
   tint: string;
   className?: string;
+  /** Shifts the stand-in plate so neighbouring thumbs are not identical. */
+  variant?: number;
 }) {
   return (
     <div
       className={cn("smear relative overflow-hidden", className)}
+      style={{
+        backgroundPosition: SMEAR_SHIFTS[Math.abs(variant) % SMEAR_SHIFTS.length],
+        backgroundSize: "165% 165%",
+      }}
       aria-hidden="true"
     >
       <div

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { RaabinMark } from "@/components/site/brand";
 import { Button } from "@/components/ui/button";
@@ -23,10 +23,10 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const { t } = useLanguage();
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  // A link tapped in the mobile sheet should close it.
-  useEffect(() => setOpen(false), [pathname]);
+  // The sheet stays open only for the path it was opened on, so a navigation
+  // closes it without an effect.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
 
   const links = [
     { href: "/datasets", label: t.nav.datasets },
@@ -37,6 +37,12 @@ export function SiteHeader() {
 
   return (
     <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
+      <a
+        href="#content"
+        className="bg-primary text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-lg focus:px-3 focus:py-2"
+      >
+        {t.common.skipToContent}
+      </a>
       <PreviewBanner />
 
       <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 sm:px-6">
@@ -87,7 +93,7 @@ export function SiteHeader() {
             className="md:hidden"
             aria-label={t.nav.menu}
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpenPath(open ? null : pathname)}
           >
             {open ? <X /> : <Menu />}
           </Button>
@@ -134,6 +140,7 @@ function NavLink({
   return (
     <Link
       href={href}
+      aria-current={active ? "page" : undefined}
       className={cn(
         "rounded-lg px-2.5 py-1.5 text-sm font-medium transition",
         active

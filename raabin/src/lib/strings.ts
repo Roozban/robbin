@@ -85,6 +85,13 @@ export const en = {
     yakhtePoint1: "Circle, box, arrow and freehand annotation",
     yakhtePoint2: "Shared projects with per-collaborator access",
     yakhtePoint3: "Export as JSON, or as flattened images",
+    activityTitle: "Recent activity",
+    activityBody:
+      "A sample feed of publishes and updates, drawn from the preview collections. It is not a live record.",
+    activityUpdated: "updated a dataset",
+    activityPublished: "published a dataset",
+    rankingTitle: "Most downloaded",
+    rankingBody: "Ranked from the sample collections.",
   },
 
   datasets: {
@@ -168,6 +175,18 @@ export const en = {
     metaImages: "Images",
     authorsTitle: "Authors",
     relatedTitle: "Related datasets",
+    downloadPreview:
+      "Downloads are switched off in this preview. Nothing is transferred.",
+    citationsSample:
+      "The papers listed here are sample records for this preview. They are not a verified list of the literature.",
+    citationsVerifiedCount:
+      "The citation count above is the published figure for this collection. The rows below stand in for that literature; they are not an extract of it.",
+    samplePlates: "Sample plates",
+    samplePlatesBody:
+      "Stand-in images. Real microscope plates replace these when they are supplied.",
+    plate: (n: number) => `Plate ${n}`,
+    referenceSample:
+      "Sample citation written for this preview, not a published paper.",
   },
 
   researcher: {
@@ -350,6 +369,25 @@ export const en = {
     address: "Tehran, Iran",
   },
 
+  social: {
+    follow: "Follow",
+    following: "Following",
+    save: "Save",
+    saved: "Saved",
+    endorse: "Endorse",
+    endorsed: "Endorsed",
+    preview:
+      "Follow, save and endorse are visual only. This preview stores nothing.",
+    comments: (n: number) => (n === 1 ? "1 comment" : `${n} comments`),
+    followPerson: (name: string) => `Follow ${name}`,
+    followingPerson: (name: string) => `Following ${name}`,
+    saveDataset: (title: string) => `Save ${title}`,
+    savedDataset: (title: string) => `Saved ${title}`,
+    endorsePerson: (name: string) => `Endorse ${name}`,
+    endorsedPerson: (name: string) => `Endorsed ${name}`,
+    rank: (n: number) => `Rank ${n}`,
+  },
+
   common: {
     close: "Close",
     cancel: "Cancel",
@@ -368,5 +406,19 @@ export const en = {
   },
 } as const;
 
+/**
+ * Widen literal strings to `string`, but keep every key and every function's
+ * arguments. `as const` makes the English copy the source of truth for the
+ * shape; without this widening the Persian dictionary would have to repeat
+ * the English text character for character.
+ */
+type Stringify<T> = {
+  [K in keyof T]: T[K] extends string
+    ? string
+    : T[K] extends (...args: infer P) => unknown
+      ? (...args: P) => string
+      : Stringify<T[K]>;
+};
+
 /** The shape every dictionary has to satisfy. */
-export type Dictionary = typeof en;
+export type Dictionary = Stringify<typeof en>;

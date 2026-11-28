@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/lib/i18n";
+import { SocialPreviewProvider } from "@/lib/social-preview";
 import { en } from "@/lib/strings";
 
 import "./globals.css";
@@ -50,13 +51,15 @@ export default function RootLayout({
     <html lang="en" dir="ltr" className={`${inter.variable} h-full antialiased`}>
       <body className="bg-background text-foreground flex min-h-full flex-col">
         <LanguageProvider>
-          <TooltipProvider delayDuration={300}>
-            <SiteHeader />
-            <main id="content" className="flex-1">
-              {children}
-            </main>
-            <SiteFooter />
-          </TooltipProvider>
+          <SocialPreviewProvider>
+            <TooltipProvider delayDuration={300}>
+              <SiteHeader />
+              <main id="content" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
+              <SiteFooter />
+            </TooltipProvider>
+          </SocialPreviewProvider>
         </LanguageProvider>
         <Toaster position="bottom-right" />
       </body>
