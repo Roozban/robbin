@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { RequireSession } from "@/components/auth/require-session";
 import { PledgeDialog } from "@/components/funding/pledge-dialog";
 import { SupporterList } from "@/components/funding/supporter-list";
 import { Avatar, SmearThumb } from "@/components/site/brand";
@@ -46,6 +47,7 @@ export function ProjectPage({ id }: { id: string }) {
   const entries = supportersFor(project.id);
 
   return (
+    <RequireSession>
     <Container className="py-6 sm:py-8">
       <Breadcrumbs
         items={[
@@ -222,6 +224,7 @@ export function ProjectPage({ id }: { id: string }) {
 
       <PledgeDialog open={open} onOpenChange={setOpen} title={t.funding.support} />
     </Container>
+    </RequireSession>
   );
 }
 

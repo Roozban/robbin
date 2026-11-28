@@ -1,0 +1,71 @@
+"use client";
+
+import Link from "next/link";
+
+import { Avatar } from "@/components/site/brand";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { getResearcher } from "@/data/researchers";
+import { accountFor, signOutDemo } from "@/lib/demo-auth";
+import { useDemoSession } from "@/lib/demo-session";
+import { useLanguage } from "@/lib/i18n";
+
+export function AccountMenu({ compact = false }: { compact?: boolean }) {
+  const { t, lang } = useLanguage();
+  const session = useDemoSession();
+  const account = accountFor(session);
+  const person = account ? getResearcher(account.researcherId) : undefined;
+
+  if (!session || !person) {
+    if (compact) {
+      return (
+        <Link
+          href="/login"
+          className="hover:bg-muted block rounded-lg px-2.5 py-2.5 text-sm font-medium"
+        >
+          {t.nav.login}
+        </Link>
+      );
+    }
+    return (
+      <Button asChild variant="outline" size="sm">
+        <Link href="/login">{t.nav.login}</Link>
+      </Button>
+    );
+  }
+
+  if (compact) {
+    return (
+      <button
+        type="button"
+        className="hover:bg-muted block w-full rounded-lg px-2.5 py-2.5 text-start text-sm font-medium"
+        onClick={() => signOutDemo()}
+      >
+        {t.auth.signOut}
+      </button>
+    );
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" size="sm" className="gap-2" aria-label={t.auth.accountMenu}>
+          <Avatar initials={person.initials} tint={person.tint} className="size-5 text-[10px]" />
+          <span className="max-w-32 truncate">{person.name[lang]}</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>{person.name[lang]}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => signOutDemo()}>{t.auth.signOut}</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

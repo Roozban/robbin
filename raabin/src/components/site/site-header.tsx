@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { Globe, Menu, X } from "lucide-react";
 import { useState } from "react";
 
+import { AccountMenu } from "@/components/auth/account-menu";
+import { YakhteLink } from "@/components/auth/yakhte-link";
 import { RaabinMark } from "@/components/site/brand";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
@@ -82,13 +84,7 @@ export function SiteHeader() {
             <Link href="/publish">{t.nav.publish}</Link>
           </Button>
 
-          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
-            <Link href="/login">{t.nav.login}</Link>
-          </Button>
-
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/register">{t.nav.register}</Link>
-          </Button>
+          <AccountMenu />
 
           <Button
             variant="ghost"
@@ -109,17 +105,12 @@ export function SiteHeader() {
             {[
               ...links,
               { href: "/publish", label: t.nav.publish, external: false },
-              { href: "/login", label: t.nav.login, external: false },
-              { href: "/register", label: t.nav.register, external: false },
             ].map((link) => (
               <li key={link.href}>
                 {link.external ? (
-                  <a
-                    href={link.href}
-                    className="hover:bg-muted block rounded-lg px-2.5 py-2.5 text-sm font-medium"
-                  >
+                  <YakhteLink className="hover:bg-muted block rounded-lg px-2.5 py-2.5 text-sm font-medium">
                     {link.label}
-                  </a>
+                  </YakhteLink>
                 ) : (
                   <Link
                     href={link.href}
@@ -155,11 +146,7 @@ function NavLink({
       : "text-muted-foreground hover:bg-muted hover:text-foreground",
   );
   if (external) {
-    return (
-      <a href={href} className={className}>
-        {label}
-      </a>
-    );
+    return <YakhteLink className={className}>{label}</YakhteLink>;
   }
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className={className}>

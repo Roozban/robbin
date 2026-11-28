@@ -5,8 +5,9 @@ import { ChevronDown, ChevronRight, Download, Quote } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import { RequireSession } from "@/components/auth/require-session";
 import { SupportButton } from "@/components/funding/pledge-dialog";
-import { YakhteMark, SmearThumb, Avatar } from "@/components/site/brand";
+import { SmearThumb, Avatar } from "@/components/site/brand";
 import {
   Breadcrumbs,
   Container,
@@ -39,7 +40,6 @@ import {
   relativeTime,
 } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n";
-import { yakhteHref } from "@/lib/site-paths";
 import { cn } from "@/lib/utils";
 
 /**
@@ -72,6 +72,7 @@ export function DatasetPage({ id }: { id: string }) {
   }
 
   return (
+    <RequireSession>
     <Container className="py-6 sm:py-8">
       <Breadcrumbs
         items={[
@@ -100,12 +101,6 @@ export function DatasetPage({ id }: { id: string }) {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Button asChild>
-            <a href={yakhteHref(`dataset=${dataset.id}`)}>
-              <YakhteMark className="size-4" />
-              {t.dataset.openInYakhte}
-            </a>
-          </Button>
           <Button
             type="button"
             variant="outline"
@@ -135,7 +130,7 @@ export function DatasetPage({ id }: { id: string }) {
       </div>
 
       <p className="text-muted-foreground mt-3 max-w-2xl text-xs leading-relaxed">
-        {t.dataset.openInYakhteHint} {t.social.preview}
+        {t.social.preview}
       </p>
 
       <ul className="mt-4 grid gap-2">
@@ -439,6 +434,7 @@ export function DatasetPage({ id }: { id: string }) {
         </aside>
       </div>
     </Container>
+    </RequireSession>
   );
 }
 
