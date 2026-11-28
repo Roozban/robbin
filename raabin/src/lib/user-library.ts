@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-import { datasets as fixtureDatasets, getDataset } from "@/data/datasets";
+import { datasets as fixtureDatasets, datasetsByAuthor, getDataset } from "@/data/datasets";
 import { projectsFor } from "@/data/projects";
 import type { Dataset, LicenceId, ModalityId, SampleTypeId } from "@/data/types";
 import type { Localized } from "@/lib/i18n";
@@ -51,6 +51,20 @@ export interface SamplePledge {
   at: string;
 }
 
+export interface MailMessage {
+  id: string;
+  fromId: string;
+  body: Localized;
+  at: string;
+}
+
+export interface MailThread {
+  id: string;
+  /** The other person in the conversation. */
+  withId: string;
+  messages: MailMessage[];
+}
+
 export interface UserLibrary {
   owned: OwnedDataset[];
   /** Fixture id -> replacement fields from this browser. */
@@ -60,6 +74,7 @@ export interface UserLibrary {
   savedIds: string[];
   followedIds: string[];
   pledges: SamplePledge[];
+  threads: MailThread[];
 }
 
 const listeners = new Set<() => void>();
@@ -67,6 +82,61 @@ let version = 0;
 
 function keyFor(username: string): string {
   return `raabin.library.${username}`;
+}
+
+function seedThreads(researcherId: string): MailThread[] {
+  const others = [
+    "a-mehregan",
+    "sh-vafaei",
+    "k-partovi",
+    "m-solhjou",
+    "b-nikfar",
+    "n-daneshvar",
+  ].filter((id) => id && id !== researcherId);
+  const first = others[0];
+  const second = others[1];
+  if (!first || !second) return [];
+  return [
+    {
+      id: `thread-${first}`,
+      withId: first,
+      messages: [
+        {
+          id: `${first}-1`,
+          fromId: first,
+          at: "2026-11-18T09:30:00.000Z",
+          body: {
+            en: "Could you share the labelling notes for the paediatric smears?",
+            fa: "یادداشت‌های برچسب‌گذاری گسترش‌های کودکان را می‌فرستید؟",
+          },
+        },
+        {
+          id: `${first}-2`,
+          fromId: researcherId,
+          at: "2026-11-18T14:10:00.000Z",
+          body: {
+            en: "Yes. They are with the dataset description in this preview.",
+            fa: "بله. در همین پیش‌نمایش کنار شرح مجموعه‌داده هستند.",
+          },
+        },
+      ],
+    },
+    {
+      id: `thread-${second}`,
+      withId: second,
+      messages: [
+        {
+          id: `${second}-1`,
+          fromId: second,
+          at: "2026-11-22T11:00:00.000Z",
+          body: {
+            en: "The open benchmark is ready for another reader when you are.",
+            fa: "محک باز آماده است که خواننده‌ی دیگری هم آن را ببیند.",
+          },
+        },
+      ],
+    },
+  ];
 }
 
 function emptyLibrary(username: string): UserLibrary {
@@ -82,6 +152,7 @@ function emptyLibrary(username: string): UserLibrary {
     pledges: first
       ? [{ id: `sample-${first.id}`, projectId: first.id, amountUsd: 25, at: "2026-11-01" }]
       : [],
+    threads: seedThreads(account?.researcherId ?? ""),
   };
 }
 
@@ -100,6 +171,7 @@ export function readLibrary(username: string): UserLibrary {
       savedIds: parsed.savedIds ?? [],
       followedIds: parsed.followedIds ?? [],
       pledges: parsed.pledges ?? [],
+      threads: parsed.threads ?? emptyLibrary(username).threads,
     };
   } catch {
     return emptyLibrary(username);
@@ -249,6 +321,127 @@ export function resolveDataset(id: string): Dataset | undefined {
     if (fixture && !library.hidden.includes(id)) return fixture;
   }
   return getDataset(id);
+}
+
+export function appendMail(username: string, withId: string, fromId: string, text: string): void {
+  const message: MailMessage = {
+    id: `msg-${Date.now().toString(36)}`,
+    fromId,
+    at: new Date().toISOString(),
+    body: { en: text, fa: text },
+  };
+  updateLibrary(username, (library) => {
+    const existing = library.threads.find((thread) => thread.withId === withId);
+    if (!existing) {
+      return {
+        ...library,
+        threads: [{ id: `thread-${withId}`, withId, messages: [message] }, ...library.threads],
+      };
+    }
+    return {
+      ...library,
+      threads: library.threads.map((thread) =>
+        thread.withId === withId ? { ...thread, messages: [...thread.messages, message] } : thread,
+      ),
+    };
+  });
+}
+
+export function removeOwnedDataset(username: string, id: string, fixture: boolean): void {
+  updateLibrary(username, (current) =>
+    fixture
+      ? {
+          ...current,
+          hidden: current.hidden.includes(id) ? current.hidden : [...current.hidden, id],
+        }
+      : { ...current, owned: current.owned.filter((item) => item.id !== id) },
+  );
+}
+
+export function setOwnedStatus(
+  username: string,
+  id: string,
+  fixture: boolean,
+  status: OwnedDataset["status"],
+): void {
+  const ownerId = ownerResearcherId(username);
+  updateLibrary(username, (current) => {
+    if (!fixture) {
+      return {
+        ...current,
+        owned: current.owned.map((item) => (item.id === id ? { ...item, status } : item)),
+      };
+    }
+    const dataset = getDataset(id);
+    if (!dataset) return current;
+    const existing = current.edits[id];
+    const base: OwnedDataset = existing ?? {
+      id,
+      status,
+      visibility: "public",
+      title: dataset.title,
+      summary: dataset.summary,
+      description: dataset.description,
+      sampleTypes: dataset.sampleTypes,
+      modalities: dataset.modalities,
+      labels: "",
+      licence: dataset.licence,
+      imageCount: dataset.imageCount,
+      fileCount: dataset.fileCount,
+      formats: dataset.formats,
+      sizeGb: dataset.sizeGb,
+      collaboratorIds: dataset.authorIds.filter((author) => author !== ownerId),
+      fundingProjectId: "",
+      previewNames: [],
+      createdAt: dataset.publishedAt,
+      updatedAt: new Date().toISOString(),
+    };
+    return {
+      ...current,
+      edits: { ...current.edits, [id]: { ...base, status, updatedAt: new Date().toISOString() } },
+    };
+  });
+}
+
+export interface DraftRow {
+  id: string;
+  title: Localized;
+  fixture: boolean;
+}
+
+/** Published and draft datasets for the signed-in owner of this profile. */
+export function ownerCollections(personId: string, library: UserLibrary): {
+  published: Dataset[];
+  drafts: DraftRow[];
+} {
+  const drafts: DraftRow[] = [];
+  const published: Dataset[] = [];
+  for (const dataset of datasetsByAuthor(personId)) {
+    if (library.hidden.includes(dataset.id)) continue;
+    const edit = library.edits[dataset.id];
+    if (edit?.status === "draft") {
+      drafts.push({ id: dataset.id, title: edit.title, fixture: true });
+      continue;
+    }
+    published.push(applyEdit(dataset, edit, personId));
+  }
+  for (const item of library.owned) {
+    if (item.status === "draft") {
+      drafts.push({ id: item.id, title: item.title, fixture: false });
+    } else {
+      published.push(ownedToDataset(item, personId));
+    }
+  }
+  return { published, drafts };
+}
+
+export function savedDatasets(library: UserLibrary, ownerId: string): Dataset[] {
+  return library.savedIds.flatMap((id) => {
+    const owned = library.owned.find((item) => item.id === id);
+    if (owned) return [ownedToDataset(owned, ownerId)];
+    const fixture = getDataset(id);
+    return fixture ? [fixture] : [];
+  });
 }
 
 export function datasetPath(id: string): string {
