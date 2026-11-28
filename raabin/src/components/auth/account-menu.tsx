@@ -66,7 +66,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
       <DropdownMenuContent align="end" className="min-w-52">
         <DropdownMenuLabel>{person.name[lang]}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="whitespace-nowrap" onSelect={() => router.push("/me")}>{t.me.menu}</DropdownMenuItem>
+        <DropdownMenuItem className="whitespace-nowrap" onSelect={() => router.push(`/researchers/${person.id}`)}>{t.me.menu}</DropdownMenuItem>
         <DropdownMenuItem className="whitespace-nowrap" onSelect={() => router.push("/me/publish")}>{t.me.publish}</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="whitespace-nowrap" onSelect={() => signOutDemo()}>{t.auth.signOut}</DropdownMenuItem>

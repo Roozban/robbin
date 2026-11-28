@@ -2,11 +2,20 @@
 
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 import { RequireSession } from "@/components/auth/require-session";
 import { DatasetCard } from "@/components/datasets/dataset-card";
 import { SupportButton } from "@/components/funding/pledge-dialog";
+import {
+  ComposeDialog,
+  DatasetActions,
+  EditProfileDialog,
+  MessagesDialog,
+  PeopleDialog,
+  sampleFollowers,
+} from "@/components/researchers/profile-owner";
 import { Avatar, SmearThumb } from "@/components/site/brand";
 import {
   Breadcrumbs,
@@ -19,6 +28,9 @@ import { EndorseButton, FollowButton } from "@/components/social/actions";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getResearcher } from "@/data/researchers";
+import { accountFor } from "@/lib/demo-auth";
+import { useDemoSession } from "@/lib/demo-session";
+import { smearVariant } from "@/lib/dataset-text";
 import {
   formatDate,
   formatNumber,
@@ -29,20 +41,43 @@ import {
 import { useLanguage } from "@/lib/i18n";
 import { buildProfile } from "@/lib/researcher-profile";
 import { useSocialPreview } from "@/lib/social-preview";
-import { smearVariant } from "@/lib/dataset-text";
+import { datasetPath, ownerCollections, savedDatasets, useUserLibrary } from "@/lib/user-library";
 
 export function ResearcherProfilePage({ id }: { id: string }) {
   const person = getResearcher(id);
   const { t, lang } = useLanguage();
   const social = useSocialPreview();
+  const session = useDemoSession();
+  const bundle = useUserLibrary();
+  const [peopleOpen, setPeopleOpen] = useState(false);
+  const [peopleTab, setPeopleTab] = useState<"followers" | "following">("followers");
+  const [inboxOpen, setInboxOpen] = useState(false);
+  const [composeOpen, setComposeOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
 
   if (!person) return null;
 
   const profile = buildProfile(person);
+  const account = accountFor(session);
+  const owner = account?.researcherId === person.id && bundle != null;
+  const library = owner && bundle ? bundle.library : null;
+  const collections = library ? ownerCollections(person.id, library) : null;
+  const datasets = collections?.published ?? profile.datasets;
+  const saved = library && bundle ? savedDatasets(library, person.id) : [];
+  const followingPeople = (library?.followedIds ?? []).flatMap((followedId) => {
+    const researcher = getResearcher(followedId);
+    return researcher ? [researcher] : [];
+  });
+  const edits = library?.profile ?? null;
   const name = person.name[lang];
+  const titleText = edits?.title[lang] || person.title[lang];
+  const affiliationText = edits?.affiliation[lang] || person.affiliation[lang];
+  const locationText = edits?.location[lang] || person.location[lang];
+  const bioText = edits?.bio[lang] || person.bio[lang];
   const endorsedNow = person.expertise.filter((skill) =>
     social.isSkillEndorsed(person.id, skill.area.en),
   );
+  const supportProject = profile.projects.find((item) => item.leadId === person.id) ?? profile.projects[0];
 
   return (
     <RequireSession>
@@ -73,15 +108,11 @@ export function ResearcherProfilePage({ id }: { id: string }) {
               className="ring-card -mt-10 size-20 text-lg ring-4 sm:size-24 sm:text-xl"
             />
             <div className="mb-1 flex flex-wrap gap-2">
-              <FollowButton person={person} size="sm" />
+              {owner ? null : <FollowButton person={person} size="sm" />}
               <EndorseButton person={person} size="sm" />
-              {profile.projects[0] ? (
+              {owner ? null : supportProject ? (
                 <Button asChild size="sm" variant="outline">
-                  <Link
-                    href={`/funding/${(profile.projects.find((item) => item.leadId === person.id) ?? profile.projects[0]).id}`}
-                  >
-                    {t.funding.supportResearcher}
-                  </Link>
+                  <Link href={`/funding/${supportProject.id}`}>{t.funding.supportResearcher}</Link>
                 </Button>
               ) : (
                 <SupportButton
@@ -89,27 +120,42 @@ export function ResearcherProfilePage({ id }: { id: string }) {
                   label={t.funding.supportResearcher}
                 />
               )}
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                aria-label={t.social.messagePerson(name)}
-                onClick={() => toast.info(t.social.messagePreview)}
-              >
-                <Mail />
-                {t.social.message}
-              </Button>
+              {owner && bundle ? (
+                <>
+                  <Button asChild size="sm">
+                    <Link href="/me/publish">{t.me.publish}</Link>
+                  </Button>
+                  <Button type="button" size="sm" variant="outline" onClick={() => setEditOpen(true)}>
+                    {t.me.edit}
+                  </Button>
+                  <Button type="button" size="sm" variant="outline" onClick={() => setInboxOpen(true)}>
+                    <Mail />
+                    {t.social.inbox}
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  aria-label={t.social.messagePerson(name)}
+                  onClick={() => setComposeOpen(true)}
+                >
+                  <Mail />
+                  {t.social.message}
+                </Button>
+              )}
             </div>
           </div>
 
           <h1 className="font-heading mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
             {name}
           </h1>
-          <p className="mt-1 text-sm">{person.title[lang]}</p>
+          <p className="mt-1 text-sm">{titleText}</p>
           <p className="text-muted-foreground mt-1 text-sm">
-            {person.affiliation[lang]}
+            {affiliationText}
             <span aria-hidden="true">{" · "}</span>
-            {person.location[lang]}
+            {locationText}
           </p>
           <p className="text-muted-foreground mt-1 text-xs">
             {t.researcher.joined(formatDate(person.joinedAt, lang))}
@@ -128,14 +174,14 @@ export function ResearcherProfilePage({ id }: { id: string }) {
             ))}
           </ul>
           <p className="text-muted-foreground mt-3 max-w-2xl text-xs leading-relaxed">
-            {t.social.preview}
+            {owner ? t.me.browserNote : t.social.preview}
           </p>
         </div>
       </article>
 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div className="border-border bg-card rounded-xl border px-3 py-2.5">
-          <NumberStat value={profile.datasets.length} label={t.researcher.datasetsPublished} />
+          <NumberStat value={datasets.length} label={t.researcher.datasetsPublished} />
         </div>
         <div className="border-border bg-card rounded-xl border px-3 py-2.5" title={t.researcher.citationsOfDatasets}>
           <NumberStat value={profile.citationCount} label={t.researcher.statCitations} />
@@ -144,10 +190,39 @@ export function ResearcherProfilePage({ id }: { id: string }) {
           <NumberStat value={person.stats.views} label={t.researcher.views} />
         </div>
         <div className="border-border bg-card rounded-xl border px-3 py-2.5" title={t.home.statsNote}>
-          <Stat
-            value={formatNumber(person.stats.followers + (social.isFollowing(person.id) ? 1 : 0), lang)}
-            label={t.researcher.statFollowers}
-          />
+          {owner ? (
+            <button
+              type="button"
+              className="w-full text-start"
+              aria-label={t.researcher.openFollowers}
+              onClick={() => {
+                setPeopleTab("followers");
+                setPeopleOpen(true);
+              }}
+            >
+              <NumberStat value={person.stats.followers} label={t.researcher.statFollowers} />
+            </button>
+          ) : (
+            <Stat
+              value={formatNumber(person.stats.followers + (social.isFollowing(person.id) ? 1 : 0), lang)}
+              label={t.researcher.statFollowers}
+            />
+          )}
+          {owner && library ? (
+            <button
+              type="button"
+              className="text-primary mt-1 text-xs font-medium"
+              aria-label={t.researcher.openFollowing}
+              onClick={() => {
+                setPeopleTab("following");
+                setPeopleOpen(true);
+              }}
+            >
+              {t.researcher.followingList}
+              {" · "}
+              {formatNumber(library.followedIds.length, lang)}
+            </button>
+          ) : null}
         </div>
       </div>
       <p className="text-muted-foreground mt-2 text-xs">{t.home.statsNote}</p>
@@ -159,9 +234,19 @@ export function ResearcherProfilePage({ id }: { id: string }) {
               <TabsTrigger value="datasets" className="flex-none px-3">
                 {t.researcher.tabDatasets}
                 <span className="text-muted-foreground tabular-nums">
-                  {formatNumber(profile.datasets.length, lang)}
+                  {formatNumber(datasets.length, lang)}
                 </span>
               </TabsTrigger>
+              {owner ? (
+                <TabsTrigger value="drafts" className="flex-none px-3">
+                  {t.me.tabDrafts}
+                </TabsTrigger>
+              ) : null}
+              {owner ? (
+                <TabsTrigger value="saved" className="flex-none px-3">
+                  {t.me.tabSaved}
+                </TabsTrigger>
+              ) : null}
               <TabsTrigger value="publications" className="flex-none px-3">
                 {t.researcher.tabPublications}
               </TabsTrigger>
@@ -174,18 +259,65 @@ export function ResearcherProfilePage({ id }: { id: string }) {
             </TabsList>
 
             <TabsContent value="datasets" className="pt-4">
-              {profile.datasets.length === 0 ? (
+              {owner ? <p className="text-muted-foreground mb-3 text-xs">{t.me.actionNote}</p> : null}
+              {datasets.length === 0 ? (
                 <p className="text-muted-foreground text-sm">{t.researcher.datasetsEmpty}</p>
               ) : (
                 <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-2">
-                  {profile.datasets.map((dataset) => (
+                  {datasets.map((dataset) => (
                     <li key={dataset.id} className="min-w-0">
                       <DatasetCard dataset={dataset} />
+                      {owner && bundle ? (
+                        <DatasetActions
+                          id={dataset.id}
+                          fixture={!dataset.id.startsWith("ud-")}
+                          status="published"
+                          username={bundle.username}
+                        />
+                      ) : null}
                     </li>
                   ))}
                 </ul>
               )}
             </TabsContent>
+
+            {owner && bundle && collections ? (
+              <TabsContent value="drafts" className="pt-4">
+                {collections.drafts.length === 0 ? (
+                  <p className="text-muted-foreground text-sm">{t.researcher.datasetsEmpty}</p>
+                ) : (
+                  <ul className="space-y-2">
+                    {collections.drafts.map((item) => (
+                      <li key={item.id} className="rounded-lg border px-3 py-2.5">
+                        <p className="text-sm font-medium">{item.title[lang] || t.publish.reviewNothing}</p>
+                        <DatasetActions
+                          id={item.id}
+                          fixture={item.fixture}
+                          status="draft"
+                          username={bundle.username}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </TabsContent>
+            ) : null}
+
+            {owner ? (
+              <TabsContent value="saved" className="pt-4">
+                {saved.length === 0 ? (
+                  <p className="text-muted-foreground text-sm">{t.me.savedEmpty}</p>
+                ) : (
+                  <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-2">
+                    {saved.map((dataset) => (
+                      <li key={dataset.id} className="min-w-0">
+                        <DatasetCard dataset={dataset} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </TabsContent>
+            ) : null}
 
             <TabsContent value="publications" className="pt-4">
               <Notice title={t.researcher.tabPublications} body={t.researcher.publicationsNote} />
@@ -243,7 +375,7 @@ export function ResearcherProfilePage({ id }: { id: string }) {
                       </p>
                       {item.dataset ? (
                         <Link
-                          href={`/datasets/${item.dataset.id}`}
+                          href={datasetPath(item.dataset.id)}
                           className="hover:border-primary/50 mt-2 flex min-w-0 items-center gap-3 rounded-lg border p-2"
                         >
                           <SmearThumb
@@ -295,7 +427,7 @@ export function ResearcherProfilePage({ id }: { id: string }) {
         <aside className="min-w-0 space-y-4">
           <section className="border-border bg-card rounded-xl border p-3">
             <h2 className="text-sm font-semibold">{t.researcher.about}</h2>
-            <p className="mt-2 text-sm leading-relaxed">{person.bio[lang]}</p>
+            <p className="mt-2 text-sm leading-relaxed">{bioText}</p>
           </section>
 
           <section className="border-border bg-card rounded-xl border p-3">
@@ -391,6 +523,47 @@ export function ResearcherProfilePage({ id }: { id: string }) {
         </aside>
       </div>
     </Container>
+    {owner && bundle && library ? (
+      <>
+        <PeopleDialog
+          open={peopleOpen}
+          tab={peopleTab}
+          onTabChange={setPeopleTab}
+          onOpenChange={setPeopleOpen}
+          followers={sampleFollowers(person.id)}
+          following={followingPeople}
+        />
+        <MessagesDialog
+          open={inboxOpen}
+          onOpenChange={setInboxOpen}
+          threads={library.threads}
+          selfId={person.id}
+          username={bundle.username}
+        />
+        <EditProfileDialog
+          open={editOpen}
+          onOpenChange={setEditOpen}
+          username={bundle.username}
+          initial={
+            edits ?? {
+              title: person.title,
+              affiliation: person.affiliation,
+              location: person.location,
+              bio: person.bio,
+            }
+          }
+        />
+      </>
+    ) : null}
+    {account && !owner ? (
+      <ComposeDialog
+        open={composeOpen}
+        onOpenChange={setComposeOpen}
+        person={person}
+        username={account.username}
+        fromId={account.researcherId}
+      />
+    ) : null}
     </RequireSession>
   );
 }
