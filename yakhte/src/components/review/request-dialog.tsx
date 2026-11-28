@@ -31,12 +31,14 @@ export function RequestReviewDialog({
   documentId,
   shapes,
   existing,
+  excluded = 0,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   documentId: string;
   shapes: ReviewShape[];
   existing?: ReviewRequest;
+  excluded?: number;
 }) {
   const { lang, t } = useReviewLang();
   const owner = readDemoResearcher()?.researcherId ?? "n-daneshvar";
@@ -83,7 +85,10 @@ export function RequestReviewDialog({
       <DialogContent className="max-h-[85vh] overflow-auto sm:max-w-lg" dir={lang === "fa" ? "rtl" : "ltr"}>
         <DialogHeader>
           <DialogTitle>{t.request}</DialogTitle>
-          <DialogDescription>{t.browser}</DialogDescription>
+          <DialogDescription>
+            {t.browser}
+            {excluded > 0 ? ` ${t.excluded}` : ""}
+          </DialogDescription>
         </DialogHeader>
         <fieldset className="grid gap-1 text-sm">
           <legend className="font-medium">{t.audience}</legend>

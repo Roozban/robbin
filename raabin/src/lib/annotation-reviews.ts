@@ -14,10 +14,8 @@ export const REVIEWED_COUNTS: Record<string, number> = {
   "b-nikfar": 34,
 };
 
-export const DATASET_REVIEW_BADGES: Record<string, { experts: number; agreement: number }> = {
-  "raabin-wbc": { experts: 4, agreement: 0.86 },
-  "raabin-leukemia": { experts: 3, agreement: 0.71 },
-};
+/** Agreement of the seeded smear review, 13 agrees out of 16 expert marks. */
+const SEEDED_WBC = { experts: 4, agreement: 13 / 16 };
 
 export interface ReviewSummary {
   id: string;
@@ -55,6 +53,31 @@ interface StoredRequest {
   ownerId: string;
   status: "open" | "closed";
   audience: "everyone" | "followers" | "people";
+}
+
+export function badgeFor(datasetId: string): { experts: number; agreement: number } | null {
+  if (typeof window === "undefined") {
+    return datasetId === "raabin-wbc" ? SEEDED_WBC : null;
+  }
+  const raw = reviewsSnapshot();
+  if (!raw) return datasetId === "raabin-wbc" ? SEEDED_WBC : null;
+  try {
+    const parsed = JSON.parse(raw) as {
+      requests?: { id: string; datasetId?: string }[];
+      votes?: StoredVote[];
+    };
+    const request = (parsed.requests ?? []).find((item) => item.datasetId === datasetId);
+    if (!request) return datasetId === "raabin-wbc" ? SEEDED_WBC : null;
+    const mine = (parsed.votes ?? []).filter(
+      (vote) => vote.requestId === request.id && vote.role !== "open" && vote.annotationId,
+    );
+    if (mine.length === 0) return null;
+    const experts = new Set(mine.map((vote) => vote.reviewerId)).size;
+    const agree = mine.filter((vote) => vote.verdict === "agree").length;
+    return { experts, agreement: agree / mine.length };
+  } catch {
+    return datasetId === "raabin-wbc" ? SEEDED_WBC : null;
+  }
 }
 
 export function reviewsSnapshot(): string {

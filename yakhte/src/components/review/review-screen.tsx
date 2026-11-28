@@ -84,9 +84,25 @@ function Stage({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
+  const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+  const samplePhoto = request.documentId === "sample-smear" ? `${base}/neonate.jpg` : "";
+  const [photo, setPhoto] = useState(samplePhoto);
   useEffect(() => {
-    if (canvasRef.current) paintSmear(canvasRef.current);
-  }, []);
+    if (canvasRef.current && !photo) paintSmear(canvasRef.current);
+  }, [photo]);
+  useEffect(() => {
+    let url = "";
+    let cancelled = false;
+    void import("@/lib/db").then(({ db }) => db.documents.get(request.documentId)).then((doc) => {
+      if (cancelled || !doc) return;
+      url = URL.createObjectURL(doc.blob);
+      setPhoto(url);
+    });
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [request.documentId]);
 
   function point(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -112,7 +128,13 @@ function Stage({
         start.current = null;
       }}
     >
-      <canvas ref={canvasRef} className="block h-auto w-full" />
+      {photo ? (
+        // The plate is a local file or an object URL from this browser.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo} alt="" className="block h-auto w-full" />
+      ) : (
+        <canvas ref={canvasRef} className="block h-auto w-full" />
+      )}
       <svg viewBox={`0 0 ${IMAGE_WIDTH} ${IMAGE_HEIGHT}`} className="absolute inset-0 h-full w-full">
         {request.annotations.map((shape) =>
           shape.kind === "circle" && shape.circle ? (

@@ -102,6 +102,8 @@ export interface ReviewRequest {
   status: ReviewStatus;
   createdAt: string;
   annotations: ReviewShape[];
+  /** Raabin dataset this review is about, when it is one of the fixtures. */
+  datasetId?: string;
 }
 
 export interface ReviewVote {
@@ -170,6 +172,7 @@ export function seedState(): SocialReviewState {
     status: "open",
     createdAt: "2026-11-20T08:00:00.000Z",
     annotations: sampleShapes(),
+    datasetId: "raabin-wbc",
   };
   const at = "2026-11-21T10:00:00.000Z";
   function vote(

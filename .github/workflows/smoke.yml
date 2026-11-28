@@ -1,0 +1,43 @@
+name: Smoke
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: raabin/package-lock.json
+
+      - name: Install
+        working-directory: raabin
+        run: npm ci
+
+      - name: Install browser
+        working-directory: raabin
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        working-directory: raabin
+        env:
+          NEXT_PUBLIC_BASE_PATH: /robbin
+        run: npm run build
+
+      - name: Stage the site
+        run: |
+          mkdir -p .smoke-site/robbin
+          cp -a raabin/out/. .smoke-site/robbin/
+
+      - name: Test
+        working-directory: raabin
+        run: npx playwright test

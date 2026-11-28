@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ChevronDown, ChevronRight, Download, Quote } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { RequireSession } from "@/components/auth/require-session";
@@ -17,9 +17,11 @@ import {
   Stat,
 } from "@/components/site/page-parts";
 import { EndorseButton, FollowButton, SaveButton } from "@/components/social/actions";
-import { DATASET_REVIEW_BADGES } from "@/lib/annotation-reviews";
+import { badgeFor } from "@/lib/annotation-reviews";
+import { addComment, useComments } from "@/lib/comments";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { citationsFor } from "@/data/citations";
 import { relatedDatasets } from "@/data/datasets";
@@ -49,11 +51,23 @@ import { cn } from "@/lib/utils";
  * There are no discussion posts in the fixtures. The count stays at zero
  * rather than inventing a number the preview could be mistaken for.
  */
-const DISCUSSION_COUNT = 0;
+function bibtex(dataset: { id: string; title: { en: string }; doi: string }) {
+  return `@misc{${dataset.id},\n  title = {${dataset.title.en}},\n  doi = {${dataset.doi}}\n}`;
+}
+
+function apa(dataset: { title: { en: string; fa: string }; doi: string }, lang: "en" | "fa") {
+  return `${dataset.title[lang]}. ${dataset.doi}.`;
+}
+
+function copyText(value: string, message: string) {
+  void navigator.clipboard?.writeText(value);
+  toast.info(message);
+}
 
 export function DatasetPage({ id }: { id: string }) {
   const dataset = resolveDataset(id);
   const { t, lang } = useLanguage();
+  const comments = useComments(id);
 
   if (!dataset) {
     return (
@@ -97,11 +111,11 @@ export function DatasetPage({ id }: { id: string }) {
         <div className="min-w-0">
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="secondary">{licenceLabel(dataset.licence)[lang]}</Badge>
-            {DATASET_REVIEW_BADGES[dataset.id] ? (
+            {badgeFor(dataset.id) ? (
               <Badge variant="outline">
                 {t.review.badge(
-                  DATASET_REVIEW_BADGES[dataset.id].experts,
-                  `${formatNumber(Math.round(DATASET_REVIEW_BADGES[dataset.id].agreement * 100), lang)}%`,
+                  badgeFor(dataset.id)!.experts,
+                  `${formatNumber(Math.round(badgeFor(dataset.id)!.agreement * 100), lang)}%`,
                 )}
               </Badge>
             ) : null}
@@ -132,6 +146,12 @@ export function DatasetPage({ id }: { id: string }) {
           <Button type="button" variant="outline" className="bg-card" onClick={copyCitation}>
             <Quote />
             {t.dataset.cite}
+          </Button>
+          <Button type="button" variant="outline" className="bg-card" onClick={() => copyText(bibtex(dataset), t.dataset.copied)}>
+            {t.dataset.copyBibtex}
+          </Button>
+          <Button type="button" variant="outline" className="bg-card" onClick={() => copyText(apa(dataset, lang), t.dataset.copied)}>
+            {t.dataset.copyApa}
           </Button>
           <SaveButton dataset={dataset} labeled />
           {fundingProject ? (
@@ -227,7 +247,7 @@ export function DatasetPage({ id }: { id: string }) {
               <TabsTrigger value="discussion" className="flex-none px-3">
                 {t.dataset.tabDiscussion}
                 <span className="text-muted-foreground tabular-nums">
-                  {formatNumber(DISCUSSION_COUNT, lang)}
+                  {formatNumber(comments.length, lang)}
                 </span>
               </TabsTrigger>
             </TabsList>
@@ -356,13 +376,30 @@ export function DatasetPage({ id }: { id: string }) {
             </TabsContent>
 
             <TabsContent value="discussion" className="pt-5">
-              <Notice
-                title={t.dataset.discussionEmpty}
-                body={`${t.dataset.discussionBody} ${t.dataset.discussionDisabled}`}
-              />
-              <p className="text-muted-foreground mt-3 text-xs">
-                {localiseDigits(t.social.comments(DISCUSSION_COUNT), lang)}
-              </p>
+              <DemoNote className="mb-3" />
+              {comments.length === 0 ? (
+                <p className="text-muted-foreground text-sm">{t.dataset.discussionEmpty}</p>
+              ) : (
+                <ul className="space-y-2">
+                  {comments.map((comment) => (
+                    <li key={comment.id} className="rounded-lg border px-3 py-2 text-sm">{comment.text}</li>
+                  ))}
+                </ul>
+              )}
+              <form
+                className="mt-3 grid gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const field = new FormData(event.currentTarget).get("comment");
+                  const text = typeof field === "string" ? field.trim() : "";
+                  if (!text) return;
+                  addComment(dataset.id, text);
+                  event.currentTarget.reset();
+                }}
+              >
+                <Textarea name="comment" placeholder={t.dataset.commentPlaceholder} aria-label={t.dataset.commentPlaceholder} />
+                <Button type="submit" className="w-fit">{t.dataset.commentSend}</Button>
+              </form>
             </TabsContent>
           </Tabs>
         </div>
