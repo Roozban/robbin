@@ -5,6 +5,7 @@ import { Mail } from "lucide-react";
 import { toast } from "sonner";
 
 import { DatasetCard } from "@/components/datasets/dataset-card";
+import { SupportButton } from "@/components/funding/pledge-dialog";
 import { Avatar, SmearThumb } from "@/components/site/brand";
 import {
   Breadcrumbs,
@@ -72,6 +73,20 @@ export function ResearcherProfilePage({ id }: { id: string }) {
             <div className="mb-1 flex flex-wrap gap-2">
               <FollowButton person={person} size="sm" />
               <EndorseButton person={person} size="sm" />
+              {profile.projects[0] ? (
+                <Button asChild size="sm" variant="outline">
+                  <Link
+                    href={`/funding/${(profile.projects.find((item) => item.leadId === person.id) ?? profile.projects[0]).id}`}
+                  >
+                    {t.funding.supportResearcher}
+                  </Link>
+                </Button>
+              ) : (
+                <SupportButton
+                  title={`${t.funding.supportResearcher}: ${name}`}
+                  label={t.funding.supportResearcher}
+                />
+              )}
               <Button
                 type="button"
                 size="sm"

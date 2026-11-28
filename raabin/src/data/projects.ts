@@ -30,6 +30,7 @@ export const projects: FundingProject[] = [
     ],
     leadId: "n-daneshvar",
     collaboratorIds: ["sh-vafaei"],
+    datasetIds: ["paediatric-peripheral-smear"],
     targetAmount: 48_000,
     raisedAmount: 31_200,
     backers: 84,
@@ -124,6 +125,7 @@ export const projects: FundingProject[] = [
     ],
     leadId: "a-mehregan",
     collaboratorIds: ["b-nikfar"],
+    datasetIds: ["raabin-wbc", "raabin-wbc-segmentation"],
     targetAmount: 32_000,
     raisedAmount: 9_600,
     backers: 37,
@@ -206,6 +208,7 @@ export const projects: FundingProject[] = [
     ],
     leadId: "k-partovi",
     collaboratorIds: ["sh-vafaei"],
+    datasetIds: ["bone-marrow-aspirate"],
     targetAmount: 120_000,
     raisedAmount: 94_500,
     backers: 51,
@@ -292,6 +295,7 @@ export const projects: FundingProject[] = [
     ],
     leadId: "m-solhjou",
     collaboratorIds: ["n-daneshvar"],
+    datasetIds: ["field-smartphone-wbc"],
     targetAmount: 26_000,
     raisedAmount: 4_100,
     backers: 22,
@@ -369,4 +373,8 @@ export function projectsFor(researcherId: string): FundingProject[] {
   return projects.filter(
     (p) => p.leadId === researcherId || p.collaboratorIds.includes(researcherId),
   );
+}
+
+export function projectsForDataset(datasetId: string): FundingProject[] {
+  return projects.filter((project) => project.datasetIds.includes(datasetId));
 }

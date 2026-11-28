@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight, Download, Quote } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
+import { SupportButton } from "@/components/funding/pledge-dialog";
 import { YakhteMark, SmearThumb, Avatar } from "@/components/site/brand";
 import {
   Breadcrumbs,
@@ -19,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { citationsFor } from "@/data/citations";
 import { getDataset, relatedDatasets } from "@/data/datasets";
+import { projectsForDataset } from "@/data/projects";
 import {
   licenceDescription,
   licenceLabel,
@@ -57,6 +59,7 @@ export function DatasetPage({ id }: { id: string }) {
   const rows = citationsFor(dataset.id);
   const related = relatedDatasets(dataset);
   const citation = citationText(dataset, lang);
+  const fundingProject = projectsForDataset(dataset.id)[0];
 
   async function copyCitation() {
     try {
@@ -116,6 +119,17 @@ export function DatasetPage({ id }: { id: string }) {
             {t.dataset.cite}
           </Button>
           <SaveButton dataset={dataset} labeled />
+          {fundingProject ? (
+            <Button asChild variant="outline" className="bg-card">
+              <Link href={`/funding/${fundingProject.id}`}>{t.funding.supportDataset}</Link>
+            </Button>
+          ) : (
+            <SupportButton
+              title={`${t.funding.supportDataset}: ${title}`}
+              label={t.funding.supportDataset}
+              size="default"
+            />
+          )}
         </div>
       </div>
 

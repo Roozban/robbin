@@ -309,6 +309,39 @@ export const en = {
     supportDisabled: "Pledging is disabled in this preview.",
     aboutProject: "About the project",
     status: "Status",
+    whyTitle: "Why this work needs backing",
+    whyBody:
+      "Labelled medical images are slow to make. Support here is for reader time, shared equipment, and keeping the collections open. The figures on these pages are sample amounts for the preview.",
+    sampleMoney:
+      "Project totals are illustrative sample figures in US dollars. They are not an open appeal, and they are not a toman price.",
+    waysTitle: "Three ways to support",
+    wayPlatformTitle: "Support Raabin",
+    wayPlatformBody:
+      "Back the platform itself: curation, hosting, and keeping published collections available.",
+    wayProjectTitle: "Support a project",
+    wayProjectBody:
+      "Back one collection in progress: labelling time, a scanner, or a field study.",
+    wayResearcherTitle: "Support a researcher",
+    wayResearcherBody:
+      "Back a person whose profile is on Raabin. The people shown are fictional sample profiles.",
+    supportersTitle: "Recent supporters",
+    supportersNote:
+      "Names and amounts here are sample entries for the preview. They are not donations, and they do not add up to the totals above.",
+    supportedPlatform: "supported Raabin",
+    supportedProject: "supported a project",
+    supportedResearcher: "supported a researcher",
+    tiersTitle: "Sample pledge amounts",
+    tiersNote:
+      "Choose an amount to see the confirmation. In Persian the choices are sample toman figures, with the rial equivalent. Nothing is charged.",
+    linkedDatasets: "Related datasets",
+    updates: "Updates",
+    supportPlatform: "Support Raabin",
+    supportResearcher: "Support this researcher",
+    supportDataset: "Support this dataset",
+    noPaymentTitle: "Preview only. No payment was made.",
+    noPaymentBody:
+      "This form stores nothing and takes nothing. A live appeal would confirm the amount before any transfer.",
+    pledged: (amount: string) => `Amount shown: ${amount}.`,
   },
 
   annotate: {

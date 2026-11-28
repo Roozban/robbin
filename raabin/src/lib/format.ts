@@ -135,6 +135,20 @@ export function formatMoney(amount: number, lang: Lang): string {
   }).format(amount);
 }
 
+/**
+ * Sample pledge amounts in the Persian form. One toman is ten rial.
+ * These are not a conversion of the US-dollar fixture totals.
+ */
+export function formatToman(toman: number, lang: Lang): string {
+  const digits = formatNumber(toman, lang);
+  return `${digits} ${lang === "fa" ? "تومان" : "toman"}`;
+}
+
+export function formatRial(rial: number, lang: Lang): string {
+  const digits = formatNumber(rial, lang);
+  return `${digits} ${lang === "fa" ? "ریال" : "rial"}`;
+}
+
 export function formatPercent(fraction: number, lang: Lang): string {
   return new Intl.NumberFormat(LOCALE[lang], {
     style: "percent",

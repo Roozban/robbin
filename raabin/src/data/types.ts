@@ -146,7 +146,9 @@ export interface FundingProject {
   description: Localized[];
   leadId: string;
   collaboratorIds: string[];
-  /** US dollars. */
+  /** Fixture datasets this appeal is tied to. */
+  datasetIds: string[];
+  /** US dollars. Illustrative sample figures, not an open appeal. */
   targetAmount: number;
   raisedAmount: number;
   backers: number;
