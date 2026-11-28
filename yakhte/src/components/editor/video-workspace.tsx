@@ -21,7 +21,7 @@ import { useEstimatedFrameRate } from "@/hooks/use-estimated-frame-rate";
 import { db } from "@/lib/db";
 import { editorPath } from "@/lib/routes";
 import { addExtractedFrame, formatClock, makeThumbnail } from "@/lib/documents";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import type { Doc } from "@/lib/types";
 
 /**
@@ -30,6 +30,7 @@ import type { Doc } from "@/lib/types";
  * exactly the same editor as any other file.
  */
 export function VideoWorkspace({ doc }: { doc: Doc }) {
+  const t = useStrings();
   const router = useRouter();
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -131,7 +132,7 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
       const context = canvas.getContext("2d");
-      if (!context) throw new Error(strings.common.error);
+      if (!context) throw new Error(t.common.error);
       context.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
 
       // PNG, not JPEG: this becomes the original file of a new document and
@@ -139,7 +140,7 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/png"),
       );
-      if (!blob) throw new Error(strings.common.error);
+      if (!blob) throw new Error(t.common.error);
 
       const created = await addExtractedFrame({
         sourceVideo: doc,
@@ -150,14 +151,14 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
         thumbnail: makeThumbnail(canvas, canvas.width, canvas.height),
       });
 
-      toast.success(strings.video.extracted, {
+      toast.success(t.video.extracted, {
         action: {
-          label: strings.video.openExtracted,
+          label: t.video.openExtracted,
           onClick: () => router.push(editorPath(created.id)),
         },
       });
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : strings.common.error);
+      toast.error(error instanceof Error ? error.message : t.common.error);
     } finally {
       setExtracting(false);
     }
@@ -194,7 +195,7 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
             size="icon"
             variant="outline"
             onClick={togglePlay}
-            aria-label={isPlaying ? strings.video.pause : strings.video.play}
+            aria-label={isPlaying ? t.video.pause : t.video.play}
           >
             {isPlaying ? (
               <Pause className="size-4" />
@@ -206,7 +207,7 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
             size="icon"
             variant="outline"
             onClick={() => stepFrame(-1)}
-            aria-label={strings.video.prevFrame}
+            aria-label={t.video.prevFrame}
           >
             <ChevronLeft className="size-4" />
           </Button>
@@ -214,7 +215,7 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
             size="icon"
             variant="outline"
             onClick={() => stepFrame(1)}
-            aria-label={strings.video.nextFrame}
+            aria-label={t.video.nextFrame}
           >
             <ChevronRight className="size-4" />
           </Button>
@@ -244,18 +245,18 @@ export function VideoWorkspace({ doc }: { doc: Doc }) {
           >
             <Scissors className="size-4" />
             {isExtracting
-              ? strings.video.extracting
-              : strings.video.extractFrame}
+              ? t.video.extracting
+              : t.video.extractFrame}
           </Button>
         </div>
 
         <p className="text-muted-foreground flex items-start gap-1.5 text-xs">
           <Info className="mt-px size-3.5 shrink-0" />
           <span>
-            {strings.video.frameHint}{" "}
+            {t.video.frameHint}{" "}
             <span className="tabular-nums">
-              {strings.video.estimatedFps(fps)}
-              {!measured && strings.video.assumedFps}
+              {t.video.estimatedFps(fps)}
+              {!measured && t.video.assumedFps}
             </span>
           </span>
         </p>

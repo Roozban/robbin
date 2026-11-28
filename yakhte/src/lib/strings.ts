@@ -9,10 +9,17 @@
  * it from here.
  */
 
-export const strings = {
+export const en = {
   app: {
-    name: "Yaakhté",
+    name: "Yakhte",
     tagline: "Annotate medical and biological images.",
+  },
+
+  shell: {
+    back: "Raabin",
+    signIn: "Sign in",
+    signOut: "Sign out",
+    language: "Language",
   },
 
   nav: {
@@ -140,7 +147,7 @@ export const strings = {
     restoreHint: "Adds the files from a backup ZIP to this browser.",
     working: "Working...",
     done: (n: number) => `Restored ${n} file${n === 1 ? "" : "s"}.`,
-    failed: "That file could not be read as a Yaakhté backup.",
+    failed: "That file could not be read as a Yakhte backup.",
   },
 
   storageNotice: {
@@ -162,3 +169,16 @@ export const strings = {
     error: "Something went wrong.",
   },
 } as const;
+
+type Stringify<T> = {
+  [K in keyof T]: T[K] extends string
+    ? string
+    : T[K] extends (...args: infer P) => unknown
+      ? (...args: P) => string
+      : Stringify<T[K]>;
+};
+
+export type Dictionary = Stringify<typeof en>;
+
+/** English fallback for module scope (metadata, the canvas loading shell). */
+export const strings = en;

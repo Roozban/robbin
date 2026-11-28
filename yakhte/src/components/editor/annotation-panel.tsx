@@ -8,7 +8,7 @@ import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
 import { ANNOTATION_PALETTE } from "@/lib/colors";
 import { annotationUnit } from "@/lib/geometry";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import type { Annotation, TextGeometry } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useEditorStore, useHistoryGroup } from "@/store/editor-store";
@@ -24,6 +24,7 @@ export function AnnotationPanel({
   imageWidth: number;
   imageHeight: number;
 }) {
+  const t = useStrings();
   const annotations = useEditorStore((s) => s.present);
   const selectedId = useEditorStore((s) => s.selectedId);
   const select = useEditorStore((s) => s.select);
@@ -34,7 +35,7 @@ export function AnnotationPanel({
   return (
     <aside className="border-border bg-card flex w-80 shrink-0 flex-col border-l">
       <header className="flex items-baseline justify-between border-b border-border px-4 py-3">
-        <h2 className="text-sm font-semibold">{strings.editor.annotations}</h2>
+        <h2 className="text-sm font-semibold">{t.editor.annotations}</h2>
         <span className="text-muted-foreground text-xs tabular-nums">
           {annotations.length}
         </span>
@@ -44,10 +45,10 @@ export function AnnotationPanel({
         {annotations.length === 0 ? (
           <div className="px-4 py-10 text-center">
             <p className="text-sm font-medium">
-              {strings.editor.noAnnotations}
+              {t.editor.noAnnotations}
             </p>
             <p className="text-muted-foreground mt-1 text-xs">
-              {strings.editor.noAnnotationsHint}
+              {t.editor.noAnnotationsHint}
             </p>
           </div>
         ) : (
@@ -85,10 +86,11 @@ function AnnotationRow({
   onSelect: () => void;
   onDelete: () => void;
 }) {
+  const t = useStrings();
   const title =
     annotation.shape === "text"
-      ? (annotation.text ?? strings.shapes.text)
-      : strings.shapes[annotation.shape];
+      ? (annotation.text ?? t.shapes.text)
+      : t.shapes[annotation.shape];
 
   return (
     <li>
@@ -124,7 +126,7 @@ function AnnotationRow({
 
         <button
           type="button"
-          aria-label={strings.editor.deleteAnnotation}
+          aria-label={t.editor.deleteAnnotation}
           onClick={(event) => {
             event.stopPropagation();
             onDelete();
@@ -153,6 +155,7 @@ function StyleControls({
   imageWidth: number;
   imageHeight: number;
 }) {
+  const t = useStrings();
   const nextColorValue = useEditorStore((s) => s.nextColor);
   const activeStrokeWidth = useEditorStore((s) => s.activeStrokeWidth);
   const setActiveColor = useEditorStore((s) => s.setActiveColor);
@@ -192,12 +195,12 @@ function StyleControls({
     <div className="border-border space-y-4 border-t px-4 py-4">
       <p className="text-muted-foreground text-xs">
         {selected
-          ? `${strings.shapes[selected.shape]} #${selected.number}`
-          : strings.editor.selectToEdit}
+          ? `${t.shapes[selected.shape]} #${selected.number}`
+          : t.editor.selectToEdit}
       </p>
 
       <div className="space-y-2">
-        <p className="text-xs font-medium">{strings.editor.color}</p>
+        <p className="text-xs font-medium">{t.editor.color}</p>
         <div className="flex flex-wrap gap-1.5">
           {ANNOTATION_PALETTE.map((entry) => (
             <button
@@ -219,7 +222,7 @@ function StyleControls({
 
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium">{strings.editor.strokeWidth}</p>
+          <p className="text-xs font-medium">{t.editor.strokeWidth}</p>
           <span className="text-muted-foreground text-xs tabular-nums">
             {strokeWidth}px
           </span>
@@ -238,11 +241,11 @@ function StyleControls({
         <>
           {selected.shape === "text" && (
             <div className="space-y-2">
-              <p className="text-xs font-medium">{strings.shapes.text}</p>
+              <p className="text-xs font-medium">{t.shapes.text}</p>
               <Textarea
                 rows={2}
                 value={selected.text ?? ""}
-                placeholder={strings.editor.textPlaceholder}
+                placeholder={t.editor.textPlaceholder}
                 onChange={(event) => {
                   history.touch();
                   patchAnnotationLive(selected.id, { text: event.target.value });
@@ -270,11 +273,11 @@ function StyleControls({
           )}
 
           <div className="space-y-2">
-            <p className="text-xs font-medium">{strings.editor.note}</p>
+            <p className="text-xs font-medium">{t.editor.note}</p>
             <Textarea
               rows={2}
               value={selected.note ?? ""}
-              placeholder={strings.editor.notePlaceholder}
+              placeholder={t.editor.notePlaceholder}
               onChange={(event) => {
                 history.touch();
                 patchAnnotationLive(selected.id, { note: event.target.value });
@@ -291,7 +294,7 @@ function StyleControls({
             onClick={() => deleteAnnotation(selected.id)}
           >
             <Trash2 className="size-3.5" />
-            {strings.editor.deleteAnnotation}
+            {t.editor.deleteAnnotation}
           </Button>
         </>
       )}

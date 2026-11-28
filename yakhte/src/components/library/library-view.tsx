@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { db } from "@/lib/db";
 import { addFile, countAnnotationsByDocument } from "@/lib/documents";
 import { ensureSampleDocument } from "@/lib/review-model";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import type { Doc } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
  * only live in one folder.
  */
 export function LibraryView() {
+  const t = useStrings();
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [isDraggingOver, setDraggingOver] = useState(false);
@@ -88,12 +89,12 @@ export function LibraryView() {
         added += 1;
       } catch (error) {
         toast.error(
-          error instanceof Error ? error.message : strings.common.error,
+          error instanceof Error ? error.message : t.common.error,
         );
       }
     }
     setBusy(false);
-    if (added > 0) toast.success(strings.library.added(added));
+    if (added > 0) toast.success(t.library.added(added));
   }
 
   return (
@@ -117,9 +118,9 @@ export function LibraryView() {
     >
       <header className="border-border bg-card flex flex-wrap items-center gap-3 border-b px-6 py-4">
         <div className="mr-auto">
-          <h1 className="text-lg font-semibold">{strings.library.title}</h1>
+          <h1 className="text-lg font-semibold">{t.library.title}</h1>
           <p className="text-muted-foreground text-xs">
-            {strings.library.subtitle}
+            {t.library.subtitle}
           </p>
         </div>
 
@@ -128,7 +129,7 @@ export function LibraryView() {
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={strings.library.search}
+            placeholder={t.library.search}
             className="w-56 pl-8"
           />
         </div>
@@ -137,7 +138,7 @@ export function LibraryView() {
 
         <Button onClick={() => fileInputRef.current?.click()} disabled={busy}>
           <Plus className="size-4" />
-          {strings.library.addFiles}
+          {t.library.addFiles}
         </Button>
         <input
           ref={fileInputRef}
@@ -156,7 +157,7 @@ export function LibraryView() {
       {allTags.length > 0 && (
         <div className="border-border bg-card flex flex-wrap items-center gap-1.5 border-b px-6 py-2.5">
           <TagChip
-            label={strings.library.allTags}
+            label={t.library.allTags}
             active={activeTag === null}
             onClick={() => setActiveTag(null)}
           />
@@ -175,7 +176,7 @@ export function LibraryView() {
               className="text-muted-foreground hover:text-foreground ml-1 flex items-center gap-1 text-xs"
             >
               <X className="size-3" />
-              {strings.library.clearFilter}
+              {t.library.clearFilter}
             </button>
           )}
         </div>
@@ -190,7 +191,7 @@ export function LibraryView() {
         ) : (
           <>
             <p className="text-muted-foreground mb-3 text-xs">
-              {strings.library.fileCount(visible.length)}
+              {t.library.fileCount(visible.length)}
             </p>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
               {visible.map((doc) => (
@@ -216,7 +217,7 @@ export function LibraryView() {
         <div className="bg-primary/5 border-primary pointer-events-none fixed inset-0 z-50 m-4 flex items-center justify-center rounded-2xl border-2 border-dashed">
           <p className="bg-card flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium shadow-lg">
             <Upload className="size-4" />
-            {strings.library.dropHere}
+            {t.library.dropHere}
           </p>
         </div>
       )}
@@ -269,10 +270,11 @@ function EmptyState({
   hasDocuments: boolean;
   onAdd: () => void;
 }) {
+  const t = useStrings();
   if (hasDocuments) {
     return (
       <p className="text-muted-foreground py-16 text-center text-sm">
-        {strings.library.noResults}
+        {t.library.noResults}
       </p>
     );
   }
@@ -283,9 +285,9 @@ function EmptyState({
       className="bg-card hover:border-primary/60 flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-border px-8 py-16 text-center transition"
     >
       <Upload className="text-muted-foreground size-6" />
-      <span className="text-sm font-medium">{strings.library.empty}</span>
+      <span className="text-sm font-medium">{t.library.empty}</span>
       <span className="text-muted-foreground text-xs">
-        {strings.library.emptyHint}
+        {t.library.emptyHint}
       </span>
     </button>
   );

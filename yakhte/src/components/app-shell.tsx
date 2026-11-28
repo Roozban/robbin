@@ -12,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
  */
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-dvh">
+    <div className="flex h-full min-h-0">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
     </div>
@@ -29,6 +29,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 }
 
 function Sidebar() {
+  const t = useStrings();
   const pathname = usePathname();
 
   return (
@@ -36,7 +37,7 @@ function Sidebar() {
       <Link href="/" className="flex items-center gap-2.5 px-2 py-1">
         <Logo />
         <span className="text-[15px] font-semibold tracking-tight">
-          {strings.app.name}
+          {t.app.name}
         </span>
       </Link>
 
@@ -44,7 +45,7 @@ function Sidebar() {
         <NavLink
           href="/"
           icon={<Images className="size-4" />}
-          label={strings.nav.library}
+          label={t.nav.library}
           active={pathname === "/"}
         />
       </nav>
@@ -88,6 +89,7 @@ function NavLink({
  * understand is that clearing site data destroys their work.
  */
 export function StorageNotice({ className }: { className?: string }) {
+  const t = useStrings();
   const [open, setOpen] = useState(false);
 
   return (
@@ -100,23 +102,23 @@ export function StorageNotice({ className }: { className?: string }) {
       >
         <p className="text-foreground flex items-start gap-2 font-medium">
           <HardDrive className="mt-px size-3.5 shrink-0" />
-          <span>{strings.storageNotice.short}</span>
+          <span>{t.storageNotice.short}</span>
         </p>
         <button
           type="button"
           onClick={() => setOpen(true)}
           className="text-primary mt-1.5 ml-5.5 underline-offset-2 hover:underline"
         >
-          {strings.storageNotice.learnMore}
+          {t.storageNotice.learnMore}
         </button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{strings.storageNotice.short}</DialogTitle>
+            <DialogTitle>{t.storageNotice.short}</DialogTitle>
             <DialogDescription className="text-left leading-relaxed">
-              {strings.storageNotice.long}
+              {t.storageNotice.long}
             </DialogDescription>
           </DialogHeader>
         </DialogContent>

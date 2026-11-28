@@ -7,7 +7,7 @@ import type Konva from "konva";
 import { AnnotationPanel } from "@/components/editor/annotation-panel";
 import { ToolRail } from "@/components/editor/tool-rail";
 import { TOOL_SHORTCUTS } from "@/lib/tools";
-import { strings } from "@/lib/strings";
+import { en } from "@/lib/strings";
 import { useEditorStore } from "@/store/editor-store";
 
 // Konva reaches for the DOM the moment it loads, so the canvas must never be
@@ -21,7 +21,7 @@ const AnnotationCanvas = dynamic(
     ssr: false,
     loading: () => (
       <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
-        {strings.editor.loading}
+        {en.editor.loading}
       </div>
     ),
   },

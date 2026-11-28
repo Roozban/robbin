@@ -1,7 +1,7 @@
 /**
  * Every user-facing string on the site lives here, in two dictionaries.
  *
- * This follows Yaakhté's `strings.ts` pattern and extends it: Raabin ships
+ * This follows Yakhte's `strings.ts` pattern and extends it: Raabin ships
  * English and Persian from day one, with a toggle in the header.
  *
  * Rule for this codebase: no literal user-facing text inside a component.
@@ -26,7 +26,7 @@ export const en = {
     home: "Home",
     datasets: "Datasets",
     researchers: "Researchers",
-    annotate: "Yaakhté",
+    annotate: "Yakhte",
     funding: "Funding",
     about: "About",
     publish: "Publish a dataset",
@@ -79,10 +79,10 @@ export const en = {
     publishPoint2: "Your choice of licence, stated plainly",
     publishPoint3: "Download and reach statistics you can quote",
     yakhteEyebrow: "Part of the same platform",
-    yakhteTitle: "Yaakhté — annotate what you download",
+    yakhteTitle: "Yakhte — annotate what you download",
     yakhteBody:
-      "Yaakhté is the annotation tool built alongside Raabin. Label cells, draw regions, work with collaborators, and export the annotations next to the images. Open it from any dataset page, or use it on its own.",
-    yakhteCta: "Open Yaakhté",
+      "Yakhte is the annotation tool built alongside Raabin. Label cells, draw regions, work with collaborators, and export the annotations next to the images. Open it from any dataset page, or use it on its own.",
+    yakhteCta: "Open Yakhte",
     yakhtePoint1: "Circle, box, arrow and freehand annotation",
     yakhtePoint2: "Shared projects with per-collaborator access",
     yakhtePoint3: "Export as JSON, or as flattened images",
@@ -129,9 +129,9 @@ export const en = {
     by: "by",
     download: "Download",
     cite: "Cite",
-    openInYakhte: "Open in Yaakhté",
+    openInYakhte: "Open in Yakhte",
     openInYakhteHint:
-      "Loads this collection into the Yaakhté annotation workspace.",
+      "Loads this collection into the Yakhte annotation workspace.",
     statViews: "Views",
     statDownloads: "Downloads",
     statUniqueUsers: "Unique users",
@@ -421,14 +421,14 @@ export const en = {
   },
 
   annotate: {
-    title: "Yaakhté annotation workspace",
+    title: "Yakhte annotation workspace",
     subtitle: "The same tool, inside Raabin.",
     note: "One product, two entry points",
     noteBody:
-      "This is Yaakhté running inside the Raabin shell. The standalone app at its own address is the same workspace — the projects and annotations are the same either way.",
+      "This is Yakhte running inside the Raabin shell. The standalone app at its own address is the same workspace — the projects and annotations are the same either way.",
     openStandalone: "Open the standalone app",
     staticNote:
-      "Static representation of the workspace. The working canvas is in the Yaakhté build.",
+      "Static representation of the workspace. The working canvas is in the Yakhte build.",
     tools: "Tools",
     toolSelect: "Select",
     toolPan: "Pan",
@@ -502,7 +502,7 @@ export const en = {
       "Every dataset keeps a citation record, so the people who produced it can show what it led to.",
     value3Title: "Tools next to the data",
     value3Body:
-      "Downloading images is only the start. Yaakhté sits on the same platform, so annotating does not mean starting again somewhere else.",
+      "Downloading images is only the start. Yakhte sits on the same platform, so annotating does not mean starting again somewhere else.",
     teamTitle: "Team",
     teamNote: "Team members shown here are sample entries for this preview.",
     contactTitle: "Contact",
@@ -573,7 +573,7 @@ export const en = {
     notify: "A reviewer submitted notes on your smear.",
     agreement: "Agreement",
     empty: "No review requests yet.",
-    openInYakhte: "Open in Yaakhté",
+    openInYakhte: "Open in Yakhte",
   },
 
   common: {
