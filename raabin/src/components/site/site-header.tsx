@@ -75,15 +75,6 @@ export function SiteHeader() {
         <div className="ms-auto flex items-center gap-1.5">
           <LanguageToggle />
 
-          <Button
-            asChild
-            variant="ghost"
-            size="sm"
-            className="hidden lg:inline-flex"
-          >
-            <Link href="/publish">{t.nav.publish}</Link>
-          </Button>
-
           <AccountMenu />
 
           <Button
@@ -104,7 +95,6 @@ export function SiteHeader() {
           <ul className="flex flex-col">
             {[
               ...links,
-              { href: "/publish", label: t.nav.publish, external: false },
             ].map((link) => (
               <li key={link.href}>
                 {link.external ? (

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import type { Dataset } from "@/data/types";
 import { licenceLabel } from "@/data/taxonomy";
 import { authorsOf, smearVariant } from "@/lib/dataset-text";
+import { datasetPath } from "@/lib/user-library";
 import { formatCompact, localiseDigits, relativeTime } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -33,7 +34,7 @@ export function DatasetCard({ dataset }: { dataset: Dataset }) {
         className="absolute end-2 top-2 z-10 shadow-sm"
       />
       <Link
-        href={`/datasets/${dataset.id}`}
+        href={datasetPath(dataset.id)}
         className="focus-visible:ring-ring block rounded-t-xl focus-visible:ring-2 focus-visible:outline-none"
       >
         <SmearThumb

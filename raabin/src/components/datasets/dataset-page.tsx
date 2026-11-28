@@ -20,7 +20,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { citationsFor } from "@/data/citations";
-import { getDataset, relatedDatasets } from "@/data/datasets";
+import { relatedDatasets } from "@/data/datasets";
+import { resolveDataset } from "@/lib/user-library";
 import { projectsForDataset } from "@/data/projects";
 import {
   licenceDescription,
@@ -49,10 +50,18 @@ import { cn } from "@/lib/utils";
 const DISCUSSION_COUNT = 0;
 
 export function DatasetPage({ id }: { id: string }) {
-  const dataset = getDataset(id);
+  const dataset = resolveDataset(id);
   const { t, lang } = useLanguage();
 
-  if (!dataset) return null;
+  if (!dataset) {
+    return (
+      <RequireSession>
+        <Container className="py-16">
+          <p>{t.me.missing}</p>
+        </Container>
+      </RequireSession>
+    );
+  }
 
   const authors = authorsOf(dataset);
   const title = dataset.title[lang];

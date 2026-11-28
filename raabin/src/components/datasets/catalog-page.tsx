@@ -18,6 +18,7 @@ import { licences, modalities, sampleTypes, sizeBuckets } from "@/data/taxonomy"
 import type { LicenceId, ModalityId, SampleTypeId } from "@/data/types";
 import type { SizeBucketId } from "@/data/taxonomy";
 import { formatNumber, localiseDigits } from "@/lib/format";
+import { publicDatasets, useUserLibrary } from "@/lib/user-library";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -37,9 +38,11 @@ export function CatalogPage() {
   const [filters, setFilters] = useState<CatalogFilters>(INITIAL);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  const library = useUserLibrary();
+  const source = publicDatasets(library?.username ?? "");
   const results = useMemo(
-    () => filterDatasets(filters, lang),
-    [filters, lang],
+    () => filterDatasets(filters, lang, source),
+    [filters, lang, source],
   );
 
   const sortLabel: Record<SortKey, string> = {
@@ -75,6 +78,7 @@ export function CatalogPage() {
   const rail = (
     <FilterRail
       filters={filters}
+      source={source}
       sizeLabel={sizeLabel}
       onToggleSample={(id) => toggle("sampleTypes", id)}
       onToggleModality={(id) => toggle("modalities", id)}
@@ -192,6 +196,7 @@ export function CatalogPage() {
 
 function FilterRail({
   filters,
+  source,
   sizeLabel,
   onToggleSample,
   onToggleModality,
@@ -200,6 +205,7 @@ function FilterRail({
   onClear,
 }: {
   filters: CatalogFilters;
+  source: ReturnType<typeof publicDatasets>;
   sizeLabel: Record<SizeBucketId, string>;
   onToggleSample: (id: SampleTypeId) => void;
   onToggleModality: (id: ModalityId) => void;
@@ -231,7 +237,7 @@ function FilterRail({
             key={item.id}
             label={item.label[lang]}
             checked={filters.sampleTypes.includes(item.id)}
-            count={facetCount(filters, "sample", item.id)}
+            count={facetCount(filters, "sample", item.id, source)}
             onChange={() => onToggleSample(item.id)}
           />
         ))}
@@ -242,7 +248,7 @@ function FilterRail({
             key={item.id}
             label={item.label[lang]}
             checked={filters.modalities.includes(item.id)}
-            count={facetCount(filters, "modality", item.id)}
+            count={facetCount(filters, "modality", item.id, source)}
             onChange={() => onToggleModality(item.id)}
           />
         ))}
@@ -253,7 +259,7 @@ function FilterRail({
             key={item.id}
             label={item.label[lang]}
             checked={filters.licences.includes(item.id)}
-            count={facetCount(filters, "licence", item.id)}
+            count={facetCount(filters, "licence", item.id, source)}
             onChange={() => onToggleLicence(item.id)}
           />
         ))}
@@ -264,7 +270,7 @@ function FilterRail({
             key={item.id}
             label={sizeLabel[item.id]}
             checked={filters.sizes.includes(item.id)}
-            count={facetCount(filters, "size", item.id)}
+            count={facetCount(filters, "size", item.id, source)}
             onChange={() => onToggleSize(item.id)}
           />
         ))}

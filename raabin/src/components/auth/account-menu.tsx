@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { Avatar } from "@/components/site/brand";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import { useLanguage } from "@/lib/i18n";
 
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { t, lang } = useLanguage();
+  const router = useRouter();
   const session = useDemoSession();
   const account = accountFor(session);
   const person = account ? getResearcher(account.researcherId) : undefined;
@@ -61,10 +63,13 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
           <span className="max-w-32 truncate">{person.name[lang]}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="min-w-52">
         <DropdownMenuLabel>{person.name[lang]}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={() => signOutDemo()}>{t.auth.signOut}</DropdownMenuItem>
+        <DropdownMenuItem className="whitespace-nowrap" onSelect={() => router.push("/me")}>{t.me.menu}</DropdownMenuItem>
+        <DropdownMenuItem className="whitespace-nowrap" onSelect={() => router.push("/me/publish")}>{t.me.publish}</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className="whitespace-nowrap" onSelect={() => signOutDemo()}>{t.auth.signOut}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

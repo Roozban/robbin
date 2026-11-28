@@ -106,8 +106,12 @@ function matches(
   return true;
 }
 
-export function filterDatasets(filters: CatalogFilters, lang: Lang): Dataset[] {
-  const visible = datasets.filter((dataset) => matches(dataset, filters));
+export function filterDatasets(
+  filters: CatalogFilters,
+  lang: Lang,
+  source: Dataset[] = datasets,
+): Dataset[] {
+  const visible = source.filter((dataset) => matches(dataset, filters));
   const sorted = [...visible].sort((a, b) => compare(a, b, filters.sort, lang));
   return sorted;
 }
@@ -116,8 +120,9 @@ export function facetCount(
   filters: CatalogFilters,
   facet: Facet,
   id: string,
+  source: Dataset[] = datasets,
 ): number {
-  return datasets.filter((dataset) => {
+  return source.filter((dataset) => {
     if (!matches(dataset, filters, facet)) return false;
     if (facet === "sample") return dataset.sampleTypes.includes(id as SampleTypeId);
     if (facet === "modality") return dataset.modalities.includes(id as ModalityId);
