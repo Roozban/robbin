@@ -2,7 +2,7 @@
 
 import { useLiveQuery } from "dexie-react-hooks";
 import { Plus, Search, Upload, X } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { StorageNotice } from "@/components/app-shell";
@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { db } from "@/lib/db";
 import { addFile, countAnnotationsByDocument } from "@/lib/documents";
+import { ensureSampleDocument } from "@/lib/review-model";
 import { strings } from "@/lib/strings";
 import type { Doc } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -40,6 +41,10 @@ export function LibraryView() {
   const [deleting, setDeleting] = useState<Doc | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    void ensureSampleDocument();
+  }, []);
 
   // useLiveQuery re-runs whenever the tables change, so the grid updates
   // itself after an add, a rename or a delete with no manual refresh.

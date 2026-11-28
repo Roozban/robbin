@@ -9,3 +9,7 @@
 export function editorPath(id: string): string {
   return `/editor/?id=${encodeURIComponent(id)}`;
 }
+
+export function reviewPath(id: string): string {
+  return `/review/?id=${encodeURIComponent(id)}`;
+}

@@ -119,6 +119,15 @@ function seedThreads(researcherId: string): MailThread[] {
             fa: "بله. در همین پیش‌نمایش کنار شرح مجموعه‌داده هستند.",
           },
         },
+        {
+          id: `${first}-3`,
+          fromId: first,
+          at: "2026-11-22T16:00:00.000Z",
+          body: {
+            en: "I submitted a review on your smear. One label is disputed and a boundary needs you.",
+            fa: "بازبینی گسترش شما را ثبت کردم. یک برچسب مورد اختلاف است و یک مرز به شما نیاز دارد.",
+          },
+        },
       ],
     },
     {

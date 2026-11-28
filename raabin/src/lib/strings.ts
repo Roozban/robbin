@@ -551,6 +551,20 @@ export const en = {
     rank: (n: number) => `Rank ${n}`,
   },
 
+  review: {
+    tab: "Reviews",
+    reviewed: (count: string) => `${count} annotations reviewed`,
+    badge: (experts: number, agreement: string) =>
+      `Reviewed by ${experts} experts, ${agreement} agreement`,
+    sample: "Sample reviews for this preview. They stay in this browser.",
+    open: "Open",
+    closed: "Closed",
+    notify: "A reviewer submitted notes on your smear.",
+    agreement: "Agreement",
+    empty: "No review requests yet.",
+    openInYakhte: "Open in Yaakhté",
+  },
+
   common: {
     close: "Close",
     cancel: "Cancel",

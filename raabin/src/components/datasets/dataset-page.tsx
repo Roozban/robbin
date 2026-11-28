@@ -16,6 +16,7 @@ import {
   Stat,
 } from "@/components/site/page-parts";
 import { EndorseButton, FollowButton, SaveButton } from "@/components/social/actions";
+import { DATASET_REVIEW_BADGES } from "@/lib/annotation-reviews";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -95,6 +96,14 @@ export function DatasetPage({ id }: { id: string }) {
         <div className="min-w-0">
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="secondary">{licenceLabel(dataset.licence)[lang]}</Badge>
+            {DATASET_REVIEW_BADGES[dataset.id] ? (
+              <Badge variant="outline">
+                {t.review.badge(
+                  DATASET_REVIEW_BADGES[dataset.id].experts,
+                  `${formatNumber(Math.round(DATASET_REVIEW_BADGES[dataset.id].agreement * 100), lang)}%`,
+                )}
+              </Badge>
+            ) : null}
             {dataset.sampleTypes.map((sample) => (
               <Badge key={sample} variant="outline">
                 {sampleTypeLabel(sample)[lang]}
