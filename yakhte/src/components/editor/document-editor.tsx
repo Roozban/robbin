@@ -9,6 +9,7 @@ import type Konva from "konva";
 import { BackLink } from "@/components/editor/back-link";
 import { EditorWorkspace } from "@/components/editor/editor-workspace";
 import { ExportMenu } from "@/components/editor/export-menu";
+import { RequestReviewButton } from "@/components/review/request-button";
 import { VideoWorkspace } from "@/components/editor/video-workspace";
 import { useAnnotationAutosave } from "@/hooks/use-annotation-autosave";
 import { db } from "@/lib/db";
@@ -119,7 +120,12 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           <SaveIndicator isSaving={isSaving} />
         </>
       }
-      headerActions={<ExportMenu doc={doc} stageRef={stageRef} />}
+      headerActions={
+        <>
+          <RequestReviewButton documentId={doc.id} />
+          <ExportMenu doc={doc} stageRef={stageRef} />
+        </>
+      }
     />
   );
 }

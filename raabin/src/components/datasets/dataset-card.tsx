@@ -4,12 +4,13 @@ import Link from "next/link";
 
 import { SmearThumb, Avatar } from "@/components/site/brand";
 import { FollowButton, SaveButton } from "@/components/social/actions";
+import { DATASET_REVIEW_BADGES } from "@/lib/annotation-reviews";
 import { Badge } from "@/components/ui/badge";
 import type { Dataset } from "@/data/types";
 import { licenceLabel } from "@/data/taxonomy";
 import { authorsOf, smearVariant } from "@/lib/dataset-text";
 import { datasetPath } from "@/lib/user-library";
-import { formatCompact, localiseDigits, relativeTime } from "@/lib/format";
+import { formatCompact, formatNumber, localiseDigits, relativeTime } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +45,14 @@ export function DatasetCard({ dataset }: { dataset: Dataset }) {
         />
         <div className="px-3 pt-2.5 pb-2">
           <Badge variant="secondary">{licence}</Badge>
+          {DATASET_REVIEW_BADGES[dataset.id] ? (
+            <Badge variant="outline" className="ms-1">
+              {t.review.badge(
+                DATASET_REVIEW_BADGES[dataset.id].experts,
+                `${formatNumber(Math.round(DATASET_REVIEW_BADGES[dataset.id].agreement * 100), lang)}%`,
+              )}
+            </Badge>
+          ) : null}
           <h2 className="mt-1.5 line-clamp-2 text-sm font-medium">{title}</h2>
           <p className="text-muted-foreground mt-1 line-clamp-2 text-xs leading-relaxed">
             {dataset.summary[lang]}

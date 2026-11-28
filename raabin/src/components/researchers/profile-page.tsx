@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 
 import { RequireSession } from "@/components/auth/require-session";
@@ -28,6 +28,7 @@ import { EndorseButton, FollowButton } from "@/components/social/actions";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getResearcher } from "@/data/researchers";
+import { REVIEWED_COUNTS, reviewsSnapshot, summariesFrom } from "@/lib/annotation-reviews";
 import { accountFor } from "@/lib/demo-auth";
 import { useDemoSession } from "@/lib/demo-session";
 import { smearVariant } from "@/lib/dataset-text";
@@ -41,7 +42,46 @@ import {
 import { useLanguage } from "@/lib/i18n";
 import { buildProfile } from "@/lib/researcher-profile";
 import { useSocialPreview } from "@/lib/social-preview";
+import { yakhtePath } from "@/lib/site-paths";
 import { datasetPath, ownerCollections, savedDatasets, useUserLibrary } from "@/lib/user-library";
+
+export function ReviewTab({ ownerId }: { ownerId: string }) {
+  const { t, lang } = useLanguage();
+  const raw = useSyncExternalStore(subscribeReviews, reviewsSnapshot, () => "");
+  const rows = useMemo(() => summariesFrom(raw, ownerId), [raw, ownerId]);
+  return (
+    <TabsContent value="reviews" className="pt-4">
+      <p className="text-muted-foreground text-xs">{t.review.sample}</p>
+      <p className="mt-2 text-sm">{t.review.notify}</p>
+      {rows.length === 0 ? (
+        <p className="text-muted-foreground mt-3 text-sm">{t.review.empty}</p>
+      ) : (
+        <ul className="mt-3 space-y-2">
+          {rows.map((row) => (
+            <li key={row.id} className="rounded-lg border px-3 py-2.5">
+              <p className="text-sm font-medium">{row.title[lang]}</p>
+              <p className="text-muted-foreground mt-1 text-xs">
+                {row.status === "open" ? t.review.open : t.review.closed}
+                {" · "}
+                {t.review.agreement} {formatNumber(Math.round(row.agreement * 100), lang)}%
+                {" · "}
+                {formatNumber(row.reviewers, lang)}
+              </p>
+              <a href={yakhtePath(`/review/?id=${encodeURIComponent(row.id)}`)} className="text-primary mt-1 inline-block text-xs font-medium hover:underline">
+                {t.review.openInYakhte}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </TabsContent>
+  );
+}
+
+function subscribeReviews(onChange: () => void): () => void {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
 
 export function ResearcherProfilePage({ id }: { id: string }) {
   const person = getResearcher(id);
@@ -225,7 +265,11 @@ export function ResearcherProfilePage({ id }: { id: string }) {
           ) : null}
         </div>
       </div>
-      <p className="text-muted-foreground mt-2 text-xs">{t.home.statsNote}</p>
+      <p className="text-muted-foreground mt-2 text-xs">
+        {t.review.reviewed(formatNumber(REVIEWED_COUNTS[person.id] ?? 0, lang))}
+        {" · "}
+        {t.home.statsNote}
+      </p>
 
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="border-border bg-card min-w-0 rounded-xl border p-3 sm:p-4">
@@ -245,6 +289,11 @@ export function ResearcherProfilePage({ id }: { id: string }) {
               {owner ? (
                 <TabsTrigger value="saved" className="flex-none px-3">
                   {t.me.tabSaved}
+                </TabsTrigger>
+              ) : null}
+              {owner ? (
+                <TabsTrigger value="reviews" className="flex-none px-3">
+                  {t.review.tab}
                 </TabsTrigger>
               ) : null}
               <TabsTrigger value="publications" className="flex-none px-3">
@@ -318,6 +367,8 @@ export function ResearcherProfilePage({ id }: { id: string }) {
                 )}
               </TabsContent>
             ) : null}
+
+            {owner ? <ReviewTab ownerId={person.id} /> : null}
 
             <TabsContent value="publications" className="pt-4">
               <Notice title={t.researcher.tabPublications} body={t.researcher.publicationsNote} />

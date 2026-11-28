@@ -553,6 +553,20 @@ export const fa: Dictionary = {
     rank: (n: number) => `رتبه‌ی ${n}`,
   },
 
+  review: {
+    tab: "بازبینی‌ها",
+    reviewed: (count: string) => `${count} حاشیه‌نگاری بازبینی‌شده`,
+    badge: (experts: number, agreement: string) =>
+      `بازبینی‌شده توسط ${experts} متخصص، توافق ${agreement}`,
+    sample: "بازبینی‌های نمونه برای این پیش‌نمایش. در همین مرورگر می‌مانند.",
+    open: "باز",
+    closed: "بسته",
+    notify: "یک بازبین روی گسترش شما توضیح ثبت کرده است.",
+    agreement: "توافق",
+    empty: "درخواست بازبینی‌ای هنوز نیست.",
+    openInYakhte: "باز کردن در یاخته",
+  },
+
   common: {
     close: "بستن",
     cancel: "انصراف",
