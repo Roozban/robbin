@@ -24,6 +24,7 @@ export const fa: Dictionary = {
   nav: {
     home: "خانه",
     datasets: "مجموعه‌داده‌ها",
+    researchers: "پژوهشگران",
     annotate: "یاخته",
     funding: "تأمین مالی",
     about: "درباره",
@@ -208,6 +209,34 @@ export const fa: Dictionary = {
     joined: (date: string) => `پیوسته از ${date}`,
     annotatedImages: (n: number) => `${n} تصویر حاشیه‌نگاری‌شده`,
     labels: (n: number) => `${n} برچسب`,
+    directoryTitle: "پژوهشگران",
+    directorySubtitle:
+      "پروفایل‌های نمونه برای این پیش‌نمایش. همه‌ی این افراد خیالی‌اند.",
+    search: "جست‌وجوی پژوهشگر، وابستگی، حوزه",
+    searchLabel: "جست‌وجو",
+    filterArea: "حوزه‌ی پژوهش",
+    filterAffiliation: "وابستگی",
+    clearFilters: "پاک کردن همه",
+    resultCount: (n: number) => `${n} پژوهشگر`,
+    emptyTitle: "پژوهشگری با این پالایه نمی‌خواند.",
+    emptyBody: "عبارت کلی‌تری جست‌وجو کنید، یا یک پالایه را بردارید.",
+    emptyAction: "پاک کردن پالایه‌ها",
+    statCitations: "استناد",
+    statFollowers: "دنبال‌کننده",
+    citationsOfDatasets:
+      "عدد استناد، جمع رقم استناد مجموعه‌داده‌هایی است که در این پروفایل آمده‌اند.",
+    about: "درباره",
+    tabActivity: "فعالیت",
+    tabPublications: "انتشارها",
+    collaborators: "همکاران",
+    collaboratorsEmpty: "روی مجموعه‌های این پروفایل، همکار دیگری نیست.",
+    publicationsNote:
+      "این ردیف‌ها رکوردهای نمونه‌ی استناد مجموعه‌داده‌های همین پروفایل‌اند. کتاب‌شناسی تأییدشده نیستند و خود شخص هم نمونه‌ی پیش‌نمایش است. جایی که مجموعه‌داده منتشرشده است، عدد استناد خودش رقم منتشرشده است.",
+    activityAnnotated: "یک پروژه‌ی حاشیه‌نگاری را به‌روزرسانی کرد",
+    youEndorsed: (area: string) =>
+      `${area} را تأیید کردید. این پیش‌نمایش آن را نگه نمی‌دارد.`,
+    linkPreview: "این پیوند در پیش‌نمایش فقط ظاهری است.",
+    projectsTitle: "پروژه‌ها",
   },
 
   publish: {
@@ -379,7 +408,12 @@ export const fa: Dictionary = {
     endorse: "تأیید",
     endorsed: "تأیید شد",
     preview:
-      "دنبال‌کردن، ذخیره و تأیید فقط ظاهری است. این پیش‌نمایش چیزی نگه نمی‌دارد.",
+      "دنبال‌کردن، ذخیره، تأیید و پیام فقط ظاهری است. این پیش‌نمایش چیزی نگه نمی‌دارد.",
+    message: "پیام",
+    messagePerson: (name: string) => `پیام به ${name}`,
+    messagePreview: "پیام‌رسانی فقط ظاهری است. چیزی فرستاده نمی‌شود.",
+    endorseArea: (area: string) => `تأیید ${area}`,
+    endorsedArea: (area: string) => `${area} تأیید شد`,
     comments: (n: number) => `${n} دیدگاه`,
     followPerson: (name: string) => `دنبال کردن ${name}`,
     followingPerson: (name: string) => `در حال دنبال کردن ${name}`,

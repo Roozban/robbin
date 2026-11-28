@@ -23,9 +23,15 @@ interface SocialPreviewValue {
   isFollowing: (id: string) => boolean;
   isSaved: (id: string) => boolean;
   isEndorsed: (id: string) => boolean;
+  isSkillEndorsed: (personId: string, area: string) => boolean;
   toggleFollow: (id: string) => void;
   toggleSave: (id: string) => void;
   toggleEndorse: (id: string) => void;
+  toggleSkillEndorse: (personId: string, area: string) => void;
+}
+
+function skillKey(personId: string, area: string): string {
+  return `${personId}::${area}`;
 }
 
 const SocialPreviewContext = createContext<SocialPreviewValue | null>(null);
@@ -52,21 +58,25 @@ export function SocialPreviewProvider({
   const [followed, setFollowed] = useState<Set<string>>(() => new Set());
   const [saved, setSaved] = useState<Set<string>>(() => new Set());
   const [endorsed, setEndorsed] = useState<Set<string>>(() => new Set());
+  const [skills, setSkills] = useState<Set<string>>(() => new Set());
 
   const toggleFollow = useToggle(setFollowed);
   const toggleSave = useToggle(setSaved);
   const toggleEndorse = useToggle(setEndorsed);
+  const toggleSkill = useToggle(setSkills);
 
   const value = useMemo<SocialPreviewValue>(
     () => ({
       isFollowing: (id) => followed.has(id),
       isSaved: (id) => saved.has(id),
       isEndorsed: (id) => endorsed.has(id),
+      isSkillEndorsed: (personId, area) => skills.has(skillKey(personId, area)),
       toggleFollow,
       toggleSave,
       toggleEndorse,
+      toggleSkillEndorse: (personId, area) => toggleSkill(skillKey(personId, area)),
     }),
-    [followed, saved, endorsed, toggleFollow, toggleSave, toggleEndorse],
+    [followed, saved, endorsed, skills, toggleFollow, toggleSave, toggleEndorse, toggleSkill],
   );
 
   return (

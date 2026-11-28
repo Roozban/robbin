@@ -30,6 +30,7 @@ export function SiteHeader() {
 
   const links = [
     { href: "/datasets", label: t.nav.datasets },
+    { href: "/researchers", label: t.nav.researchers },
     { href: "/annotate", label: t.nav.annotate },
     { href: "/funding", label: t.nav.funding },
     { href: "/about", label: t.nav.about },
@@ -104,10 +105,7 @@ export function SiteHeader() {
         <nav className="bg-background border-t px-4 pt-2 pb-4 md:hidden">
           <ul className="flex flex-col">
             {[
-              { href: "/datasets", label: t.nav.datasets },
-              { href: "/annotate", label: t.nav.annotate },
-              { href: "/funding", label: t.nav.funding },
-              { href: "/about", label: t.nav.about },
+              ...links,
               { href: "/publish", label: t.nav.publish },
               { href: "/login", label: t.nav.login },
               { href: "/register", label: t.nav.register },

@@ -14,6 +14,7 @@ export function SiteFooter() {
       heading: t.footer.product,
       links: [
         { href: "/datasets", label: t.nav.datasets },
+        { href: "/researchers", label: t.nav.researchers },
         { href: "/publish", label: t.nav.publish },
         { href: "/annotate", label: t.nav.annotate },
         { href: "/funding", label: t.nav.funding },

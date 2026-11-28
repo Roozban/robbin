@@ -25,6 +25,7 @@ export const en = {
   nav: {
     home: "Home",
     datasets: "Datasets",
+    researchers: "Researchers",
     annotate: "Yaakhté",
     funding: "Funding",
     about: "About",
@@ -208,6 +209,34 @@ export const en = {
     annotatedImages: (n: number) =>
       n === 1 ? "1 annotated image" : `${n} annotated images`,
     labels: (n: number) => (n === 1 ? "1 label" : `${n} labels`),
+    directoryTitle: "Researchers",
+    directorySubtitle:
+      "Sample profiles for this preview. Every person here is fictional.",
+    search: "Search researchers, affiliations, areas",
+    searchLabel: "Search",
+    filterArea: "Research area",
+    filterAffiliation: "Affiliation",
+    clearFilters: "Clear all",
+    resultCount: (n: number) => (n === 1 ? "1 researcher" : `${n} researchers`),
+    emptyTitle: "No researchers match.",
+    emptyBody: "Try a broader search, or clear a filter.",
+    emptyAction: "Clear filters",
+    statCitations: "Citations",
+    statFollowers: "Followers",
+    citationsOfDatasets:
+      "The citation figure is the sum of the citation counts on the datasets listed on this profile.",
+    about: "About",
+    tabActivity: "Activity",
+    tabPublications: "Publications",
+    collaborators: "Collaborators",
+    collaboratorsEmpty: "No co-authors on the collections listed here.",
+    publicationsNote:
+      "These rows are the sample citation records of the datasets on this profile. They are not a verified bibliography, and the person is a sample profile. Where a dataset is a published collection, its own citation count is the published figure.",
+    activityAnnotated: "updated an annotation project",
+    youEndorsed: (area: string) =>
+      `You endorsed ${area}. This preview does not keep it.`,
+    linkPreview: "This link is visual only in the preview.",
+    projectsTitle: "Projects",
   },
 
   publish: {
@@ -377,7 +406,12 @@ export const en = {
     endorse: "Endorse",
     endorsed: "Endorsed",
     preview:
-      "Follow, save and endorse are visual only. This preview stores nothing.",
+      "Follow, save, endorse and message are visual only. This preview stores nothing.",
+    message: "Message",
+    messagePerson: (name: string) => `Message ${name}`,
+    messagePreview: "Messaging is visual only. Nothing is sent.",
+    endorseArea: (area: string) => `Endorse ${area}`,
+    endorsedArea: (area: string) => `Endorsed ${area}`,
     comments: (n: number) => (n === 1 ? "1 comment" : `${n} comments`),
     followPerson: (name: string) => `Follow ${name}`,
     followingPerson: (name: string) => `Following ${name}`,

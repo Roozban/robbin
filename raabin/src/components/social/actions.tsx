@@ -12,9 +12,11 @@ import { cn } from "@/lib/utils";
 export function FollowButton({
   person,
   className,
+  size = "xs",
 }: {
   person: Researcher;
   className?: string;
+  size?: "xs" | "sm";
 }) {
   const { t, lang } = useLanguage();
   const social = useSocialPreview();
@@ -24,7 +26,7 @@ export function FollowButton({
   return (
     <Button
       type="button"
-      size="xs"
+      size={size}
       variant={on ? "secondary" : "outline"}
       aria-pressed={on}
       aria-label={localiseDigits(
@@ -40,7 +42,13 @@ export function FollowButton({
   );
 }
 
-export function EndorseButton({ person }: { person: Researcher }) {
+export function EndorseButton({
+  person,
+  size = "xs",
+}: {
+  person: Researcher;
+  size?: "xs" | "sm";
+}) {
   const { t, lang } = useLanguage();
   const social = useSocialPreview();
   const on = social.isEndorsed(person.id);
@@ -49,8 +57,8 @@ export function EndorseButton({ person }: { person: Researcher }) {
   return (
     <Button
       type="button"
-      size="xs"
-      variant={on ? "secondary" : "ghost"}
+      size={size}
+      variant={on ? "secondary" : "outline"}
       aria-pressed={on}
       aria-label={localiseDigits(
         on ? t.social.endorsedPerson(name) : t.social.endorsePerson(name),
