@@ -6,9 +6,18 @@ import {
   useContext,
   useMemo,
   useState,
+  useSyncExternalStore,
   type Dispatch,
   type SetStateAction,
 } from "react";
+
+import {
+  currentUsername,
+  libraryVersion,
+  readLibrary,
+  subscribeLibrary,
+  updateLibrary,
+} from "@/lib/user-library";
 
 /**
  * Follow, save and endorse, held in memory for the design preview.
@@ -34,6 +43,10 @@ function skillKey(personId: string, area: string): string {
   return `${personId}::${area}`;
 }
 
+function toggleId(list: string[], id: string): string[] {
+  return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
+}
+
 const SocialPreviewContext = createContext<SocialPreviewValue | null>(null);
 
 function useToggle(set: Dispatch<SetStateAction<Set<string>>>) {
@@ -55,20 +68,63 @@ export function SocialPreviewProvider({
 }: {
   children: React.ReactNode;
 }) {
+  useSyncExternalStore(subscribeLibrary, libraryVersion, () => 0);
   const [followed, setFollowed] = useState<Set<string>>(() => new Set());
   const [saved, setSaved] = useState<Set<string>>(() => new Set());
   const [endorsed, setEndorsed] = useState<Set<string>>(() => new Set());
   const [skills, setSkills] = useState<Set<string>>(() => new Set());
 
-  const toggleFollow = useToggle(setFollowed);
-  const toggleSave = useToggle(setSaved);
+  const toggleFollow = useCallback(
+    (id: string) => {
+      const username = currentUsername();
+      if (username) {
+        updateLibrary(username, (library) => ({
+          ...library,
+          followedIds: toggleId(library.followedIds, id),
+        }));
+        return;
+      }
+      setFollowed((current) => {
+        const next = new Set(current);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+      });
+    },
+    [],
+  );
+  const toggleSave = useCallback(
+    (id: string) => {
+      const username = currentUsername();
+      if (username) {
+        updateLibrary(username, (library) => ({
+          ...library,
+          savedIds: toggleId(library.savedIds, id),
+        }));
+        return;
+      }
+      setSaved((current) => {
+        const next = new Set(current);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+      });
+    },
+    [],
+  );
   const toggleEndorse = useToggle(setEndorsed);
   const toggleSkill = useToggle(setSkills);
 
   const value = useMemo<SocialPreviewValue>(
     () => ({
-      isFollowing: (id) => followed.has(id),
-      isSaved: (id) => saved.has(id),
+      isFollowing: (id) =>
+        currentUsername()
+          ? readLibrary(currentUsername()).followedIds.includes(id)
+          : followed.has(id),
+      isSaved: (id) =>
+        currentUsername()
+          ? readLibrary(currentUsername()).savedIds.includes(id)
+          : saved.has(id),
       isEndorsed: (id) => endorsed.has(id),
       isSkillEndorsed: (personId, area) => skills.has(skillKey(personId, area)),
       toggleFollow,

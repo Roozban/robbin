@@ -17,6 +17,7 @@ import { recentActivity, smearVariant } from "@/lib/dataset-text";
 import { formatCompact, relativeTime } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n";
 import { YakhteLink } from "@/components/auth/yakhte-link";
+import { useDemoSession } from "@/lib/demo-session";
 
 /**
  * The home page is built around the dataset catalog: a flagship collection,
@@ -24,6 +25,7 @@ import { YakhteLink } from "@/components/auth/yakhte-link";
  */
 export function HomePage() {
   const { t, lang } = useLanguage();
+  const session = useDemoSession();
   const featured = featuredDatasets();
   const flagship = [...featured].sort((a, b) => b.downloads - a.downloads)[0];
   const activity = recentActivity(6);
@@ -222,9 +224,11 @@ export function HomePage() {
               ),
             )}
           </ul>
-          <Button asChild className="mt-5">
-            <Link href="/publish">{t.home.publishCta}</Link>
-          </Button>
+          {session ? (
+            <Button asChild className="mt-5">
+              <Link href="/me/publish">{t.me.publish}</Link>
+            </Button>
+          ) : null}
         </section>
 
         <section className="border-border bg-card rounded-xl border p-5 sm:p-6">
