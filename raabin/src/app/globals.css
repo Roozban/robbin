@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+/* ------------------------------------------------------------------ *
+ * Yaakhté theme.
+ *
+ * Overrides the shadcn defaults above: a light, cool, card-based look
+ * with one indigo/violet accent, following the client's mockup.
+ * Declared after the defaults so these win.
+ * ------------------------------------------------------------------ */
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.977 0.004 265);
+  --foreground: oklch(0.21 0.02 265);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 265);
+
+  --primary: oklch(0.53 0.21 272);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.96 0.008 268);
+  --secondary-foreground: oklch(0.3 0.03 268);
+
+  --muted: oklch(0.96 0.006 268);
+  --muted-foreground: oklch(0.53 0.02 268);
+
+  --accent: oklch(0.95 0.025 272);
+  --accent-foreground: oklch(0.4 0.14 272);
+
+  --destructive: oklch(0.58 0.22 25);
+
+  --border: oklch(0.92 0.008 268);
+  --input: oklch(0.92 0.008 268);
+  --ring: oklch(0.53 0.21 272);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.21 0.02 265);
+  --sidebar-primary: oklch(0.53 0.21 272);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.025 272);
+  --sidebar-accent-foreground: oklch(0.4 0.14 272);
+  --sidebar-border: oklch(0.93 0.008 268);
+  --sidebar-ring: oklch(0.53 0.21 272);
+}
+
+/* The canvas area sits on a slightly darker field so the white image card
+   reads as a sheet of paper, the way it does in the mockup. */
+.canvas-field {
+  background-color: oklch(0.945 0.006 268);
+  /* A faint dot grid, so panning is visible even on a pale image. */
+  background-image: radial-gradient(oklch(0.9 0.01 268) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Raabin additions on top of the shared Yaakhté theme.
+ *
+ * Same tokens, same radius, same indigo accent - Raabin and Yaakhté have
+ * to read as one studio's work. What is added here is only what a large
+ * content site needs and a single-screen tool did not: a few surface
+ * helpers and the Persian/RTL typography.
+ * ------------------------------------------------------------------ */
+
+:root {
+  /* The pale lilac wash behind hero and section bands, taken from the
+     cell-photograph backgrounds in the client's mockup. */
+  --wash: oklch(0.965 0.016 280);
+  --wash-strong: oklch(0.935 0.03 282);
+
+  /* Persian face.
+   *
+   * TODO before launch: replace this with a self-hosted Vazirmatn, served
+   * from this repository the way Inter is. It is not done here because it
+   * would mean fetching a font file from a foreign host during the build,
+   * which is exactly the dependency this project is avoiding. Tahoma ships
+   * with Windows and covers Persian; the rest of the stack is the fallback
+   * for everything else.
+   */
+  --font-persian: Vazirmatn, Tahoma, "Segoe UI", "Noto Naskh Arabic",
+    system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-wash: var(--wash);
+  --color-wash-strong: var(--wash-strong);
+  /* Persian face. See the font comment in app/layout.tsx. */
+  --font-fa: var(--font-persian);
+}
+
+/* Persian typography.
+ *
+ * No webfont is downloaded: a self-hosted Vazirmatn is the right answer and
+ * must be added before launch, but shipping one here would mean fetching a
+ * file from a foreign host at build time, which this project cannot rely on.
+ * Tahoma covers Persian on Windows, and the stack degrades sensibly.
+ */
+html[dir="rtl"] {
+  font-family: var(--font-persian);
+  /* Persian glyphs sit smaller on the same point size than Latin ones. */
+  font-size: 105%;
+  line-height: 1.85;
+}
+
+/* Persian numerals read badly when letter-spaced for Latin display type. */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+  letter-spacing: 0;
+}
+
+/* Icons that encode direction (arrows, chevrons) are flipped as a group
+   rather than one at a time. Add `data-flip-rtl` to any such icon. */
+html[dir="rtl"] [data-flip-rtl] {
+  transform: scaleX(-1);
+}
+
+/* A hairline surface used for the stat bands and the metadata sidebar. */
+.panel {
+  background-color: var(--card);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground), transparent 90%);
+}
+
+/* The faint cell-photograph field behind the hero, built from gradients so
+   that no image file is fetched. */
+.cell-field {
+  background-color: var(--wash);
+  background-image:
+    radial-gradient(
+      circle at 18% 28%,
+      color-mix(in oklch, var(--primary), transparent 86%) 0 9%,
+      transparent 10%
+    ),
+    radial-gradient(
+      circle at 72% 18%,
+      color-mix(in oklch, var(--primary), transparent 90%) 0 6%,
+      transparent 7%
+    ),
+    radial-gradient(
+      circle at 88% 62%,
+      color-mix(in oklch, var(--primary), transparent 88%) 0 11%,
+      transparent 12%
+    ),
+    radial-gradient(
+      circle at 42% 78%,
+      color-mix(in oklch, var(--primary), transparent 92%) 0 8%,
+      transparent 9%
+    ),
+    radial-gradient(
+      circle at 8% 88%,
+      color-mix(in oklch, var(--primary), transparent 90%) 0 7%,
+      transparent 8%
+    );
+}
+
+/* Thumbnails stand in for microscope images. Real plates replace these. */
+.smear {
+  background-color: oklch(0.93 0.035 320);
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(0.78 0.09 320) 0 6%, transparent 7%),
+    radial-gradient(circle at 62% 22%, oklch(0.82 0.07 325) 0 5%, transparent 6%),
+    radial-gradient(circle at 80% 58%, oklch(0.74 0.11 318) 0 7%, transparent 8%),
+    radial-gradient(circle at 34% 72%, oklch(0.8 0.08 330) 0 6%, transparent 7%),
+    radial-gradient(circle at 54% 52%, oklch(0.55 0.16 288) 0 4%, transparent 5%),
+    radial-gradient(circle at 12% 84%, oklch(0.79 0.09 322) 0 5%, transparent 6%),
+    radial-gradient(circle at 90% 14%, oklch(0.84 0.06 328) 0 4%, transparent 5%);
+  background-size: 100% 100%;
+}

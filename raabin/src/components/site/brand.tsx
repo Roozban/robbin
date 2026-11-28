@@ -1,0 +1,116 @@
+"use client";
+
+import { cn } from "@/lib/utils";
+
+/**
+ * The Raabin mark.
+ *
+ * A sibling of the Yaakhté mark - the same three overlapping cells in the
+ * same violet - rotated and given a focused ring, so the two products read
+ * as one family without being the same logo.
+ */
+export function RaabinMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className={cn("size-7", className)}
+      aria-hidden="true"
+    >
+      <circle cx="12.5" cy="12" r="7.5" fill="oklch(0.53 0.21 272)" />
+      <circle
+        cx="21.5"
+        cy="15.5"
+        r="5.5"
+        fill="oklch(0.62 0.17 275)"
+        opacity="0.75"
+      />
+      <circle
+        cx="15"
+        cy="22.5"
+        r="6"
+        fill="oklch(0.57 0.19 290)"
+        opacity="0.55"
+      />
+      <circle
+        cx="12.5"
+        cy="12"
+        r="10.5"
+        fill="none"
+        stroke="oklch(0.53 0.21 272)"
+        strokeWidth="1.25"
+        opacity="0.35"
+      />
+    </svg>
+  );
+}
+
+/** The Yaakhté mark, exactly as the tool draws it. */
+export function YakhteMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      className={cn("size-7", className)}
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" fill="oklch(0.53 0.21 272)" />
+      <circle cx="21" cy="14" r="5" fill="oklch(0.62 0.17 275)" opacity="0.75" />
+      <circle cx="15" cy="22" r="6" fill="oklch(0.57 0.19 290)" opacity="0.6" />
+    </svg>
+  );
+}
+
+/**
+ * Stand-in for a microscope plate.
+ *
+ * Drawn with CSS gradients rather than shipped as an image: the demo has to
+ * build and run with no network, and a folder of stock micrographs is both
+ * heavy and not ours to redistribute. Real plates replace `.smear` when the
+ * client provides them.
+ */
+export function SmearThumb({
+  tint,
+  className,
+}: {
+  tint: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn("smear relative overflow-hidden", className)}
+      aria-hidden="true"
+    >
+      <div
+        className="absolute inset-0 opacity-45 mix-blend-multiply"
+        style={{
+          background: `radial-gradient(circle at 30% 35%, ${tint} 0 14%, transparent 15%),
+                       radial-gradient(circle at 70% 65%, ${tint} 0 10%, transparent 11%)`,
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-white/35 to-transparent" />
+    </div>
+  );
+}
+
+/** Initials avatar. No photographs of invented people anywhere on the site. */
+export function Avatar({
+  initials,
+  tint,
+  className,
+}: {
+  initials: string;
+  tint: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white",
+        className,
+      )}
+      style={{ backgroundColor: tint }}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  );
+}

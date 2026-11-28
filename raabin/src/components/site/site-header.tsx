@@ -1,0 +1,194 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Globe, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { RaabinMark } from "@/components/site/brand";
+import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+
+/**
+ * The frame every page sits in.
+ *
+ * Kaggle's bones: a slim bar, product name on the leading edge, a flat row
+ * of sections, account actions on the trailing edge. Yaakhté's skin: the
+ * violet mark, the soft border, the rounded controls.
+ *
+ * Every spacing class in here is logical (ms/me/ps/pe), so the whole bar
+ * mirrors when Persian sets dir="rtl" and nothing has to be re-laid out.
+ */
+export function SiteHeader() {
+  const { t } = useLanguage();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  // A link tapped in the mobile sheet should close it.
+  useEffect(() => setOpen(false), [pathname]);
+
+  const links = [
+    { href: "/datasets", label: t.nav.datasets },
+    { href: "/annotate", label: t.nav.annotate },
+    { href: "/funding", label: t.nav.funding },
+    { href: "/about", label: t.nav.about },
+  ];
+
+  return (
+    <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
+      <PreviewBanner />
+
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-2 px-4 sm:px-6">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2.5 rounded-lg py-1"
+        >
+          <RaabinMark className="size-7" />
+          <span className="text-[15px] leading-none font-semibold tracking-tight">
+            {t.app.short}
+          </span>
+        </Link>
+
+        <nav className="ms-6 hidden items-center gap-1 md:flex">
+          {links.map((link) => (
+            <NavLink
+              key={link.href}
+              href={link.href}
+              label={link.label}
+              active={pathname.startsWith(link.href)}
+            />
+          ))}
+        </nav>
+
+        <div className="ms-auto flex items-center gap-1.5">
+          <LanguageToggle />
+
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="hidden lg:inline-flex"
+          >
+            <Link href="/publish">{t.nav.publish}</Link>
+          </Button>
+
+          <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
+            <Link href="/login">{t.nav.login}</Link>
+          </Button>
+
+          <Button asChild size="sm" className="hidden sm:inline-flex">
+            <Link href="/register">{t.nav.register}</Link>
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="md:hidden"
+            aria-label={t.nav.menu}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X /> : <Menu />}
+          </Button>
+        </div>
+      </div>
+
+      {open ? (
+        <nav className="bg-background border-t px-4 pt-2 pb-4 md:hidden">
+          <ul className="flex flex-col">
+            {[
+              { href: "/datasets", label: t.nav.datasets },
+              { href: "/annotate", label: t.nav.annotate },
+              { href: "/funding", label: t.nav.funding },
+              { href: "/about", label: t.nav.about },
+              { href: "/publish", label: t.nav.publish },
+              { href: "/login", label: t.nav.login },
+              { href: "/register", label: t.nav.register },
+            ].map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="hover:bg-muted block rounded-lg px-2.5 py-2.5 text-sm font-medium"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+    </header>
+  );
+}
+
+function NavLink({
+  href,
+  label,
+  active,
+}: {
+  href: string;
+  label: string;
+  active: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "rounded-lg px-2.5 py-1.5 text-sm font-medium transition",
+        active
+          ? "bg-accent text-accent-foreground"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+      )}
+    >
+      {label}
+    </Link>
+  );
+}
+
+/**
+ * One click, two languages.
+ *
+ * The button shows the language you would switch *to*, in that language -
+ * the convention every bilingual Iranian site uses, and the only version
+ * that is readable to someone who cannot read the current one.
+ */
+function LanguageToggle() {
+  const { t, toggle, lang } = useLanguage();
+
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={toggle}
+      aria-label={t.nav.language}
+      title={t.nav.language}
+      className="gap-1.5"
+    >
+      <Globe className="size-4" />
+      <span className={lang === "en" ? "font-[var(--font-persian)]" : undefined}>
+        {t.nav.otherLanguage}
+      </span>
+    </Button>
+  );
+}
+
+/**
+ * The permanent reminder that none of this is live.
+ *
+ * It is a band rather than a badge tucked in a corner because the demo
+ * will be screenshotted, and a screenshot of a page full of plausible
+ * statistics should carry its own disclaimer.
+ */
+function PreviewBanner() {
+  const { t } = useLanguage();
+
+  return (
+    <div
+      className="bg-accent text-accent-foreground border-b text-center text-[11px] leading-none font-medium"
+      title={t.app.previewBadgeTitle}
+    >
+      <p className="mx-auto max-w-7xl px-4 py-1.5">{t.app.previewBadge}</p>
+    </div>
+  );
+}
