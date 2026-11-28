@@ -54,7 +54,7 @@ export function PeopleDialog({
         <DialogHeader>
           <DialogTitle>{tab === "followers" ? t.researcher.followersList : t.researcher.followingList}</DialogTitle>
           <DialogDescription>
-            {tab === "followers" ? t.researcher.followersSample : t.me.browserNote}
+            {tab === "followers" ? t.researcher.followersSample : t.common.demoNote}
           </DialogDescription>
         </DialogHeader>
         <Tabs value={tab} onValueChange={(value) => onTabChange(value as "followers" | "following")}>
@@ -270,7 +270,7 @@ export function EditProfileDialog({
       <DialogContent className="max-h-[85vh] overflow-auto sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{t.me.edit}</DialogTitle>
-          <DialogDescription>{t.me.browserNote}</DialogDescription>
+          <DialogDescription>{t.common.demoNote}</DialogDescription>
         </DialogHeader>
         <form
           className="grid gap-3"

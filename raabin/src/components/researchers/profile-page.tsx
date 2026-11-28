@@ -17,6 +17,7 @@ import {
   sampleFollowers,
 } from "@/components/researchers/profile-owner";
 import { Avatar, SmearThumb } from "@/components/site/brand";
+import { DemoNote } from "@/components/site/demo-note";
 import {
   Breadcrumbs,
   Container,
@@ -149,7 +150,7 @@ export function ResearcherProfilePage({ id }: { id: string }) {
             />
             <div className="mb-1 flex flex-wrap gap-2">
               {owner ? null : <FollowButton person={person} size="sm" />}
-              <EndorseButton person={person} size="sm" />
+              {owner ? null : <EndorseButton person={person} size="sm" />}
               {owner ? null : supportProject ? (
                 <Button asChild size="sm" variant="outline">
                   <Link href={`/funding/${supportProject.id}`}>{t.funding.supportResearcher}</Link>
@@ -205,8 +206,9 @@ export function ResearcherProfilePage({ id }: { id: string }) {
               <li key={link.label}>
                 <button
                   type="button"
-                  className="text-primary text-xs font-medium hover:underline"
-                  onClick={() => toast.info(t.researcher.linkPreview)}
+                  aria-disabled="true"
+                  className="text-muted-foreground cursor-not-allowed text-xs font-medium"
+                  onClick={() => toast.info(t.common.demoNote)}
                 >
                   {link.label}
                 </button>
@@ -214,7 +216,7 @@ export function ResearcherProfilePage({ id }: { id: string }) {
             ))}
           </ul>
           <p className="text-muted-foreground mt-3 max-w-2xl text-xs leading-relaxed">
-            {owner ? t.me.browserNote : t.social.preview}
+            <DemoNote className="inline" />
           </p>
         </div>
       </article>
@@ -268,7 +270,7 @@ export function ResearcherProfilePage({ id }: { id: string }) {
       <p className="text-muted-foreground mt-2 text-xs">
         {t.review.reviewed(formatNumber(REVIEWED_COUNTS[person.id] ?? 0, lang))}
         {" · "}
-        {t.home.statsNote}
+        <DemoNote className="inline" />
       </p>
 
       <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">

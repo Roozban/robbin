@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { RequireSession } from "@/components/auth/require-session";
+import { DemoNote } from "@/components/site/demo-note";
 import { SupportButton } from "@/components/funding/pledge-dialog";
 import { SmearThumb, Avatar } from "@/components/site/brand";
 import {
@@ -147,9 +148,7 @@ export function DatasetPage({ id }: { id: string }) {
         </div>
       </div>
 
-      <p className="text-muted-foreground mt-3 max-w-2xl text-xs leading-relaxed">
-        {t.social.preview}
-      </p>
+      <DemoNote className="mt-3 max-w-2xl" />
 
       <ul className="mt-4 grid gap-2">
         {authors.map((person) => (

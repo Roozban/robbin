@@ -6,6 +6,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 import { AccountMenu } from "@/components/auth/account-menu";
+import { DemoNote } from "@/components/site/demo-note";
 import { YakhteLink } from "@/components/auth/yakhte-link";
 import { RaabinMark } from "@/components/site/brand";
 import { Button } from "@/components/ui/button";
@@ -165,7 +166,7 @@ function LanguageToggle() {
       className="gap-1.5"
     >
       <Globe className="size-4" />
-      <span className={lang === "en" ? "font-[var(--font-persian)]" : undefined}>
+      <span className={cn("hidden sm:inline", lang === "en" ? "font-[var(--font-persian)]" : undefined)}>
         {t.nav.otherLanguage}
       </span>
     </Button>
@@ -187,7 +188,7 @@ function PreviewBanner() {
       className="bg-accent text-accent-foreground border-b text-center text-[11px] leading-none font-medium"
       title={t.app.previewBadgeTitle}
     >
-      <p className="mx-auto max-w-7xl px-4 py-1.5">{t.app.previewBadge}</p>
+      <DemoNote className="text-accent-foreground mx-auto max-w-7xl px-4 py-1.5 text-center text-[11px] leading-none font-medium" />
     </div>
   );
 }

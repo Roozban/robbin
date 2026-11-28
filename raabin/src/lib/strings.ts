@@ -517,6 +517,17 @@ export const en = {
     contactSent: "In the live site your message would now be on its way.",
     addressTitle: "Where we are",
     address: "Tehran, Iran",
+    docsTitle: "Documentation",
+    docsBody:
+      "How a dataset is described, licensed and cited is written on each dataset page. This preview has no separate documentation site.",
+    licencesTitle: "Licences",
+    licencesBody:
+      "Each dataset states its own licence. The licence on the dataset page is the one that applies.",
+    termsTitle: "Terms",
+    termsBody: "This site is a design preview. It does not offer an account, a download or a contract.",
+    privacyTitle: "Privacy",
+    privacyBody:
+      "Nothing you type is sent to a server. Demo sign-in, notes and reviews stay in this browser.",
   },
 
   social: {
@@ -574,6 +585,7 @@ export const en = {
     notFoundBody: "That page does not exist.",
     backHome: "Back to the home page",
     skipToContent: "Skip to content",
+    demoNote: "Demo only. Stored in this browser. Not a live service.",
   },
 
   time: {

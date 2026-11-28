@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { PublishLink } from "@/components/auth/publish-link";
 import { YakhteLink } from "@/components/auth/yakhte-link";
 import { RaabinMark } from "@/components/site/brand";
 import { useLanguage } from "@/lib/i18n";
@@ -17,7 +18,7 @@ export function SiteFooter() {
       links: [
         { href: "/datasets", label: t.nav.datasets },
         { href: "/researchers", label: t.nav.researchers },
-        { href: "/publish", label: t.nav.publish },
+        { href: "/me/publish", label: t.nav.publish, publish: true },
         { href: yakhteHref(), label: t.nav.annotate, external: true },
         { href: "/funding", label: t.nav.funding },
       ],
@@ -25,18 +26,18 @@ export function SiteFooter() {
     {
       heading: t.footer.resources,
       links: [
-        { href: "/about", label: t.footer.docs },
-        { href: "/about", label: t.footer.licences },
-        { href: "/about", label: t.footer.terms },
-        { href: "/about", label: t.footer.privacy },
+        { href: "/about#docs", label: t.footer.docs },
+        { href: "/about#licences", label: t.footer.licences },
+        { href: "/about#terms", label: t.footer.terms },
+        { href: "/about#privacy", label: t.footer.privacy },
       ],
     },
     {
       heading: t.footer.organisation,
       links: [
         { href: "/about", label: t.nav.about },
-        { href: "/about", label: t.footer.team },
-        { href: "/about", label: t.footer.contact },
+        { href: "/about#team", label: t.footer.team },
+        { href: "/about#contact", label: t.footer.contact },
       ],
     },
   ];
@@ -68,6 +69,10 @@ export function SiteFooter() {
                     <YakhteLink className="text-muted-foreground hover:text-foreground text-sm transition">
                       {link.label}
                     </YakhteLink>
+                  ) : "publish" in link && link.publish ? (
+                    <PublishLink className="text-muted-foreground hover:text-foreground text-sm transition">
+                      {link.label}
+                    </PublishLink>
                   ) : (
                     <Link
                       href={link.href}
