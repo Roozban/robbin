@@ -32,6 +32,7 @@ export const fa: Dictionary = {
     login: "ورود",
     register: "ساخت حساب",
     menu: "فهرست",
+    notifications: "آگاهی‌ها",
     language: "زبان",
     otherLanguage: "English",
   },
@@ -162,6 +163,10 @@ export const fa: Dictionary = {
     citationsShown: (n: number, total: number) =>
       `نمایش ${n} از ${total}.`,
     discussionEmpty: "هنوز گفت‌وگویی نیست.",
+    commentPlaceholder: "دیدگاهی بنویسید",
+    commentSend: "ثبت دیدگاه",
+    copyBibtex: "رونوشت BibTeX",
+    copyApa: "رونوشت APA",
     discussionBody:
       "پرسش‌ها درباره‌ی شیوه‌ی برچسب‌گذاری، چیدمان ثبت تصویر یا مجوز، اینجا می‌آیند.",
     discussionDisabled: "گفت‌وگو با فعال شدن حساب‌ها باز می‌شود.",

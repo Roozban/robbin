@@ -6,6 +6,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 import { AccountMenu } from "@/components/auth/account-menu";
+import { NoticeBell } from "@/components/site/notice-bell";
 import { DemoNote } from "@/components/site/demo-note";
 import { YakhteLink } from "@/components/auth/yakhte-link";
 import { RaabinMark } from "@/components/site/brand";
@@ -75,6 +76,8 @@ export function SiteHeader() {
 
         <div className="ms-auto flex items-center gap-1.5">
           <LanguageToggle />
+
+          <NoticeBell />
 
           <AccountMenu />
 

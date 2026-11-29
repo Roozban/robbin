@@ -56,6 +56,7 @@ export const fa: Dictionary = {
     noAnnotationsHint: "ابزاری را از سمت چپ بردارید و روی تصویر بکشید.",
     details: "جزئیات",
     note: "یادداشت",
+    label: "رده",
     notePlaceholder: "یادداشتی بنویسید…",
     textPlaceholder: "برچسب را بنویسید…",
     selectToEdit: "یک حاشیه‌نگاری را برای ویرایش انتخاب کنید.",

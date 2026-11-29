@@ -33,6 +33,7 @@ export const en = {
     login: "Sign in",
     register: "Create account",
     menu: "Menu",
+    notifications: "Notifications",
     language: "Language",
     otherLanguage: "فارسی",
   },
@@ -162,6 +163,10 @@ export const en = {
     citationsShown: (n: number, total: number) =>
       `Showing ${n} of ${total}.`,
     discussionEmpty: "No discussion yet.",
+    commentPlaceholder: "Write a comment",
+    commentSend: "Post comment",
+    copyBibtex: "Copy BibTeX",
+    copyApa: "Copy APA",
     discussionBody:
       "Questions about the labelling protocol, the capture setup or the licence will appear here.",
     discussionDisabled: "Discussion opens once accounts are live.",

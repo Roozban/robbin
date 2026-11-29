@@ -72,6 +72,7 @@ export const en = {
     noAnnotationsHint: "Pick a tool on the left and draw on the image.",
     details: "Details",
     note: "Note",
+    label: "Class",
     notePlaceholder: "Add a note...",
     textPlaceholder: "Type a label...",
     selectToEdit: "Select an annotation to edit it.",

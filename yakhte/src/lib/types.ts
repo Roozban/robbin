@@ -75,6 +75,8 @@ export interface Annotation {
   text?: string;
   /** Free-text note attached to any annotation. */
   note?: string;
+  /** Class id from the fixed review taxonomy. Separate from the free-text note. */
+  label?: string;
   createdAt: number;
 }
 

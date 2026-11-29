@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { SmearThumb, Avatar } from "@/components/site/brand";
 import { FollowButton, SaveButton } from "@/components/social/actions";
-import { DATASET_REVIEW_BADGES } from "@/lib/annotation-reviews";
+import { badgeFor } from "@/lib/annotation-reviews";
 import { Badge } from "@/components/ui/badge";
 import type { Dataset } from "@/data/types";
 import { licenceLabel } from "@/data/taxonomy";
@@ -46,11 +46,11 @@ export function DatasetCard({ dataset }: { dataset: Dataset }) {
         />
         <div className="px-3 pt-2.5 pb-2">
           <Badge variant="secondary">{licence}</Badge>
-          {DATASET_REVIEW_BADGES[dataset.id] ? (
+          {badgeFor(dataset.id) ? (
             <Badge variant="outline" className="ms-1">
               {t.review.badge(
-                DATASET_REVIEW_BADGES[dataset.id].experts,
-                `${formatNumber(Math.round(DATASET_REVIEW_BADGES[dataset.id].agreement * 100), lang)}%`,
+                badgeFor(dataset.id)!.experts,
+                `${formatNumber(Math.round(badgeFor(dataset.id)!.agreement * 100), lang)}%`,
               )}
             </Badge>
           ) : null}

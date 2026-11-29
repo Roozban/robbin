@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ANNOTATION_PALETTE } from "@/lib/colors";
 import { annotationUnit } from "@/lib/geometry";
 import { useStrings } from "@/lib/i18n";
+import { REVIEW_CLASSES } from "@/lib/review-model";
 import type { Annotation, TextGeometry } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useEditorStore, useHistoryGroup } from "@/store/editor-store";
@@ -271,6 +272,24 @@ function StyleControls({
               />
             </div>
           )}
+
+          <div className="space-y-2">
+            <p className="text-xs font-medium">{t.editor.label}</p>
+            <select
+              className="border-input bg-card h-8 w-full rounded-lg border px-2 text-sm"
+              value={selected.label ?? ""}
+              onChange={(event) => {
+                history.touch();
+                patchAnnotationLive(selected.id, { label: event.target.value || undefined });
+                history.end();
+              }}
+            >
+              <option value="">{t.editor.selectToEdit}</option>
+              {REVIEW_CLASSES.map((item) => (
+                <option key={item.id} value={item.id}>{item.en}</option>
+              ))}
+            </select>
+          </div>
 
           <div className="space-y-2">
             <p className="text-xs font-medium">{t.editor.note}</p>
