@@ -60,7 +60,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="gap-2" aria-label={t.auth.accountMenu}>
           <Avatar initials={person.initials} tint={person.tint} className="size-5 text-[10px]" />
-          <span className="max-w-32 truncate">{person.name[lang]}</span>
+          <span className="hidden max-w-32 truncate sm:inline">{person.name[lang]}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52">

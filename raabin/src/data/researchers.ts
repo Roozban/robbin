@@ -46,9 +46,9 @@ export const researchers: Researcher[] = [
       followers: 186,
     },
     links: [
-      { label: "ORCID", href: "#" },
-      { label: "Google Scholar", href: "#" },
-      { label: "raabindata.com", href: "#" },
+      { label: "ORCID", href: "" },
+      { label: "Google Scholar", href: "" },
+      { label: "raabindata.com", href: "" },
     ],
     annotationProjects: [
       {
@@ -102,8 +102,8 @@ export const researchers: Researcher[] = [
       followers: 142,
     },
     links: [
-      { label: "ORCID", href: "#" },
-      { label: "GitHub", href: "#" },
+      { label: "ORCID", href: "" },
+      { label: "GitHub", href: "" },
     ],
     annotationProjects: [
       {
@@ -149,7 +149,7 @@ export const researchers: Researcher[] = [
       annotations: 2970,
       followers: 97,
     },
-    links: [{ label: "ORCID", href: "#" }],
+    links: [{ label: "ORCID", href: "" }],
     annotationProjects: [
       {
         id: "ap-4",
@@ -192,8 +192,8 @@ export const researchers: Researcher[] = [
       followers: 64,
     },
     links: [
-      { label: "ORCID", href: "#" },
-      { label: "LinkedIn", href: "#" },
+      { label: "ORCID", href: "" },
+      { label: "LinkedIn", href: "" },
     ],
     annotationProjects: [
       {
@@ -236,7 +236,7 @@ export const researchers: Researcher[] = [
       annotations: 960,
       followers: 51,
     },
-    links: [{ label: "ORCID", href: "#" }],
+    links: [{ label: "ORCID", href: "" }],
     annotationProjects: [
       {
         id: "ap-6",
@@ -279,8 +279,8 @@ export const researchers: Researcher[] = [
       followers: 38,
     },
     links: [
-      { label: "ORCID", href: "#" },
-      { label: "Google Scholar", href: "#" },
+      { label: "ORCID", href: "" },
+      { label: "Google Scholar", href: "" },
     ],
     annotationProjects: [],
     projectIds: ["fp-open-benchmark"],

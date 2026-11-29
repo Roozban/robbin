@@ -16,7 +16,9 @@ import { datasets, ecosystemStats, featuredDatasets } from "@/data/datasets";
 import { recentActivity, smearVariant } from "@/lib/dataset-text";
 import { formatCompact, relativeTime } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n";
+import { PublishLink } from "@/components/auth/publish-link";
 import { YakhteLink } from "@/components/auth/yakhte-link";
+import { DemoNote } from "@/components/site/demo-note";
 import { useDemoSession } from "@/lib/demo-session";
 
 /**
@@ -50,7 +52,7 @@ export function HomePage() {
                 <Link href="/datasets">{t.home.heroPrimary}</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-card">
-                <Link href="/publish">{t.home.heroSecondary}</Link>
+                <PublishLink>{t.home.heroSecondary}</PublishLink>
               </Button>
             </div>
           </div>
@@ -71,7 +73,7 @@ export function HomePage() {
           <StatCard value={ecosystemStats.countries} label={t.home.statCountries} />
           <StatCard value={ecosystemStats.researchers} label={t.home.statResearchers} />
         </div>
-        <p className="text-muted-foreground mt-2 text-xs">{t.home.statsNote}</p>
+        <DemoNote className="mt-2" />
       </Container>
 
       <Container className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 pb-4 lg:grid-cols-[minmax(0,1fr)_20rem]">

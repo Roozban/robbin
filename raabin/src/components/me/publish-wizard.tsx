@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { RequireSession } from "@/components/auth/require-session";
+import { DemoNote } from "@/components/site/demo-note";
 import { Container } from "@/components/site/page-parts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -151,7 +152,7 @@ function WizardBody() {
 
   return (
     <Container className="max-w-3xl py-8">
-      <p className="text-muted-foreground text-xs">{t.me.browserNote}</p>
+      <DemoNote />
       <h1 className="font-heading mt-2 text-2xl font-semibold">{t.me.publish}</h1>
       <p className="text-muted-foreground mt-1 text-sm">
         {t.publish.step(step + 1, STEPS.length)} · {stepName}
