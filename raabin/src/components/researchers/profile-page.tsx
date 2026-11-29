@@ -432,6 +432,7 @@ export function ResearcherProfilePage({ id }: { id: string }) {
                           className="hover:border-primary/50 mt-2 flex min-w-0 items-center gap-3 rounded-lg border p-2"
                         >
                           <SmearThumb
+                            plateId={item.dataset.id}
                             tint={item.dataset.tint}
                             variant={smearVariant(item.dataset.id)}
                             className="size-12 shrink-0 rounded-md"

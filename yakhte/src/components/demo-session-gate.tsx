@@ -40,6 +40,13 @@ export function DemoSessionGate({ children }: { children: React.ReactNode }) {
     window.location.replace(`${login}?next=${encodeURIComponent(next)}`);
   }, [gate]);
 
-  if (gate !== "open") return null;
+  if (gate !== "open") {
+    return (
+      <div className="flex flex-1 flex-col gap-3 p-6" aria-hidden="true">
+        <div className="bg-muted h-8 w-40 animate-pulse rounded-lg" />
+        <div className="bg-muted min-h-48 flex-1 animate-pulse rounded-xl" />
+      </div>
+    );
+  }
   return children;
 }

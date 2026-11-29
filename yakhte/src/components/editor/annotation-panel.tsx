@@ -33,7 +33,7 @@ export function AnnotationPanel({
   const selected = annotations.find((a) => a.id === selectedId) ?? null;
 
   return (
-    <aside className="border-border bg-card flex w-80 shrink-0 flex-col border-l">
+    <aside className="border-border bg-card flex max-h-[42vh] w-full shrink-0 flex-col border-t md:max-h-none md:w-80 md:border-t-0 md:border-l">
       <header className="flex items-baseline justify-between border-b border-border px-4 py-3">
         <h2 className="text-sm font-semibold">{t.editor.annotations}</h2>
         <span className="text-muted-foreground text-xs tabular-nums">

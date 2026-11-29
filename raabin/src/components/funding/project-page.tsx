@@ -95,6 +95,7 @@ export function ProjectPage({ id }: { id: string }) {
                       className="hover:border-primary/50 flex items-center gap-3 rounded-lg border p-2"
                     >
                       <SmearThumb
+                        plateId={dataset.id}
                         tint={dataset.tint}
                         variant={smearVariant(dataset.id)}
                         className="size-12 shrink-0 rounded-md"
