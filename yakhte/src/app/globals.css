@@ -8,6 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
+  --font-fa: var(--font-vazir), var(--font-sans), sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -126,6 +127,9 @@
   }
   html {
     @apply font-sans;
+  }
+  html[dir="rtl"] body {
+    font-family: var(--font-vazir), var(--font-sans), sans-serif;
   }
 }
 /* ------------------------------------------------------------------ *

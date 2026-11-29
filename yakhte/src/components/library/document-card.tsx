@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { editorPath } from "@/lib/routes";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import type { Doc } from "@/lib/types";
 
 export function DocumentCard({
@@ -28,6 +28,7 @@ export function DocumentCard({
   onEditTags: () => void;
   onDelete: () => void;
 }) {
+  const t = useStrings();
   return (
     <li className="group border-border bg-card hover:border-primary/50 relative overflow-hidden rounded-xl border transition hover:shadow-sm">
       <Link href={editorPath(doc.id)} className="block">
@@ -46,16 +47,16 @@ export function DocumentCard({
           {doc.type === "video" && (
             <span className="absolute top-2 left-2 flex items-center gap-1 rounded-md bg-black/65 px-1.5 py-0.5 text-[11px] font-medium text-white">
               <Film className="size-3" />
-              {strings.library.video}
+              {t.library.video}
             </span>
           )}
           {doc.sourceVideoId && (
             <span
               className="absolute top-2 left-2 flex items-center gap-1 rounded-md bg-black/65 px-1.5 py-0.5 text-[11px] font-medium text-white"
-              title={strings.library.extractedFrom}
+              title={t.library.extractedFrom}
             >
               <Scissors className="size-3" />
-              {strings.library.extractedFrom}
+              {t.library.extractedFrom}
             </span>
           )}
 
@@ -73,7 +74,7 @@ export function DocumentCard({
           <p className="text-muted-foreground mt-0.5 text-xs tabular-nums">
             {doc.width} &times; {doc.height}
             {" · "}
-            {strings.library.annotationCount(annotationCount)}
+            {t.library.annotationCount(annotationCount)}
           </p>
           {doc.tags.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
@@ -99,14 +100,14 @@ export function DocumentCard({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={onRename}>
-            {strings.library.rename}
+            {t.library.rename}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={onEditTags}>
-            {strings.library.editTags}
+            {t.library.editTags}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" onSelect={onDelete}>
-            {strings.library.delete}
+            {t.library.delete}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

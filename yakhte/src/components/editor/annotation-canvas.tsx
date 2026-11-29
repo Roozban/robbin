@@ -20,7 +20,7 @@ import {
   type Point,
   type ViewTransform,
 } from "@/lib/geometry";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import type { Geometry, TextGeometry } from "@/lib/types";
 import { useEditorStore } from "@/store/editor-store";
 
@@ -47,6 +47,7 @@ export function AnnotationCanvas({
   onStageReady,
   onViewChange,
 }: AnnotationCanvasProps) {
+  const t = useStrings();
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<Konva.Stage | null>(null);
 
@@ -510,7 +511,7 @@ export function AnnotationCanvas({
         <input
           ref={textInputRef}
           value={textEditor.value}
-          placeholder={strings.editor.textPlaceholder}
+          placeholder={t.editor.textPlaceholder}
           onChange={(event) =>
             setTextEditor({ ...textEditor, value: event.target.value })
           }
@@ -550,13 +551,14 @@ function CanvasControls({
   onZoomIn: () => void;
   onZoomOut: () => void;
 }) {
+  const t = useStrings();
   return (
     <div className="absolute bottom-4 left-4 flex items-center gap-1 rounded-full border border-border/70 bg-white/90 px-1.5 py-1 shadow-sm backdrop-blur">
       <button
         type="button"
         onClick={onZoomOut}
         className="text-muted-foreground hover:bg-muted flex size-7 items-center justify-center rounded-full text-lg leading-none transition"
-        aria-label={strings.editor.zoomOut}
+        aria-label={t.editor.zoomOut}
       >
         &minus;
       </button>
@@ -564,7 +566,7 @@ function CanvasControls({
         type="button"
         onClick={onFit}
         className="hover:bg-muted min-w-14 rounded-full px-2 py-1 text-xs font-medium tabular-nums transition"
-        title={strings.editor.zoomToFit}
+        title={t.editor.zoomToFit}
       >
         {Math.round(scale * 100)}%
       </button>
@@ -572,7 +574,7 @@ function CanvasControls({
         type="button"
         onClick={onZoomIn}
         className="text-muted-foreground hover:bg-muted flex size-7 items-center justify-center rounded-full text-lg leading-none transition"
-        aria-label={strings.editor.zoomIn}
+        aria-label={t.editor.zoomIn}
       >
         +
       </button>

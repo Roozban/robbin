@@ -282,7 +282,7 @@ export function DatasetPage({ id }: { id: string }) {
                     rel="noreferrer"
                     className="text-primary mt-2 inline-block text-xs font-medium hover:underline"
                   >
-                    {formatPlain(dataset.doi, lang)}
+                    {dataset.doi}
                   </a>
                 ) : null}
                 <Button
@@ -377,10 +377,10 @@ export function DatasetPage({ id }: { id: string }) {
                     rel="noreferrer"
                     className="text-primary break-all hover:underline"
                   >
-                    {formatPlain(dataset.doi, lang)}
+                    {dataset.doi}
                   </a>
                 ) : (
-                  <span className="break-all">{formatPlain(dataset.doi, lang)}</span>
+                  <span className="break-all">{dataset.doi}</span>
                 )}
               </Meta>
               <Meta label={t.dataset.metaLicence}>
@@ -401,7 +401,7 @@ export function DatasetPage({ id }: { id: string }) {
               <Meta label={t.dataset.metaSize}>{formatSize(dataset.sizeGb, lang)}</Meta>
               <Meta label={t.dataset.metaFormat}>{dataset.formats.join(" · ")}</Meta>
               <Meta label={t.dataset.metaVersion}>
-                {formatPlain(dataset.version, lang)}
+                {dataset.version}
               </Meta>
               <Meta label={t.dataset.metaSampleType}>
                 {dataset.sampleTypes

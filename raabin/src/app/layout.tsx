@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
+import { DocumentTitle } from "@/components/site/document-title";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { Toaster } from "@/components/ui/sonner";
@@ -29,6 +30,17 @@ const inter = localFont({
   weight: "100 900",
 });
 
+const vazir = localFont({
+  src: [
+    { path: "../fonts/vazirmatn-arabic-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/vazirmatn-arabic-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/vazirmatn-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/vazirmatn-latin-700-normal.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-vazir",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: en.app.name,
@@ -48,11 +60,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" dir="ltr" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" dir="ltr" className={`${inter.variable} ${vazir.variable} h-full antialiased`}>
       <body className="bg-background text-foreground flex min-h-full flex-col">
         <LanguageProvider>
           <SocialPreviewProvider>
             <TooltipProvider delayDuration={300}>
+              <DocumentTitle />
               <SiteHeader />
               <main id="content" tabIndex={-1} className="flex-1 outline-none">
                 {children}

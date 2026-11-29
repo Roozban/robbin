@@ -1,59 +1,22 @@
+import {
+  formatCompact,
+  formatDate,
+  formatNumber,
+  formatPercent,
+  formatPlain,
+  toPersianDigits,
+} from "./shared-format";
 import type { Dictionary } from "./strings";
 import type { Lang } from "./i18n";
 
-/**
- * Every number, date and file size the user sees goes through this module.
- *
- * Why one place: Persian is written with its own digits (۰۱۲۳۴۵۶۷۸۹), and a
- * page that mixes "۲۴٬۸۵۰ بازدید" with "8,420 دریافت" looks broken to a
- * Persian reader. `Intl` already knows how to do this; the point of the
- * module is that no component formats a number any other way.
- */
-
-const LOCALE: Record<Lang, string> = {
-  en: "en-US",
-  // `fa-IR` gives Persian digits and the Persian thousands separator.
-  fa: "fa-IR",
+export {
+  formatCompact,
+  formatDate,
+  formatNumber,
+  formatPercent,
+  formatPlain,
+  toPersianDigits,
 };
-
-export function formatNumber(value: number, lang: Lang): string {
-  return new Intl.NumberFormat(LOCALE[lang]).format(value);
-}
-
-/** 8420 -> "8.4K". Used where a stat has to fit in a card. */
-export function formatCompact(value: number, lang: Lang): string {
-  return new Intl.NumberFormat(LOCALE[lang], {
-    notation: "compact",
-    maximumFractionDigits: 1,
-  }).format(value);
-}
-
-/**
- * Persian digits for a string that is already assembled, such as a DOI or a
- * version number. Dates and counts should use the functions above instead.
- */
-const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
-
-export function toPersianDigits(value: string): string {
-  return value.replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
-}
-
-/** Localises a plain numeric string without re-grouping it. */
-export function formatPlain(value: string, lang: Lang): string {
-  return lang === "fa" ? toPersianDigits(value) : value;
-}
-
-export function formatDate(iso: string, lang: Lang): string {
-  const date = new Date(iso);
-  // The Persian site gets the Persian (Jalali) calendar, which is what a
-  // reader in Iran expects to see on a publication date.
-  const locale = lang === "fa" ? "fa-IR-u-ca-persian" : "en-GB";
-  return new Intl.DateTimeFormat(locale, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(date);
-}
 
 export function formatMonthYear(iso: string, lang: Lang): string {
   const date = new Date(iso);
@@ -120,15 +83,13 @@ export function formatSize(gigabytes: number, lang: Lang): string {
     const mb = Math.round(gigabytes * 1024);
     return `${formatNumber(mb, lang)} ${lang === "fa" ? "مگابایت" : "MB"}`;
   }
-  const value = new Intl.NumberFormat(LOCALE[lang], {
-    maximumFractionDigits: 1,
-  }).format(gigabytes);
+  const value = formatNumber(Math.round(gigabytes * 10) / 10, lang);
   return `${value} ${lang === "fa" ? "گیگابایت" : "GB"}`;
 }
 
 /** Money for the funding pages. The fixtures are in US dollars. */
 export function formatMoney(amount: number, lang: Lang): string {
-  return new Intl.NumberFormat(LOCALE[lang], {
+  return new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0,
@@ -147,11 +108,4 @@ export function formatToman(toman: number, lang: Lang): string {
 export function formatRial(rial: number, lang: Lang): string {
   const digits = formatNumber(rial, lang);
   return `${digits} ${lang === "fa" ? "ریال" : "rial"}`;
-}
-
-export function formatPercent(fraction: number, lang: Lang): string {
-  return new Intl.NumberFormat(LOCALE[lang], {
-    style: "percent",
-    maximumFractionDigits: 0,
-  }).format(fraction);
 }

@@ -16,7 +16,7 @@ import {
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import { TOOLS, type Tool } from "@/lib/tools";
 import { useEditorStore } from "@/store/editor-store";
 
@@ -37,6 +37,7 @@ const TOOL_ICONS: Record<Tool, LucideIcon> = {
 };
 
 export function ToolRail() {
+  const t = useStrings();
   const tool = useEditorStore((s) => s.tool);
   const setTool = useEditorStore((s) => s.setTool);
   const undo = useEditorStore((s) => s.undo);
@@ -61,19 +62,19 @@ export function ToolRail() {
       <div className="bg-border my-1 h-px w-6" />
 
       <RailButton
-        label={`${strings.tools.undo} (Ctrl+Z)`}
+        label={`${t.tools.undo} (Ctrl+Z)`}
         icon={Undo2}
         disabled={!canUndo}
         onClick={undo}
       />
       <RailButton
-        label={`${strings.tools.redo} (Ctrl+Shift+Z)`}
+        label={`${t.tools.redo} (Ctrl+Shift+Z)`}
         icon={Redo2}
         disabled={!canRedo}
         onClick={redo}
       />
       <RailButton
-        label={`${strings.tools.deleteSelected} (Del)`}
+        label={`${t.tools.deleteSelected} (Del)`}
         icon={Trash2}
         disabled={!selectedId}
         destructive

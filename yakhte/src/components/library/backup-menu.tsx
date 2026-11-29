@@ -14,10 +14,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { backupFileName, createBackupZip, restoreBackupZip } from "@/lib/backup";
 import { downloadBlob } from "@/lib/export";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 
 /** Back the whole library up to a ZIP, and read one back in. */
 export function BackupMenu() {
+  const t = useStrings();
   const [busy, setBusy] = useState(false);
   const restoreInputRef = useRef<HTMLInputElement>(null);
 
@@ -26,7 +27,7 @@ export function BackupMenu() {
     try {
       downloadBlob(await createBackupZip(), backupFileName());
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : strings.common.error);
+      toast.error(error instanceof Error ? error.message : t.common.error);
     } finally {
       setBusy(false);
     }
@@ -36,9 +37,9 @@ export function BackupMenu() {
     setBusy(true);
     try {
       const count = await restoreBackupZip(file);
-      toast.success(strings.backup.done(count));
+      toast.success(t.backup.done(count));
     } catch {
-      toast.error(strings.backup.failed);
+      toast.error(t.backup.failed);
     } finally {
       setBusy(false);
     }
@@ -50,18 +51,18 @@ export function BackupMenu() {
         <DropdownMenuTrigger asChild>
           <Button variant="outline" disabled={busy}>
             <Archive className="size-4" />
-            {busy ? strings.backup.working : strings.backup.title}
+            {busy ? t.backup.working : t.backup.title}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-72">
-          <DropdownMenuLabel>{strings.backup.title}</DropdownMenuLabel>
+          <DropdownMenuLabel>{t.backup.title}</DropdownMenuLabel>
 
           <DropdownMenuItem onSelect={() => void backup()}>
             <Download className="size-4" />
             <span className="flex min-w-0 flex-col">
-              <span className="text-sm">{strings.backup.backupAll}</span>
+              <span className="text-sm">{t.backup.backupAll}</span>
               <span className="text-muted-foreground text-xs leading-snug">
-                {strings.backup.backupHint}
+                {t.backup.backupHint}
               </span>
             </span>
           </DropdownMenuItem>
@@ -69,9 +70,9 @@ export function BackupMenu() {
           <DropdownMenuItem onSelect={() => restoreInputRef.current?.click()}>
             <Upload className="size-4" />
             <span className="flex min-w-0 flex-col">
-              <span className="text-sm">{strings.backup.restore}</span>
+              <span className="text-sm">{t.backup.restore}</span>
               <span className="text-muted-foreground text-xs leading-snug">
-                {strings.backup.restoreHint}
+                {t.backup.restoreHint}
               </span>
             </span>
           </DropdownMenuItem>

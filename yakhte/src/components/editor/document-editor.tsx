@@ -16,7 +16,7 @@ import { db } from "@/lib/db";
 import { loadAnnotations, loadImageElement } from "@/lib/documents";
 import { annotationUnit } from "@/lib/geometry";
 import { editorPath } from "@/lib/routes";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import { useEditorStore } from "@/store/editor-store";
 
 /**
@@ -25,6 +25,7 @@ import { useEditorStore } from "@/store/editor-store";
  * video.
  */
 export function DocumentEditor({ documentId }: { documentId: string }) {
+  const t = useStrings();
   const doc = useLiveQuery(() => db.documents.get(documentId), [documentId]);
   // Tagged with the document it belongs to, so a slow decode of the file we
   // just navigated away from can never be shown over the new one.
@@ -75,13 +76,13 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
   useEffect(() => reset, [reset]);
 
   if (doc === undefined) {
-    return <CenteredMessage title={strings.editor.loading} />;
+    return <CenteredMessage title={t.editor.loading} />;
   }
   if (doc === null) {
     return (
       <CenteredMessage
-        title={strings.editor.notFound}
-        detail={strings.editor.notFoundHint}
+        title={t.editor.notFound}
+        detail={t.editor.notFoundHint}
         showBack
       />
     );
@@ -92,7 +93,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
   }
 
   if (loaded?.documentId !== doc.id) {
-    return <CenteredMessage title={strings.editor.loading} />;
+    return <CenteredMessage title={t.editor.loading} />;
   }
 
   return (
@@ -114,7 +115,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
               className="text-muted-foreground hover:text-foreground flex shrink-0 items-center gap-1 text-xs"
             >
               <Film className="size-3.5" />
-              {strings.video.goToSourceVideo}
+              {t.video.goToSourceVideo}
             </Link>
           )}
           <SaveIndicator isSaving={isSaving} />
@@ -131,17 +132,18 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
 }
 
 function SaveIndicator({ isSaving }: { isSaving: boolean }) {
+  const t = useStrings();
   return (
     <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs">
       {isSaving ? (
         <>
           <Loader2 className="size-3 animate-spin" />
-          {strings.editor.saving}
+          {t.editor.saving}
         </>
       ) : (
         <>
           <Check className="size-3" />
-          {strings.editor.saved}
+          {t.editor.saved}
         </>
       )}
     </span>
@@ -157,13 +159,14 @@ function CenteredMessage({
   detail?: string;
   showBack?: boolean;
 }) {
+  const t = useStrings();
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
       <p className="text-sm font-medium">{title}</p>
       {detail && <p className="text-muted-foreground text-xs">{detail}</p>}
       {showBack && (
         <Link href="/" className="text-primary mt-2 text-sm hover:underline">
-          {strings.editor.back}
+          {t.editor.back}
         </Link>
       )}
     </div>

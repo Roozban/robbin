@@ -207,8 +207,7 @@
    * with Windows and covers Persian; the rest of the stack is the fallback
    * for everything else.
    */
-  --font-persian: Vazirmatn, Tahoma, "Segoe UI", "Noto Naskh Arabic",
-    system-ui, sans-serif;
+  --font-persian: var(--font-vazir), Tahoma, sans-serif;
 }
 
 @theme inline {
@@ -220,10 +219,7 @@
 
 /* Persian typography.
  *
- * No webfont is downloaded: a self-hosted Vazirmatn is the right answer and
- * must be added before launch, but shipping one here would mean fetching a
- * file from a foreign host at build time, which this project cannot rely on.
- * Tahoma covers Persian on Windows, and the stack degrades sensibly.
+ * Vazirmatn is self-hosted (woff2 in src/fonts) and applied as --font-vazir.
  */
 html[dir="rtl"] {
   font-family: var(--font-persian);

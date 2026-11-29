@@ -22,7 +22,7 @@ import {
   originalFileName,
   renderFlattenedPng,
 } from "@/lib/export";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import type { Doc } from "@/lib/types";
 import { useEditorStore } from "@/store/editor-store";
 
@@ -37,6 +37,7 @@ export function ExportMenu({
   doc: Doc;
   stageRef: RefObject<Konva.Stage | null>;
 }) {
+  const t = useStrings();
   const annotations = useEditorStore((s) => s.present);
   const [busy, setBusy] = useState(false);
 
@@ -56,7 +57,7 @@ export function ExportMenu({
       const blob = await renderFlattenedPng(stage, doc);
       downloadBlob(blob, flattenedFileName(doc));
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : strings.common.error);
+      toast.error(error instanceof Error ? error.message : t.common.error);
     } finally {
       setBusy(false);
     }
@@ -73,33 +74,33 @@ export function ExportMenu({
       <DropdownMenuTrigger asChild>
         <Button size="sm" variant="outline" disabled={busy}>
           <Download className="size-4" />
-          {strings.exportPanel.title}
+          {t.exportPanel.title}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-72">
-        <DropdownMenuLabel>{strings.exportPanel.title}</DropdownMenuLabel>
+        <DropdownMenuLabel>{t.exportPanel.title}</DropdownMenuLabel>
 
         <DropdownMenuItem onSelect={exportOriginal}>
           <ImageIcon className="size-4" />
           <ItemText
-            title={strings.exportPanel.original}
-            hint={strings.exportPanel.originalHint}
+            title={t.exportPanel.original}
+            hint={t.exportPanel.originalHint}
           />
         </DropdownMenuItem>
 
         <DropdownMenuItem onSelect={exportJson}>
           <FileJson className="size-4" />
           <ItemText
-            title={strings.exportPanel.json}
-            hint={strings.exportPanel.jsonHint}
+            title={t.exportPanel.json}
+            hint={t.exportPanel.jsonHint}
           />
         </DropdownMenuItem>
 
         <DropdownMenuItem onSelect={() => void exportPng()}>
           <FileImage className="size-4" />
           <ItemText
-            title={strings.exportPanel.png}
-            hint={strings.exportPanel.pngHint}
+            title={t.exportPanel.png}
+            hint={t.exportPanel.pngHint}
           />
         </DropdownMenuItem>
 
@@ -107,7 +108,7 @@ export function ExportMenu({
 
         <DropdownMenuItem onSelect={() => void exportAll()}>
           <Download className="size-4" />
-          {strings.exportPanel.exportAll}
+          {t.exportPanel.exportAll}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

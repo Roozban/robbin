@@ -13,6 +13,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { formatDate, formatNumber, formatPercent } from "@/lib/shared-format";
+import { useStrings } from "@/lib/i18n";
 import { className, useReviewLang } from "@/lib/review-i18n";
 import {
   IMAGE_HEIGHT,
@@ -41,6 +43,7 @@ import {
 
 export function ReviewScreen({ requestId }: { requestId: string }) {
   const { lang, t } = useReviewLang();
+  const app = useStrings();
   useSyncExternalStore(subscribeReviews, reviewVersion, () => 0);
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -60,7 +63,7 @@ export function ReviewScreen({ requestId }: { requestId: string }) {
   return (
     <div dir={lang === "fa" ? "rtl" : "ltr"} className="bg-background min-h-full">
       <header className="border-border flex items-center gap-3 border-b px-4 py-3">
-        <Link href="/" className="text-sm font-semibold">Yaakhté</Link>
+        <Link href="/" className="text-sm font-semibold">{app.app.name}</Link>
         <h1 className="truncate text-sm">{request.title[lang]}</h1>
         <span className="bg-muted rounded-full px-2 py-0.5 text-xs">{request.status === "open" ? t.open : t.closed}</span>
       </header>
@@ -274,7 +277,7 @@ function Consensus({ request }: { request: ReviewRequest }) {
       <section className="border-border bg-card rounded-xl border p-4">
         <h2 className="text-sm font-semibold">{t.summary}</h2>
         <p className="mt-2 text-sm">
-          {t.reviewers}: {summary.reviewers} · {t.agreement}: {Math.round(summary.agreement * 100)}%
+          {t.reviewers}: {formatNumber(summary.reviewers, lang)} · {t.agreement}: {formatPercent(summary.agreement, lang)}
         </p>
         {request.audience === "everyone" ? <p className="text-muted-foreground mt-2 text-xs leading-relaxed">{t.everyoneNote}</p> : null}
       </section>
@@ -287,14 +290,14 @@ function Consensus({ request }: { request: ReviewRequest }) {
             <li key={annotation.id} className="rounded-xl border p-3 text-sm">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{t.annotation} {annotation.number} · {className(annotation.labelId, lang)}</span>
-                <span className="bg-muted rounded-full px-2 py-0.5 text-xs">{row.agree}/{row.experts}</span>
+                <span className="bg-muted rounded-full px-2 py-0.5 text-xs">{formatNumber(row.agree, lang)}/{formatNumber(row.experts, lang)}</span>
                 <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs">{chip}</span>
               </div>
               <p className="text-muted-foreground mt-2 text-xs">
                 {t.votes}: {row.breakdown.map((item) => `${className(item.labelId, lang)} ${item.count}`).join(" · ") || t.noSuggestion}
               </p>
               {row.boundaryIou !== null ? (
-                <p className="text-muted-foreground text-xs">{t.iou}: {Math.round(row.boundaryIou * 100)}%</p>
+                <p className="text-muted-foreground text-xs">{t.iou}: {formatPercent(row.boundaryIou, lang)}</p>
               ) : null}
               <div className="mt-2 flex flex-wrap gap-2">
                 <Button type="button" size="sm" variant="outline" onClick={() => decide(request.id, annotation.id, "original")}>{t.acceptOriginal}</Button>
@@ -335,7 +338,7 @@ function Consensus({ request }: { request: ReviewRequest }) {
 }
 
 function History({ requestId, annotationId }: { requestId: string; annotationId: string }) {
-  const { t } = useReviewLang();
+  const { t, lang } = useReviewLang();
   const rows = readReviews().decisions.filter((item) => item.requestId === requestId && item.annotationId === annotationId);
   if (rows.length === 0) return null;
   return (
@@ -343,7 +346,7 @@ function History({ requestId, annotationId }: { requestId: string; annotationId:
       <p className="text-xs font-medium">{t.history}</p>
       <ul className="text-muted-foreground mt-1 space-y-1 text-xs">
         {rows.map((row) => (
-          <li key={row.id}>{row.at.slice(0, 10)} · {row.decision === "original" ? t.decidedOriginal : t.decidedSuggestion}</li>
+          <li key={row.id}>{formatDate(row.at, lang)} · {row.decision === "original" ? t.decidedOriginal : t.decidedSuggestion}</li>
         ))}
       </ul>
     </div>

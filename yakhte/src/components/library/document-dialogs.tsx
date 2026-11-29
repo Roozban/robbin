@@ -19,7 +19,7 @@ import {
   renameDocument,
   setDocumentTags,
 } from "@/lib/documents";
-import { strings } from "@/lib/strings";
+import { useStrings } from "@/lib/i18n";
 import type { Doc } from "@/lib/types";
 
 export function RenameDocumentDialog({
@@ -29,6 +29,7 @@ export function RenameDocumentDialog({
   doc: Doc | null;
   onClose: () => void;
 }) {
+  const t = useStrings();
   // The parent gives this dialog a key per document, so it remounts and
   // this initial value is always the right one. No copying props into state.
   const [name, setName] = useState(doc?.name ?? "");
@@ -42,21 +43,21 @@ export function RenameDocumentDialog({
     <Dialog open={doc !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{strings.library.renameTitle}</DialogTitle>
+          <DialogTitle>{t.library.renameTitle}</DialogTitle>
         </DialogHeader>
         <Input
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder={strings.library.renamePlaceholder}
+          placeholder={t.library.renamePlaceholder}
           onKeyDown={(event) => {
             if (event.key === "Enter") void save();
           }}
         />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {strings.common.cancel}
+            {t.common.cancel}
           </Button>
-          <Button onClick={() => void save()}>{strings.common.save}</Button>
+          <Button onClick={() => void save()}>{t.common.save}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -70,6 +71,7 @@ export function TagsDialog({
   doc: Doc | null;
   onClose: () => void;
 }) {
+  const t = useStrings();
   const [tags, setTags] = useState<string[]>(doc?.tags ?? []);
   const [draft, setDraft] = useState("");
 
@@ -97,7 +99,7 @@ export function TagsDialog({
     <Dialog open={doc !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{strings.library.tags}</DialogTitle>
+          <DialogTitle>{t.library.tags}</DialogTitle>
           <DialogDescription>{doc?.name}</DialogDescription>
         </DialogHeader>
 
@@ -108,7 +110,7 @@ export function TagsDialog({
                 {tag}
                 <button
                   type="button"
-                  aria-label={`${strings.common.remove} ${tag}`}
+                  aria-label={`${t.common.remove} ${tag}`}
                   onClick={() => setTags(tags.filter((t) => t !== tag))}
                   className="hover:text-destructive"
                 >
@@ -122,7 +124,7 @@ export function TagsDialog({
         <Input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder={strings.library.tagsPlaceholder}
+          placeholder={t.library.tagsPlaceholder}
           onKeyDown={(event) => {
             if (event.key === "Enter") {
               event.preventDefault();
@@ -133,9 +135,9 @@ export function TagsDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {strings.common.cancel}
+            {t.common.cancel}
           </Button>
-          <Button onClick={() => void save()}>{strings.common.save}</Button>
+          <Button onClick={() => void save()}>{t.common.save}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -149,20 +151,21 @@ export function DeleteDocumentDialog({
   doc: Doc | null;
   onClose: () => void;
 }) {
+  const t = useStrings();
   return (
     <Dialog open={doc !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{strings.library.deleteTitle}</DialogTitle>
+          <DialogTitle>{t.library.deleteTitle}</DialogTitle>
           <DialogDescription className="text-left">
             {doc?.name}
             <br />
-            {strings.library.deleteBody}
+            {t.library.deleteBody}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            {strings.common.cancel}
+            {t.common.cancel}
           </Button>
           <Button
             variant="destructive"
@@ -171,7 +174,7 @@ export function DeleteDocumentDialog({
               onClose();
             }}
           >
-            {strings.library.delete}
+            {t.library.delete}
           </Button>
         </DialogFooter>
       </DialogContent>
